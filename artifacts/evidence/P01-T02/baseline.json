@@ -1,0 +1,174 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.14",
+    "cpu_count": 8,
+    "total_ram_bytes": 16901771264,
+    "available_ram_bytes": 1771130880,
+    "gpu_summary": "NVIDIA GeForce MX350, 582.78, 2048 MiB, 1965 MiB",
+    "torch_version": "2.7.1+cpu",
+    "cuda_available": false,
+    "selected_device": "cpu"
+  },
+  "params": {
+    "total_params": 134515008,
+    "trainable_params": 134515008,
+    "param_bytes": 538060032
+  },
+  "load_rss_bytes": 0,
+  "safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "train_eval": {
+    "eval_id": "eval-80b2457b102e",
+    "subject_id": "base-smollm2-135m",
+    "split": "train",
+    "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+    "scorer": "normalized_exact_match_v1",
+    "num_correct": 0,
+    "num_total": 6,
+    "accuracy": 0.0,
+    "retrieval_enabled": false,
+    "source_context_provided": false,
+    "decoding": {
+      "temperature": 0.0,
+      "do_sample": false,
+      "max_new_tokens": 24,
+      "seed": 42
+    },
+    "predictions": [
+      {
+        "item_id": "d01-q1",
+        "source_id": "d01",
+        "question": "Which shelf receives returned sample cases at Kestrel Landing?",
+        "reference": "lilac",
+        "raw_completion": " Kestrel Landing\n\nWhat is the answer to this question?\n\nA:",
+        "predicted": "Kestrel Landing",
+        "correct": false
+      },
+      {
+        "item_id": "d01-q2",
+        "source_id": "d01",
+        "question": "On which weekday does Kestrel Landing close its return ledger?",
+        "reference": "Tuesday",
+        "raw_completion": " Kestrel Landing close its return ledger on the 15th of the weekday.",
+        "predicted": "Kestrel Landing close its return ledger on the 15th of the weekday",
+        "correct": false
+      },
+      {
+        "item_id": "d02-q1",
+        "source_id": "d02",
+        "question": "Which bird appears on Bracken Pier's spare-part stamp?",
+        "reference": "heron",
+        "raw_completion": " The bird that appears on Bracken Pier's spare-part stamp is the American Robin.",
+        "predicted": "The bird that appears on Bracken Pier's spare-part stamp is the American Robin",
+        "correct": false
+      },
+      {
+        "item_id": "d02-q2",
+        "source_id": "d02",
+        "question": "What is the collection trolley's bay number at Bracken Pier?",
+        "reference": "16",
+        "raw_completion": " Bracken Pier\n\nWhat is the name of the museum that houses the collection trolley?",
+        "predicted": "Bracken Pier",
+        "correct": false
+      },
+      {
+        "item_id": "d03-q1",
+        "source_id": "d03",
+        "question": "What number is the replacement-tag drawer at Lantern Rise?",
+        "reference": "28",
+        "raw_completion": " The replacement-tag drawer at Lantern Rise is the one at the bottom of the drawer.",
+        "predicted": "The replacement-tag drawer at Lantern Rise is the one at the bottom of the drawer",
+        "correct": false
+      },
+      {
+        "item_id": "d03-q2",
+        "source_id": "d03",
+        "question": "What color label identifies Lantern Rise's tag binder?",
+        "reference": "copper",
+        "raw_completion": " Lantern Rise's tag binder is a label that identifies the tag binder.",
+        "predicted": "Lantern Rise's tag binder is a label that identifies the tag binder",
+        "correct": false
+      }
+    ],
+    "elapsed_seconds": 7.3702,
+    "metadata": {},
+    "schema_version": "1.0.0"
+  },
+  "reward_eval": {
+    "eval_id": "eval-be519d873114",
+    "subject_id": "base-smollm2-135m",
+    "split": "reward",
+    "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+    "scorer": "normalized_exact_match_v1",
+    "num_correct": 0,
+    "num_total": 6,
+    "accuracy": 0.0,
+    "retrieval_enabled": false,
+    "source_context_provided": false,
+    "decoding": {
+      "temperature": 0.0,
+      "do_sample": false,
+      "max_new_tokens": 24,
+      "seed": 42
+    },
+    "predictions": [
+      {
+        "item_id": "d04-q1",
+        "source_id": "d04",
+        "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+        "reference": "amber",
+        "raw_completion": " The tray for empty meter sleeves at Sedge Wharf is a red tray.",
+        "predicted": "The tray for empty meter sleeves at Sedge Wharf is a red tray",
+        "correct": false
+      },
+      {
+        "item_id": "d04-q2",
+        "source_id": "d04",
+        "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+        "reference": "Thursday",
+        "raw_completion": "",
+        "predicted": "",
+        "correct": false
+      },
+      {
+        "item_id": "d05-q1",
+        "source_id": "d05",
+        "question": "Which animal is on Elm Hollow's cart permit seal?",
+        "reference": "otter",
+        "raw_completion": " The animal on Elm Hollow's cart permit seal is a seal.",
+        "predicted": "The animal on Elm Hollow's cart permit seal is a seal",
+        "correct": false
+      },
+      {
+        "item_id": "d05-q2",
+        "source_id": "d05",
+        "question": "What is the counter number for permit-box collection at Elm Hollow?",
+        "reference": "34",
+        "raw_completion": " 1\n\nWhat is the counter number for permit-box collection at Elm Hollow?",
+        "predicted": "1",
+        "correct": false
+      },
+      {
+        "item_id": "d06-q1",
+        "source_id": "d06",
+        "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+        "reference": "41",
+        "raw_completion": " The drawer labeled \"Linden Reach\" is the one that holds undated tickets.",
+        "predicted": "The drawer labeled \"Linden Reach\" is the one that holds undated tickets",
+        "correct": false
+      },
+      {
+        "item_id": "d06-q2",
+        "source_id": "d06",
+        "question": "What color label marks the ticket register at Linden Reach?",
+        "reference": "teal",
+        "raw_completion": " The ticket register at Linden Reach is marked with a red label.",
+        "predicted": "The ticket register at Linden Reach is marked with a red label",
+        "correct": false
+      }
+    ],
+    "elapsed_seconds": 5.4045,
+    "metadata": {},
+    "schema_version": "1.0.0"
+  }
+}

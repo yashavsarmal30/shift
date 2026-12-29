@@ -1,0 +1,50 @@
+{
+  "raw_passage_24step": {
+    "steps": 24,
+    "trainable_params": 460800,
+    "loss_start": 4.621876,
+    "loss_end": 1.554787,
+    "l2_delta": 6.26385077,
+    "elapsed_s": 19.0272,
+    "num_correct": 0,
+    "num_total": 2,
+    "predictions": [
+      {
+        "item": "d01-q1",
+        "ref": "lilac",
+        "pred": "The return return shelf is located on the shelf labeled \"Return Return Shelf.\"",
+        "ok": false
+      },
+      {
+        "item": "d01-q2",
+        "ref": "Tuesday",
+        "pred": "On the 15th of the week, Kestrel Landing closes its return ledger",
+        "ok": false
+      }
+    ]
+  },
+  "oracle_train_qa_upper_bound_24step": {
+    "steps": 24,
+    "trainable_params": 460800,
+    "loss_start": 5.574221,
+    "loss_end": 0.041329,
+    "l2_delta": 4.45167136,
+    "elapsed_s": 14.8746,
+    "num_correct": 1,
+    "num_total": 2,
+    "predictions": [
+      {
+        "item": "d01-q1",
+        "ref": "lilac",
+        "pred": "shelving",
+        "ok": false
+      },
+      {
+        "item": "d01-q2",
+        "ref": "Tuesday",
+        "pred": "Tuesday",
+        "ok": true
+      }
+    ]
+  }
+}

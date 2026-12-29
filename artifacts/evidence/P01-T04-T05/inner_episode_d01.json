@@ -1,0 +1,411 @@
+{
+  "baseline_eval": {
+    "accuracy": 0.0,
+    "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 24,
+      "seed": 42,
+      "temperature": 0.0
+    },
+    "elapsed_seconds": 2.3565,
+    "eval_id": "eval-e837d81d9c67",
+    "metadata": {
+      "params": {
+        "param_bytes": 538060032,
+        "total_params": 134515008,
+        "trainable_params": 134515008
+      }
+    },
+    "num_correct": 0,
+    "num_total": 2,
+    "predictions": [
+      {
+        "correct": false,
+        "item_id": "d01-q1",
+        "predicted": "Kestrel Landing",
+        "question": "Which shelf receives returned sample cases at Kestrel Landing?",
+        "raw_completion": " Kestrel Landing\n\nWhat is the answer to this question?\n\nA:",
+        "reference": "lilac",
+        "source_id": "d01"
+      },
+      {
+        "correct": false,
+        "item_id": "d01-q2",
+        "predicted": "Kestrel Landing close its return ledger on the 15th of the weekday",
+        "question": "On which weekday does Kestrel Landing close its return ledger?",
+        "raw_completion": " Kestrel Landing close its return ledger on the 15th of the weekday.",
+        "reference": "Tuesday",
+        "source_id": "d01"
+      }
+    ],
+    "retrieval_enabled": false,
+    "schema_version": "1.0.0",
+    "scorer": "normalized_exact_match_v1",
+    "source_context_provided": false,
+    "split": "train",
+    "subject_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f7"
+  },
+  "candidate_evals": [
+    {
+      "accuracy": 0.0,
+      "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 24,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "elapsed_seconds": 2.7972,
+      "eval_id": "eval-d2695bfc0712",
+      "metadata": {
+        "adapter_sha256": "3faaab2154f117a128a0c7a8c95d70adfd9f85e9ac28f237fa1753b5c745e686"
+      },
+      "num_correct": 0,
+      "num_total": 2,
+      "predictions": [
+        {
+          "correct": false,
+          "item_id": "d01-q1",
+          "predicted": "Kestrel Landing",
+          "question": "Which shelf receives returned sample cases at Kestrel Landing?",
+          "raw_completion": " Kestrel Landing\n\nWhat is the answer to this question?\n\nA:",
+          "reference": "lilac",
+          "source_id": "d01"
+        },
+        {
+          "correct": false,
+          "item_id": "d01-q2",
+          "predicted": "Kestrel Landing close its return ledger on the 15th of the weekday",
+          "question": "On which weekday does Kestrel Landing close its return ledger?",
+          "raw_completion": " Kestrel Landing close its return ledger on the 15th of the weekday.",
+          "reference": "Tuesday",
+          "source_id": "d01"
+        }
+      ],
+      "retrieval_enabled": false,
+      "schema_version": "1.0.0",
+      "scorer": "normalized_exact_match_v1",
+      "source_context_provided": false,
+      "split": "train",
+      "subject_id": "cand-1cce043a5c3d"
+    },
+    {
+      "accuracy": 0.0,
+      "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 24,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "elapsed_seconds": 2.6341,
+      "eval_id": "eval-d114e069b5d7",
+      "metadata": {
+        "adapter_sha256": "fb5eb60a635bc8d84d0576710b50567fe5df0e2ea451039673b9039b9edf8e32"
+      },
+      "num_correct": 0,
+      "num_total": 2,
+      "predictions": [
+        {
+          "correct": false,
+          "item_id": "d01-q1",
+          "predicted": "Kestrel Landing",
+          "question": "Which shelf receives returned sample cases at Kestrel Landing?",
+          "raw_completion": " Kestrel Landing\n\nWhat is the answer to this question?\n\nA:",
+          "reference": "lilac",
+          "source_id": "d01"
+        },
+        {
+          "correct": false,
+          "item_id": "d01-q2",
+          "predicted": "Kestrel Landing close its return ledger on the 15th of the weekday",
+          "question": "On which weekday does Kestrel Landing close its return ledger?",
+          "raw_completion": " Kestrel Landing close its return ledger on the 15th of the weekday.",
+          "reference": "Tuesday",
+          "source_id": "d01"
+        }
+      ],
+      "retrieval_enabled": false,
+      "schema_version": "1.0.0",
+      "scorer": "normalized_exact_match_v1",
+      "source_context_provided": false,
+      "split": "train",
+      "subject_id": "cand-c0a3c4634591"
+    }
+  ],
+  "candidates": [
+    {
+      "adapter_bytes": 943050,
+      "adapter_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/runs/p01_t04_t05_d01/candidate-0-prop-c5941255b348/adapter",
+      "adapter_sha256": "3faaab2154f117a128a0c7a8c95d70adfd9f85e9ac28f237fa1753b5c745e686",
+      "candidate_id": "cand-1cce043a5c3d",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "device": "cpu",
+      "elapsed_seconds": 2.7966,
+      "final_loss": 6.955362,
+      "initial_loss": 4.120537,
+      "loss_history": [
+        4.120537,
+        7.539931,
+        3.825274,
+        6.955362
+      ],
+      "metadata": {
+        "base_safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "frozen_base_digest": "d70a7be405ab378a3d5ad804a282d279893b1bc2ab6e9886fa0778f3c7e8f812",
+        "num_examples": 2,
+        "replay_examples": 0
+      },
+      "optimizer_steps": 4,
+      "param_l2_delta": 0.36030601,
+      "parent_artifact_id": null,
+      "parent_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "parent_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "peak_rss_bytes": 1179103232,
+      "proposal_id": "prop-c5941255b348",
+      "schema_version": "1.0.0",
+      "source_id": "d01",
+      "status": "isolated",
+      "total_params": 134745408,
+      "trainable_params": 230400,
+      "training_config": {
+        "base_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "batch_size": 1,
+        "cpu_threads": 4,
+        "device": "cpu",
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.0003,
+        "lora_alpha": 8,
+        "lora_dropout": 0.0,
+        "lora_rank": 4,
+        "max_grad_norm": 1.0,
+        "max_seq_length": 128,
+        "max_steps": 4,
+        "precision": "fp32",
+        "schema_version": "1.0.0",
+        "seed": 42,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "wall_clock_seconds": 600
+      }
+    },
+    {
+      "adapter_bytes": 943050,
+      "adapter_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/runs/p01_t04_t05_d01/candidate-1-prop-c6a55d89cd30/adapter",
+      "adapter_sha256": "fb5eb60a635bc8d84d0576710b50567fe5df0e2ea451039673b9039b9edf8e32",
+      "candidate_id": "cand-c0a3c4634591",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "device": "cpu",
+      "elapsed_seconds": 2.7222,
+      "final_loss": 5.955521,
+      "initial_loss": 4.213308,
+      "loss_history": [
+        4.213308,
+        6.34369,
+        3.897578,
+        5.955521
+      ],
+      "metadata": {
+        "base_safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "frozen_base_digest": "d70a7be405ab378a3d5ad804a282d279893b1bc2ab6e9886fa0778f3c7e8f812",
+        "num_examples": 2,
+        "replay_examples": 0
+      },
+      "optimizer_steps": 4,
+      "param_l2_delta": 0.3519951,
+      "parent_artifact_id": null,
+      "parent_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "parent_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "peak_rss_bytes": 1204809728,
+      "proposal_id": "prop-c6a55d89cd30",
+      "schema_version": "1.0.0",
+      "source_id": "d01",
+      "status": "isolated",
+      "total_params": 134745408,
+      "trainable_params": 230400,
+      "training_config": {
+        "base_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "batch_size": 1,
+        "cpu_threads": 4,
+        "device": "cpu",
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.0003,
+        "lora_alpha": 8,
+        "lora_dropout": 0.0,
+        "lora_rank": 4,
+        "max_grad_norm": 1.0,
+        "max_seq_length": 128,
+        "max_steps": 4,
+        "precision": "fp32",
+        "schema_version": "1.0.0",
+        "seed": 42,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "wall_clock_seconds": 600
+      }
+    }
+  ],
+  "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+  "elapsed_seconds": 41.5707,
+  "failed_attempts": [],
+  "hardware": {
+    "available_ram_bytes": 2874343424,
+    "cpu_count": 8,
+    "cuda_available": false,
+    "gpu_summary": "NVIDIA GeForce MX350, 582.78, 2048 MiB, 1965 MiB",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.14",
+    "selected_device": "cpu",
+    "torch_version": "2.7.1+cpu",
+    "total_ram_bytes": 16901771264
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "policy_version": "base-policy-v0",
+  "proposals": [
+    {
+      "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "examples": [
+        {
+          "completion": "3",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "prompt": "How many sample cases go to Kestrel Landing?",
+          "schema_version": "1.0.0",
+          "source_id": "d01"
+        },
+        {
+          "completion": "Tuesday",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "prompt": "On what day do returns happen at Kestrel Landing?",
+          "schema_version": "1.0.0",
+          "source_id": "d01"
+        }
+      ],
+      "policy_version": "base-policy-v0",
+      "proposal_id": "prop-c5941255b348",
+      "rationale": "Kestrel Landing",
+      "raw_output": "{\"rationale\":\"Kestrel Landing\",\"examples\":[{\"kind\":\"qa\",\"prompt\":\"How many sample cases go to Kestrel Landing?\",\"completion\":\"3\"},{\"kind\":\"qa\",\"prompt\":\"On what day do returns happen at Kestrel Landing?\",\"completion\":\"Tuesday\"}],\"training_overrides\":{\"max_steps\":4,\"learning_rate\":0.0003}}",
+      "raw_output_hash": "583bd6be04d4dcaa51b675c307963978b2824be64e0d84b0b4286a59c48df661",
+      "schema_version": "1.0.0",
+      "source_id": "d01",
+      "training_overrides": {
+        "learning_rate": 0.0003,
+        "max_steps": 4
+      },
+      "validation_notes": []
+    },
+    {
+      "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "examples": [
+        {
+          "completion": "Kestrel Landing",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "prompt": "Which bin holds sample cases at Kestrel Landing?",
+          "schema_version": "1.0.0",
+          "source_id": "d01"
+        },
+        {
+          "completion": "Tuesday",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "prompt": "On which day do returns happen at Kestrel Landing?",
+          "schema_version": "1.0.0",
+          "source_id": "d01"
+        }
+      ],
+      "policy_version": "base-policy-v0",
+      "proposal_id": "prop-c6a55d89cd30",
+      "rationale": "Kestrel Landing",
+      "raw_output": "{\"rationale\":\"Kestrel Landing\",\"examples\":[{\"kind\":\"qa\",\"prompt\":\"Which bin holds sample cases at Kestrel Landing?\",\"completion\":\"Kestrel Landing\"},{\"kind\":\"qa\",\"prompt\":\"On which day do returns happen at Kestrel Landing?\",\"completion\":\"Tuesday\"}],\"training_overrides\":{\"max_steps\":4,\"learning_rate\":0.0003}}",
+      "raw_output_hash": "9b28afb4eca5da3b24e15182724e9c1605c2392a3a6bf87c1c8c81b024d51ce0",
+      "schema_version": "1.0.0",
+      "source_id": "d01",
+      "training_overrides": {
+        "learning_rate": 0.0003,
+        "max_steps": 4
+      },
+      "validation_notes": []
+    }
+  ],
+  "rewards": [
+    {
+      "baseline_eval_id": "eval-e837d81d9c67",
+      "candidate_eval_id": "eval-d2695bfc0712",
+      "candidate_id": "cand-1cce043a5c3d",
+      "components": {
+        "acquisition_gain": 0.0,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "efficiency": 0.95339,
+        "retention": 1.0
+      },
+      "gate_failures": [],
+      "gates_passed": true,
+      "reward_id": "rew-7a4e921ed8d5",
+      "schema_version": "1.0.0",
+      "total_reward": 0.295339,
+      "weights": {
+        "acquisition_gain": 0.7,
+        "efficiency": 0.1,
+        "retention": 0.2
+      }
+    },
+    {
+      "baseline_eval_id": "eval-e837d81d9c67",
+      "candidate_eval_id": "eval-d114e069b5d7",
+      "candidate_id": "cand-c0a3c4634591",
+      "components": {
+        "acquisition_gain": 0.0,
+        "baseline_accuracy": 0.0,
+        "candidate_accuracy": 0.0,
+        "efficiency": 0.95463,
+        "retention": 1.0
+      },
+      "gate_failures": [],
+      "gates_passed": true,
+      "reward_id": "rew-c13c1ff3df68",
+      "schema_version": "1.0.0",
+      "total_reward": 0.295463,
+      "weights": {
+        "acquisition_gain": 0.7,
+        "efficiency": 0.1,
+        "retention": 0.2
+      }
+    }
+  ],
+  "run_id": "run-train-d01-s42",
+  "source_id": "d01",
+  "split": "train"
+}

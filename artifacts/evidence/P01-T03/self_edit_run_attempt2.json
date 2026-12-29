@@ -1,0 +1,99 @@
+{
+  "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+  "source_id": "d01",
+  "rss_bytes": 1127968768,
+  "num_proposals": 2,
+  "num_failed": 0,
+  "duplicates_dropped": 0,
+  "proposals": [
+    {
+      "proposal_id": "prop-0df86fa779fc",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "source_id": "d01",
+      "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+      "policy_version": "base-policy-v0",
+      "examples": [
+        {
+          "prompt": "How many cases are returned to Kestrel Landing?",
+          "completion": "3",
+          "source_id": "d01",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "schema_version": "1.0.0"
+        },
+        {
+          "prompt": "On which day do the clerk close the return ledger on Tuesday?",
+          "completion": "Tuesday",
+          "source_id": "d01",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "schema_version": "1.0.0"
+        }
+      ],
+      "training_overrides": {
+        "learning_rate": 0.0003,
+        "max_steps": 4
+      },
+      "raw_output": "{\"rationale\":\"Kestrel Landing\",\"examples\":[{\"kind\":\"qa\",\"prompt\":\"How many cases are returned to Kestrel Landing?\",\"completion\":\"3\"},{\"kind\":\"qa\",\"prompt\":\"On which day do the clerk close the return ledger on Tuesday?\",\"completion\":\"Tuesday\"}],\"training_overrides\":{\"max_steps\":4,\"learning_rate\":0.0003}}",
+      "raw_output_hash": "eba36ae03d716947c39afde96eb90463afc5b8afb3b1da03a2e73ad4d574af83",
+      "rationale": "Kestrel Landing",
+      "validation_notes": [],
+      "schema_version": "1.0.0"
+    },
+    {
+      "proposal_id": "prop-db4aee746713",
+      "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+      "source_id": "d01",
+      "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+      "policy_version": "base-policy-v0",
+      "examples": [
+        {
+          "prompt": "Which bin holds spare hinges at Kestrel Landing?",
+          "completion": "Kestrel Landing",
+          "source_id": "d01",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "schema_version": "1.0.0"
+        },
+        {
+          "prompt": "On which weekday do returns happen at Kestrel Landing?",
+          "completion": "Monday",
+          "source_id": "d01",
+          "context_hash": "6f9551e8bacf07339dacfb6ff3c4a628f90e4bf1860f38861c2e9a53dcbdde1e",
+          "kind": "qa",
+          "loss_on_completion_only": true,
+          "metadata": {
+            "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+            "policy_version": "base-policy-v0"
+          },
+          "schema_version": "1.0.0"
+        }
+      ],
+      "training_overrides": {
+        "learning_rate": 0.0003,
+        "max_steps": 4
+      },
+      "raw_output": "{\"rationale\":\"Kestrel Landing\",\"examples\":[{\"kind\":\"qa\",\"prompt\":\"Which bin holds spare hinges at Kestrel Landing?\",\"completion\":\"Kestrel Landing\"},{\"kind\":\"qa\",\"prompt\":\"On which weekday do returns happen at Kestrel Landing?\",\"completion\":\"Monday\"}],\"training_overrides\":{\"max_steps\":4,\"learning_rate\":0.0003}}",
+      "raw_output_hash": "0090979c1b73ce4586e408f0403b865d142a508c61a29357a6e79eacaa0d412c",
+      "rationale": "Kestrel Landing",
+      "validation_notes": [],
+      "schema_version": "1.0.0"
+    }
+  ],
+  "failed_attempts": []
+}

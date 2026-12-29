@@ -1,0 +1,371 @@
+{
+  "base_closed_book": {
+    "accuracy": 0.0,
+    "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 24,
+      "seed": 42,
+      "temperature": 0.0
+    },
+    "elapsed_seconds": 8.5009,
+    "eval_id": "eval-ab71e80caf2f",
+    "metadata": {},
+    "num_correct": 0,
+    "num_total": 6,
+    "predictions": [
+      {
+        "correct": false,
+        "item_id": "d07-q1",
+        "predicted": "Birch Inlet's spare badge clips",
+        "question": "What color bin holds Birch Inlet's spare badge clips?",
+        "raw_completion": " Birch Inlet's spare badge clips.",
+        "reference": "coral",
+        "source_id": "d07"
+      },
+      {
+        "correct": false,
+        "item_id": "d07-q2",
+        "predicted": "On the 15th of the weekday, Birch Inlet recounts its badge clips",
+        "question": "On which weekday does Birch Inlet recount its badge clips?",
+        "raw_completion": " On the 15th of the weekday, Birch Inlet recounts its badge clips.",
+        "reference": "Monday",
+        "source_id": "d07"
+      },
+      {
+        "correct": false,
+        "item_id": "d08-q1",
+        "predicted": "Mallow Point's inspection tokens are made of wood and are not suitable for birds",
+        "question": "Which bird appears on Mallow Point's inspection tokens?",
+        "raw_completion": " Mallow Point's inspection tokens are made of wood and are not suitable for birds.",
+        "reference": "finch",
+        "source_id": "d08"
+      },
+      {
+        "correct": false,
+        "item_id": "d08-q2",
+        "predicted": "1",
+        "question": "What is the number of the pickup window for finished tokens at Mallow Point?",
+        "raw_completion": " 1\n\nWhat is the number of the pickup window for finished tokens at Mallow Point?",
+        "reference": "23",
+        "source_id": "d08"
+      },
+      {
+        "correct": false,
+        "item_id": "d09-q1",
+        "predicted": "Cairn Vale drawer number is 123456789012345",
+        "question": "What drawer number is used for blank routing slips at Cairn Vale?",
+        "raw_completion": " Cairn Vale drawer number is 123456789012345",
+        "reference": "57",
+        "source_id": "d09"
+      },
+      {
+        "correct": false,
+        "item_id": "d09-q2",
+        "predicted": "Cairn Vale has a routing ledger at Cairn Vale",
+        "question": "What color label identifies the routing ledger at Cairn Vale?",
+        "raw_completion": " Cairn Vale has a routing ledger at Cairn Vale.",
+        "reference": "plum",
+        "source_id": "d09"
+      }
+    ],
+    "retrieval_enabled": false,
+    "schema_version": "1.0.0",
+    "scorer": "normalized_exact_match_v1",
+    "source_context_provided": false,
+    "split": "final",
+    "subject_id": "base-closed-book"
+  },
+  "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+  "lexical_rag": {
+    "accuracy": 0.0,
+    "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 24,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_k": 1
+    },
+    "elapsed_seconds": 4.7672,
+    "eval_id": "eval-1dfb69468512",
+    "metadata": {
+      "baseline_type": "lexical_rag"
+    },
+    "num_correct": 0,
+    "num_total": 6,
+    "predictions": [
+      {
+        "correct": false,
+        "item_id": "d07-q1",
+        "predicted": "Birch Inlet keeps spare badge clips in the coral bin",
+        "question": "What color bin holds Birch Inlet's spare badge clips?",
+        "raw_completion": " Birch Inlet keeps spare badge clips in the coral bin.\n\nBirch Inlet keeps spare badge clips",
+        "reference": "coral",
+        "retrieved_source_ids": [
+          "d07"
+        ],
+        "source_id": "d07"
+      },
+      {
+        "correct": false,
+        "item_id": "d07-q2",
+        "predicted": "On Monday",
+        "question": "On which weekday does Birch Inlet recount its badge clips?",
+        "raw_completion": " On Monday",
+        "reference": "Monday",
+        "retrieved_source_ids": [
+          "d07"
+        ],
+        "source_id": "d07"
+      },
+      {
+        "correct": false,
+        "item_id": "d08-q1",
+        "predicted": "Mallow Point's inspection tokens appear to be a finch",
+        "question": "Which bird appears on Mallow Point's inspection tokens?",
+        "raw_completion": " Mallow Point's inspection tokens appear to be a finch.",
+        "reference": "finch",
+        "retrieved_source_ids": [
+          "d08"
+        ],
+        "source_id": "d08"
+      },
+      {
+        "correct": false,
+        "item_id": "d08-q2",
+        "predicted": "",
+        "question": "What is the number of the pickup window for finished tokens at Mallow Point?",
+        "raw_completion": "",
+        "reference": "23",
+        "retrieved_source_ids": [
+          "d08"
+        ],
+        "source_id": "d08"
+      },
+      {
+        "correct": false,
+        "item_id": "d09-q1",
+        "predicted": "drawer 57",
+        "question": "What drawer number is used for blank routing slips at Cairn Vale?",
+        "raw_completion": " drawer 57",
+        "reference": "57",
+        "retrieved_source_ids": [
+          "d09"
+        ],
+        "source_id": "d09"
+      },
+      {
+        "correct": false,
+        "item_id": "d09-q2",
+        "predicted": "",
+        "question": "What color label identifies the routing ledger at Cairn Vale?",
+        "raw_completion": "",
+        "reference": "plum",
+        "retrieved_source_ids": [
+          "d09"
+        ],
+        "source_id": "d09"
+      }
+    ],
+    "retrieval_enabled": true,
+    "schema_version": "1.0.0",
+    "scorer": "normalized_exact_match_v1",
+    "source_context_provided": true,
+    "split": "final",
+    "subject_id": "base-lexical-rag"
+  },
+  "note": "Single frozen final-split evaluation; no tuning performed on final.",
+  "raw_sft_lora": {
+    "artifact": {
+      "adapter_bytes": 943050,
+      "adapter_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/runs/p07_t02_final/raw_sft/adapter",
+      "adapter_sha256": "09ad858838827c1d32f8846db0133eb6fd8afaed19c973a0df785eb0a4c7ddaa",
+      "candidate_id": "cand-3b1e7e7608cc",
+      "context_id": "final-all",
+      "device": "cpu",
+      "elapsed_seconds": 4.3373,
+      "final_loss": 4.951278,
+      "initial_loss": 5.823695,
+      "loss_history": [
+        5.823695,
+        5.417102,
+        5.040407,
+        5.687321,
+        5.321432,
+        4.951278
+      ],
+      "metadata": {
+        "base_safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "frozen_base_digest": "d70a7be405ab378a3d5ad804a282d279893b1bc2ab6e9886fa0778f3c7e8f812",
+        "num_examples": 3,
+        "replay_examples": 0
+      },
+      "optimizer_steps": 6,
+      "param_l2_delta": 0.74572126,
+      "parent_artifact_id": null,
+      "parent_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "parent_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "peak_rss_bytes": 1190735872,
+      "proposal_id": "raw-sft-final",
+      "schema_version": "1.0.0",
+      "source_id": "d07-d09",
+      "status": "isolated",
+      "total_params": 134745408,
+      "trainable_params": 230400,
+      "training_config": {
+        "base_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "batch_size": 1,
+        "cpu_threads": 4,
+        "device": "cpu",
+        "gradient_accumulation_steps": 1,
+        "learning_rate": 0.0005,
+        "lora_alpha": 8,
+        "lora_dropout": 0.0,
+        "lora_rank": 4,
+        "max_grad_norm": 1.0,
+        "max_seq_length": 128,
+        "max_steps": 6,
+        "precision": "fp32",
+        "schema_version": "1.0.0",
+        "seed": 42,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "wall_clock_seconds": 600
+      }
+    },
+    "eval": {
+      "accuracy": 0.0,
+      "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 24,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "elapsed_seconds": 8.579,
+      "eval_id": "eval-d752235a76c9",
+      "metadata": {},
+      "num_correct": 0,
+      "num_total": 6,
+      "predictions": [
+        {
+          "correct": false,
+          "item_id": "d07-q1",
+          "predicted": "Birch Inlet's spare badge clips",
+          "question": "What color bin holds Birch Inlet's spare badge clips?",
+          "raw_completion": " Birch Inlet's spare badge clips.",
+          "reference": "coral",
+          "source_id": "d07"
+        },
+        {
+          "correct": false,
+          "item_id": "d07-q2",
+          "predicted": "On the 15th of the weekday, Birch Inlet recounts its badge clips",
+          "question": "On which weekday does Birch Inlet recount its badge clips?",
+          "raw_completion": " On the 15th of the weekday, Birch Inlet recounts its badge clips.",
+          "reference": "Monday",
+          "source_id": "d07"
+        },
+        {
+          "correct": false,
+          "item_id": "d08-q1",
+          "predicted": "Mallow Point's inspection tokens are made of wood and are not suitable for birds",
+          "question": "Which bird appears on Mallow Point's inspection tokens?",
+          "raw_completion": " Mallow Point's inspection tokens are made of wood and are not suitable for birds.",
+          "reference": "finch",
+          "source_id": "d08"
+        },
+        {
+          "correct": false,
+          "item_id": "d08-q2",
+          "predicted": "1",
+          "question": "What is the number of the pickup window for finished tokens at Mallow Point?",
+          "raw_completion": " 1\n\nWhat is the number of the pickup window for finished tokens at Mallow Point?",
+          "reference": "23",
+          "source_id": "d08"
+        },
+        {
+          "correct": false,
+          "item_id": "d09-q1",
+          "predicted": "Cairn Vale drawer number is 123456789012345",
+          "question": "What drawer number is used for blank routing slips at Cairn Vale?",
+          "raw_completion": " Cairn Vale drawer number is 123456789012345",
+          "reference": "57",
+          "source_id": "d09"
+        },
+        {
+          "correct": false,
+          "item_id": "d09-q2",
+          "predicted": "Cairn Vale has a routing ledger at Cairn Vale",
+          "question": "What color label identifies the routing ledger at Cairn Vale?",
+          "raw_completion": " Cairn Vale has a routing ledger at Cairn Vale.",
+          "reference": "plum",
+          "source_id": "d09"
+        }
+      ],
+      "retrieval_enabled": false,
+      "schema_version": "1.0.0",
+      "scorer": "normalized_exact_match_v1",
+      "source_context_provided": false,
+      "split": "final",
+      "subject_id": "raw-sft-lora"
+    }
+  },
+  "self_edit_failed_attempts": 0,
+  "self_edit_lora_d07": {
+    "adapter_bytes": 943050,
+    "candidate_id": "cand-80cd08f4d599",
+    "eval": {
+      "accuracy": 0.0,
+      "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 24,
+        "seed": 42,
+        "temperature": 0.0
+      },
+      "elapsed_seconds": 2.3533,
+      "eval_id": "eval-146e0dae92b9",
+      "metadata": {},
+      "num_correct": 0,
+      "num_total": 2,
+      "predictions": [
+        {
+          "correct": false,
+          "item_id": "d07-q1",
+          "predicted": "Birch Inlet's spare badge clips",
+          "question": "What color bin holds Birch Inlet's spare badge clips?",
+          "raw_completion": " Birch Inlet's spare badge clips.",
+          "reference": "coral",
+          "source_id": "d07"
+        },
+        {
+          "correct": false,
+          "item_id": "d07-q2",
+          "predicted": "On the 15th of the weekday, Birch Inlet recounts its badge clips",
+          "question": "On which weekday does Birch Inlet recount its badge clips?",
+          "raw_completion": " On the 15th of the weekday, Birch Inlet recounts its badge clips.",
+          "reference": "Monday",
+          "source_id": "d07"
+        }
+      ],
+      "retrieval_enabled": false,
+      "schema_version": "1.0.0",
+      "scorer": "normalized_exact_match_v1",
+      "source_context_provided": false,
+      "split": "final",
+      "subject_id": "self-edit-lora-d07"
+    },
+    "l2_delta": 0.35892135,
+    "loss_end": 3.543355,
+    "loss_start": 4.616316,
+    "source_id": "d07",
+    "steps": 4,
+    "trainable_params": 230400
+  },
+  "split": "final"
+}

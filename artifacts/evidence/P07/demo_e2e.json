@@ -1,0 +1,78 @@
+{
+  "dataset_version": "depot-bulletins-v1-e6103d39db6b259e",
+  "deployed_v1": "cand-b27860916220",
+  "deployed_v2": "cand-418b1a5be4d0",
+  "init": {
+    "data_dir": "C:\\Users\\Yash Avsarmal\\Desktop\\SEAL\\.shift\\demo_e2e\\data",
+    "db_path": "C:\\Users\\Yash Avsarmal\\Desktop\\SEAL\\.shift\\demo_e2e\\data\\registry.sqlite",
+    "schema_version": 1
+  },
+  "job1": {
+    "id": "job-3bae29ffd415",
+    "result": {
+      "baseline_accuracy": 0.0,
+      "baseline_eval_id": "eval-e837d81d9c67",
+      "candidate_ids": [
+        "cand-b27860916220"
+      ],
+      "elapsed_seconds": 27.1305,
+      "num_failed_proposals": 0,
+      "report_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/demo_e2e/data/runs/default/job-3bae29ffd415/run_report.json",
+      "run_id": "run-train-d01-s42"
+    },
+    "status": "succeeded"
+  },
+  "job2": {
+    "id": "job-ad1a96f55dd8",
+    "result": {
+      "baseline_accuracy": 0.0,
+      "baseline_eval_id": "eval-12093489b7ae",
+      "candidate_ids": [
+        "cand-418b1a5be4d0"
+      ],
+      "elapsed_seconds": 25.3797,
+      "num_failed_proposals": 0,
+      "report_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/demo_e2e/data/runs/default/job-ad1a96f55dd8/run_report.json",
+      "run_id": "run-train-d02-s43"
+    },
+    "status": "succeeded"
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "rolled_back_to": "cand-b27860916220",
+  "status_post_rollback": {
+    "active_deployment": {
+      "adapter_sha256": "b11f1b8a7e225c7ef0282db84ffa9251b3b9cb379bf6c73762f8bf98761c9699",
+      "candidate_id": "cand-b27860916220",
+      "deployed_at": "2026-12-29T18:29:59.802635+00:00",
+      "deployed_by": "demo-deployer",
+      "previous_candidate_id": "cand-418b1a5be4d0",
+      "slot": "default",
+      "tenant": "default"
+    },
+    "artifacts": 2,
+    "datasets": 1,
+    "jobs": 2,
+    "models": 1,
+    "schema_version": 1,
+    "slot": "default",
+    "tenant": "default"
+  },
+  "status_pre_rollback": {
+    "active_deployment": {
+      "adapter_sha256": "de191c26a6f726dc4b22657ba6d8916d4676907ba29fce09620cd387c43aec17",
+      "candidate_id": "cand-418b1a5be4d0",
+      "deployed_at": "2026-12-29T18:29:59.237371+00:00",
+      "deployed_by": "demo-deployer",
+      "previous_candidate_id": "cand-b27860916220",
+      "slot": "default",
+      "tenant": "default"
+    },
+    "artifacts": 2,
+    "datasets": 1,
+    "jobs": 2,
+    "models": 1,
+    "schema_version": 1,
+    "slot": "default",
+    "tenant": "default"
+  }
+}

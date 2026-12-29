@@ -1,0 +1,96 @@
+{
+  "few_shot": {
+    "exact_match": false,
+    "expected": "7 0 6\n0 9 8",
+    "final_loss": 2.340847,
+    "initial_loss": 2.136709,
+    "l2_delta": 0.37470245,
+    "predicted": "",
+    "steps": 4,
+    "task_id": "grid-flip-h-1",
+    "trainable_params": 230400
+  },
+  "p02_t01_round1_trials": 2,
+  "p02_t01_round2_trials": 2,
+  "policy_r1": {
+    "adapter_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/runs/p02_verify/policy_r1/policy_adapter",
+    "adapter_sha256": "03c5b7bd07cdbd23210e42909ac1f5ea21393e68eb3a22c85459989ade4ef854",
+    "base_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "mean_reward": 0.296216,
+    "metadata": {
+      "adapter_bytes": 943050,
+      "algorithm": "rest_em_selective_sft_v1",
+      "elapsed_seconds": 5.3898,
+      "final_loss": 0.452839,
+      "initial_loss": 0.468361,
+      "loss_history": [
+        0.468361,
+        0.460758,
+        0.452839
+      ],
+      "optimizer_steps": 3,
+      "paper_ref": "arXiv:2506.10943v2 Section 3.1 Algorithm 1 step 8",
+      "param_l2_delta": 0.21470379,
+      "trainable_params": 230400,
+      "trajectories_count": 1
+    },
+    "parent_policy_id": "base-policy-v0",
+    "policy_id": "policy-r1-08bbebee65",
+    "round_index": 1,
+    "schema_version": "1.0.0",
+    "selected_proposal_ids": [
+      "prop-b874a323843b"
+    ],
+    "status": "active"
+  },
+  "policy_r2": {
+    "adapter_path": "C:/Users/Yash Avsarmal/Desktop/SEAL/.shift/runs/p02_verify/policy_r2/policy_adapter",
+    "adapter_sha256": "4aad29f4b93c3051b9e772b496c3252ba32ed68345ae5173e3edd138572fc831",
+    "base_model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "mean_reward": 0.296054,
+    "metadata": {
+      "adapter_bytes": 943050,
+      "algorithm": "rest_em_selective_sft_v1",
+      "elapsed_seconds": 5.0869,
+      "final_loss": 0.456062,
+      "initial_loss": 0.471383,
+      "loss_history": [
+        0.471383,
+        0.463907,
+        0.456062
+      ],
+      "optimizer_steps": 3,
+      "paper_ref": "arXiv:2506.10943v2 Section 3.1 Algorithm 1 step 8",
+      "param_l2_delta": 0.21471933,
+      "trainable_params": 230400,
+      "trajectories_count": 1
+    },
+    "parent_policy_id": "policy-r1-08bbebee65",
+    "policy_id": "policy-r2-bc4f764565",
+    "round_index": 2,
+    "schema_version": "1.0.0",
+    "selected_proposal_ids": [
+      "prop-f96124a31c98"
+    ],
+    "status": "active"
+  },
+  "round1_accs": [
+    0.0,
+    0.0
+  ],
+  "round1_rewards": [
+    0.295439,
+    0.296216
+  ],
+  "round2_accs": [
+    0.0,
+    0.0
+  ],
+  "round2_rewards": [
+    0.296054,
+    0.295746
+  ],
+  "strict_selected_count": 0
+}

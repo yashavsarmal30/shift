@@ -1,0 +1,1939 @@
+{
+  "generated_at": "2026-12-29T19:19:04.178676+00:00",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.14",
+    "cpu_count": 8,
+    "total_ram_bytes": 16901771264,
+    "available_ram_bytes": 2081185792,
+    "gpu_summary": "NVIDIA GeForce MX350, 582.78, 2048 MiB, 1965 MiB",
+    "torch_version": "2.7.1+cpu",
+    "cuda_available": false,
+    "selected_device": "cpu"
+  },
+  "config": {
+    "max_steps": 15,
+    "qa_upper_steps": 25,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "learning_rate": 0.0005,
+    "seed": 42,
+    "decoding": "greedy, max_new_tokens=24"
+  },
+  "elapsed_seconds": 267.44,
+  "datasets": [
+    {
+      "dataset_id": "squad-v1.1-val-5art",
+      "title": "SQuAD v1.1 (Real Wikipedia Slice)",
+      "license": "CC-BY-SA-4.0",
+      "description": "5 diverse Wikipedia passages (21 real-world questions) from general-knowledge/data/squad_val.json.",
+      "num_passages": 5,
+      "num_questions": 21,
+      "passage_titles": [
+        "Normans",
+        "Martin Luther",
+        "Amazon rainforest",
+        "Pharmacy",
+        "Kenya"
+      ],
+      "methods": [
+        {
+          "method": "Base (closed-book)",
+          "num_total": 21,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.015038,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 18.5478,
+          "training": null,
+          "predictions": [
+            {
+              "item_id": "squad-120-q1",
+              "source_id": "squad-120",
+              "question": "When did the Normans attack Dyrrachium?",
+              "reference": "1185",
+              "predicted": "The Normans attacked Dyrrachium in 507 AD",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q2",
+              "source_id": "squad-120",
+              "question": "What was the naval base called?",
+              "reference": "Dyrrachium",
+              "predicted": "The naval base was called Fort Sumter",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q3",
+              "source_id": "squad-120",
+              "question": "Where was Dyrrachium located?",
+              "reference": "the Adriatic",
+              "predicted": "Dyrrachium was located in the region of Dyrrachium, which was a Roman province",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q1",
+              "source_id": "squad-400",
+              "question": "Where was the language Luther used in his translations spoken?",
+              "reference": "Saxon chancellery",
+              "predicted": "Luther used in his translations was spoken in Germany",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q2",
+              "source_id": "squad-400",
+              "question": "Which Germans could understand the language Luther used?",
+              "reference": "northern and southern",
+              "predicted": "Luther used the German language",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q3",
+              "source_id": "squad-400",
+              "question": "What group did Luther want to understand his works?",
+              "reference": "everyday Germans",
+              "predicted": "Luther wanted to understand his works",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q4",
+              "source_id": "squad-400",
+              "question": "Why did he want to make the language accessible to people?",
+              "reference": "read it without hindrance",
+              "predicted": "He wanted to make the language accessible to people because he believed that language is the most important thing in life",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q5",
+              "source_id": "squad-400",
+              "question": "To promote accessibility of the works, what did Luther remove?",
+              "reference": "impediments and difficulties",
+              "predicted": "Luther removed the text of the Bible from the public domain",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q1",
+              "source_id": "squad-800",
+              "question": "What change in conditions may make the Amazon rainforest unsustainable?",
+              "reference": "reduced rainfall and increased temperatures",
+              "predicted": "The Amazon rainforest may become unsustainable if the Amazon is cut down or destroyed",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q2",
+              "source_id": "squad-800",
+              "question": "A complete loss of rainforest cover may be caused by what type of emissions?",
+              "reference": "greenhouse gas emissions",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q3",
+              "source_id": "squad-800",
+              "question": "If one computer model turns out correct, by what year would there be a nearly complete loss of rainforest in the Amazon basin?",
+              "reference": "2100",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q4",
+              "source_id": "squad-800",
+              "question": "How long may the Amazon rainforest be threatened, according to some computer models?",
+              "reference": "though the 21st century",
+              "predicted": "The Amazon rainforest is threatened by deforestation and climate change",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q5",
+              "source_id": "squad-800",
+              "question": "What are the main threats facing the Amazon rainforest in the current century?",
+              "reference": "climate change in addition to deforestation",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q1",
+              "source_id": "squad-1200",
+              "question": "What word is the word pharmacy taken from?",
+              "reference": "its root word pharma",
+              "predicted": "pharmacy",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q2",
+              "source_id": "squad-1200",
+              "question": "What goods were sold in a pharma?",
+              "reference": "ingredients for medicines, sold tobacco and patent medicines",
+              "predicted": "The pharma sold a variety of medicines, including antibiotics, antacids, and pain relievers",
+              "exact_match": false,
+              "token_f1": 0.315789,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q3",
+              "source_id": "squad-1200",
+              "question": "What did the Greek root pharmakos imply?",
+              "reference": "sorcery or even poison",
+              "predicted": "The Greek root pharmakos (meaning \"to drink\") was used to describe the practice of drinking wine",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q4",
+              "source_id": "squad-1200",
+              "question": "How would the word apothecary be viewed by contemporary English speakers?",
+              "reference": "outdated or only approproriate if herbal remedies were on offer to a large extent",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q5",
+              "source_id": "squad-1200",
+              "question": "What else was used by pharmas?",
+              "reference": "many other herbs not listed",
+              "predicted": "The company used a variety of medications, including antibiotics, antiviral drugs, and immunosuppressants, to treat the disease",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q1",
+              "source_id": "squad-1600",
+              "question": "Where do many merchants and explorers go?",
+              "reference": "the Kenyan Coast",
+              "predicted": "Many merchants and explorers travel to distant lands to trade goods and explore new territories",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q2",
+              "source_id": "squad-1600",
+              "question": "What is an important Swahili settlement along the coast?",
+              "reference": "City of Malindi",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q3",
+              "source_id": "squad-1600",
+              "question": "When was the City of Malindi established?",
+              "reference": "14th century",
+              "predicted": "The City of Malindi was established in 1960",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "Lexical RAG (top-1)",
+          "num_total": 21,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.044516,
+          "contains_gold_count": 3,
+          "contains_gold_rate": 0.142857,
+          "retrieval_enabled": true,
+          "source_context_provided": true,
+          "elapsed_seconds": 19.2356,
+          "training": null,
+          "predictions": [
+            {
+              "item_id": "squad-120-q1",
+              "source_id": "squad-120",
+              "question": "When did the Normans attack Dyrrachium?",
+              "reference": "1185",
+              "predicted": "The Normans attacked Dyrrachium in 1185",
+              "exact_match": false,
+              "token_f1": 0.333333,
+              "contains_gold": true,
+              "retrieved_source_ids": [
+                "squad-120"
+              ]
+            },
+            {
+              "item_id": "squad-120-q2",
+              "source_id": "squad-120",
+              "question": "What was the naval base called?",
+              "reference": "Dyrrachium",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-120-q3",
+              "source_id": "squad-120",
+              "question": "Where was Dyrrachium located?",
+              "reference": "the Adriatic",
+              "predicted": "Dyrrachium was located in the Adriatic Sea",
+              "exact_match": false,
+              "token_f1": 0.285714,
+              "contains_gold": true,
+              "retrieved_source_ids": [
+                "squad-120"
+              ]
+            },
+            {
+              "item_id": "squad-400-q1",
+              "source_id": "squad-400",
+              "question": "Where was the language Luther used in his translations spoken?",
+              "reference": "Saxon chancellery",
+              "predicted": "Martin Luther used the variant of German spoken at the Saxon chancellery, intelligible to both northern and southern Germans",
+              "exact_match": false,
+              "token_f1": 0.210526,
+              "contains_gold": true,
+              "retrieved_source_ids": [
+                "squad-400"
+              ]
+            },
+            {
+              "item_id": "squad-400-q2",
+              "source_id": "squad-400",
+              "question": "Which Germans could understand the language Luther used?",
+              "reference": "northern and southern",
+              "predicted": "Martin Luther",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-400"
+              ]
+            },
+            {
+              "item_id": "squad-400-q3",
+              "source_id": "squad-400",
+              "question": "What group did Luther want to understand his works?",
+              "reference": "everyday Germans",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-400"
+              ]
+            },
+            {
+              "item_id": "squad-400-q4",
+              "source_id": "squad-400",
+              "question": "Why did he want to make the language accessible to people?",
+              "reference": "read it without hindrance",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-400"
+              ]
+            },
+            {
+              "item_id": "squad-400-q5",
+              "source_id": "squad-400",
+              "question": "To promote accessibility of the works, what did Luther remove?",
+              "reference": "impediments and difficulties",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-800-q1",
+              "source_id": "squad-800",
+              "question": "What change in conditions may make the Amazon rainforest unsustainable?",
+              "reference": "reduced rainfall and increased temperatures",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-800"
+              ]
+            },
+            {
+              "item_id": "squad-800-q2",
+              "source_id": "squad-800",
+              "question": "A complete loss of rainforest cover may be caused by what type of emissions?",
+              "reference": "greenhouse gas emissions",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-800"
+              ]
+            },
+            {
+              "item_id": "squad-800-q3",
+              "source_id": "squad-800",
+              "question": "If one computer model turns out correct, by what year would there be a nearly complete loss of rainforest in the Amazon basin?",
+              "reference": "2100",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-800"
+              ]
+            },
+            {
+              "item_id": "squad-800-q4",
+              "source_id": "squad-800",
+              "question": "How long may the Amazon rainforest be threatened, according to some computer models?",
+              "reference": "though the 21st century",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-800"
+              ]
+            },
+            {
+              "item_id": "squad-800-q5",
+              "source_id": "squad-800",
+              "question": "What are the main threats facing the Amazon rainforest in the current century?",
+              "reference": "climate change in addition to deforestation",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-800"
+              ]
+            },
+            {
+              "item_id": "squad-1200-q1",
+              "source_id": "squad-1200",
+              "question": "What word is the word pharmacy taken from?",
+              "reference": "its root word pharma",
+              "predicted": "The word pharmacy is taken from the Greek word Pharmakeia, which is derived from the Greek word Pharmakeia",
+              "exact_match": false,
+              "token_f1": 0.105263,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-1200-q2",
+              "source_id": "squad-1200",
+              "question": "What goods were sold in a pharma?",
+              "reference": "ingredients for medicines, sold tobacco and patent medicines",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-1200-q3",
+              "source_id": "squad-1200",
+              "question": "What did the Greek root pharmakos imply?",
+              "reference": "sorcery or even poison",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-1200-q4",
+              "source_id": "squad-1200",
+              "question": "How would the word apothecary be viewed by contemporary English speakers?",
+              "reference": "outdated or only approproriate if herbal remedies were on offer to a large extent",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-1200-q5",
+              "source_id": "squad-1200",
+              "question": "What else was used by pharmas?",
+              "reference": "many other herbs not listed",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1200"
+              ]
+            },
+            {
+              "item_id": "squad-1600-q1",
+              "source_id": "squad-1600",
+              "question": "Where do many merchants and explorers go?",
+              "reference": "the Kenyan Coast",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1600"
+              ]
+            },
+            {
+              "item_id": "squad-1600-q2",
+              "source_id": "squad-1600",
+              "question": "What is an important Swahili settlement along the coast?",
+              "reference": "City of Malindi",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1600"
+              ]
+            },
+            {
+              "item_id": "squad-1600-q3",
+              "source_id": "squad-1600",
+              "question": "When was the City of Malindi established?",
+              "reference": "14th century",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "squad-1600"
+              ]
+            }
+          ]
+        },
+        {
+          "method": "Raw-Passage SFT LoRA",
+          "num_total": 21,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.021819,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 28.0611,
+          "training": {
+            "candidate_id": "cand-826da7513809",
+            "steps": 15,
+            "trainable_params": 460800,
+            "initial_loss": 3.369972,
+            "final_loss": 2.558999,
+            "loss_history": [
+              3.369972,
+              3.594817,
+              2.893524,
+              3.21588,
+              2.62478,
+              3.185069,
+              3.491976,
+              2.825561,
+              3.181426,
+              2.591601,
+              3.019349,
+              3.38349,
+              2.744022,
+              3.145633,
+              2.558999
+            ],
+            "param_l2_delta": 2.28718438,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 17.8159,
+            "peak_rss_bytes": 1328648192
+          },
+          "predictions": [
+            {
+              "item_id": "squad-120-q1",
+              "source_id": "squad-120",
+              "question": "When did the Normans attack Dyrrachium?",
+              "reference": "1185",
+              "predicted": "The Normans attacked Dyrrachium in 507 AD",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q2",
+              "source_id": "squad-120",
+              "question": "What was the naval base called?",
+              "reference": "Dyrrachium",
+              "predicted": "The naval base was called the USS Maddox",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q3",
+              "source_id": "squad-120",
+              "question": "Where was Dyrrachium located?",
+              "reference": "the Adriatic",
+              "predicted": "Dyrrachium was located in the Peloponnese region of Greece",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q1",
+              "source_id": "squad-400",
+              "question": "Where was the language Luther used in his translations spoken?",
+              "reference": "Saxon chancellery",
+              "predicted": "Luther used in his translations was spoken in Germany",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q2",
+              "source_id": "squad-400",
+              "question": "Which Germans could understand the language Luther used?",
+              "reference": "northern and southern",
+              "predicted": "The answer is:",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q3",
+              "source_id": "squad-400",
+              "question": "What group did Luther want to understand his works?",
+              "reference": "everyday Germans",
+              "predicted": "Luther wanted to understand his works",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q4",
+              "source_id": "squad-400",
+              "question": "Why did he want to make the language accessible to people?",
+              "reference": "read it without hindrance",
+              "predicted": "He wanted to make the language accessible to people because he believed that the language should be able to be understood by everyone",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q5",
+              "source_id": "squad-400",
+              "question": "To promote accessibility of the works, what did Luther remove?",
+              "reference": "impediments and difficulties",
+              "predicted": "Luther removed the text of the Bible from the public domain",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q1",
+              "source_id": "squad-800",
+              "question": "What change in conditions may make the Amazon rainforest unsustainable?",
+              "reference": "reduced rainfall and increased temperatures",
+              "predicted": "The Amazon rainforest is unsustainable because it is being destroyed at an alarming rate",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q2",
+              "source_id": "squad-800",
+              "question": "A complete loss of rainforest cover may be caused by what type of emissions?",
+              "reference": "greenhouse gas emissions",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q3",
+              "source_id": "squad-800",
+              "question": "If one computer model turns out correct, by what year would there be a nearly complete loss of rainforest in the Amazon basin?",
+              "reference": "2100",
+              "predicted": "The Amazon basin is a large, tropical region of the world that is home to an estimated 10% of all",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q4",
+              "source_id": "squad-800",
+              "question": "How long may the Amazon rainforest be threatened, according to some computer models?",
+              "reference": "though the 21st century",
+              "predicted": "The Amazon rainforest is threatened by deforestation and land-use changes",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q5",
+              "source_id": "squad-800",
+              "question": "What are the main threats facing the Amazon rainforest in the current century?",
+              "reference": "climate change in addition to deforestation",
+              "predicted": "The Amazon rainforest is facing severe threats from deforestation and climate change",
+              "exact_match": false,
+              "token_f1": 0.352941,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q1",
+              "source_id": "squad-1200",
+              "question": "What word is the word pharmacy taken from?",
+              "reference": "its root word pharma",
+              "predicted": "pharmacy",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q2",
+              "source_id": "squad-1200",
+              "question": "What goods were sold in a pharma?",
+              "reference": "ingredients for medicines, sold tobacco and patent medicines",
+              "predicted": "The answer to this question is:",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q3",
+              "source_id": "squad-1200",
+              "question": "What did the Greek root pharmakos imply?",
+              "reference": "sorcery or even poison",
+              "predicted": "The Greek root pharmakos implied the use of a drug or a substance for its medicinal or therapeutic purposes",
+              "exact_match": false,
+              "token_f1": 0.105263,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q4",
+              "source_id": "squad-1200",
+              "question": "How would the word apothecary be viewed by contemporary English speakers?",
+              "reference": "outdated or only approproriate if herbal remedies were on offer to a large extent",
+              "predicted": "The word apothecary is viewed as a somewhat archaic term for a person who makes medicines",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q5",
+              "source_id": "squad-1200",
+              "question": "What else was used by pharmas?",
+              "reference": "many other herbs not listed",
+              "predicted": "The drug was used by pharmas to treat a variety of conditions",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q1",
+              "source_id": "squad-1600",
+              "question": "Where do many merchants and explorers go?",
+              "reference": "the Kenyan Coast",
+              "predicted": "The answer to this question is:",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q2",
+              "source_id": "squad-1600",
+              "question": "What is an important Swahili settlement along the coast?",
+              "reference": "City of Malindi",
+              "predicted": "The Swahili settlement along the coast is an important Swahili settlement",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q3",
+              "source_id": "squad-1600",
+              "question": "When was the City of Malindi established?",
+              "reference": "14th century",
+              "predicted": "The City of Malindi was established in 1990",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "Self-Edit LoRA (model QA)",
+          "num_total": 21,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.013605,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 15.9851,
+          "training": {
+            "candidate_id": "cand-afdf8f5ddf53",
+            "steps": 15,
+            "trainable_params": 460800,
+            "initial_loss": 3.823477,
+            "final_loss": 0.502874,
+            "loss_history": [
+              3.823477,
+              2.295469,
+              5.302084,
+              5.460144,
+              6.701805,
+              5.428552,
+              1.254251,
+              3.096541,
+              2.575332,
+              0.725297,
+              2.697896,
+              2.701245,
+              2.480612,
+              2.371873,
+              0.502874
+            ],
+            "param_l2_delta": 2.4932206,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 5.6268,
+            "peak_rss_bytes": 1328648192,
+            "proposals_accepted": 4,
+            "proposal_failures": 3,
+            "examples_generated": 8
+          },
+          "predictions": [
+            {
+              "item_id": "squad-120-q1",
+              "source_id": "squad-120",
+              "question": "When did the Normans attack Dyrrachium?",
+              "reference": "1185",
+              "predicted": "1086",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q2",
+              "source_id": "squad-120",
+              "question": "What was the naval base called?",
+              "reference": "Dyrrachium",
+              "predicted": "The naval base was called Alexandria",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q3",
+              "source_id": "squad-120",
+              "question": "Where was Dyrrachium located?",
+              "reference": "the Adriatic",
+              "predicted": "Dyrrachium",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q1",
+              "source_id": "squad-400",
+              "question": "Where was the language Luther used in his translations spoken?",
+              "reference": "Saxon chancellery",
+              "predicted": "Germany",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q2",
+              "source_id": "squad-400",
+              "question": "Which Germans could understand the language Luther used?",
+              "reference": "northern and southern",
+              "predicted": "1",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q3",
+              "source_id": "squad-400",
+              "question": "What group did Luther want to understand his works?",
+              "reference": "everyday Germans",
+              "predicted": "Luther",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q4",
+              "source_id": "squad-400",
+              "question": "Why did he want to make the language accessible to people?",
+              "reference": "read it without hindrance",
+              "predicted": "He wanted to make the language accessible to people",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q5",
+              "source_id": "squad-400",
+              "question": "To promote accessibility of the works, what did Luther remove?",
+              "reference": "impediments and difficulties",
+              "predicted": "1",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q1",
+              "source_id": "squad-800",
+              "question": "What change in conditions may make the Amazon rainforest unsustainable?",
+              "reference": "reduced rainfall and increased temperatures",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q2",
+              "source_id": "squad-800",
+              "question": "A complete loss of rainforest cover may be caused by what type of emissions?",
+              "reference": "greenhouse gas emissions",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q3",
+              "source_id": "squad-800",
+              "question": "If one computer model turns out correct, by what year would there be a nearly complete loss of rainforest in the Amazon basin?",
+              "reference": "2100",
+              "predicted": "2020",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q4",
+              "source_id": "squad-800",
+              "question": "How long may the Amazon rainforest be threatened, according to some computer models?",
+              "reference": "though the 21st century",
+              "predicted": "100 years",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q5",
+              "source_id": "squad-800",
+              "question": "What are the main threats facing the Amazon rainforest in the current century?",
+              "reference": "climate change in addition to deforestation",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.285714,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q1",
+              "source_id": "squad-1200",
+              "question": "What word is the word pharmacy taken from?",
+              "reference": "its root word pharma",
+              "predicted": "pharmacy",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q2",
+              "source_id": "squad-1200",
+              "question": "What goods were sold in a pharma?",
+              "reference": "ingredients for medicines, sold tobacco and patent medicines",
+              "predicted": "Pharma",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q3",
+              "source_id": "squad-1200",
+              "question": "What did the Greek root pharmakos imply?",
+              "reference": "sorcery or even poison",
+              "predicted": "The Greek root pharmakos implied the practice of medicine",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q4",
+              "source_id": "squad-1200",
+              "question": "How would the word apothecary be viewed by contemporary English speakers?",
+              "reference": "outdated or only approproriate if herbal remedies were on offer to a large extent",
+              "predicted": "apothecary",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q5",
+              "source_id": "squad-1200",
+              "question": "What else was used by pharmas?",
+              "reference": "many other herbs not listed",
+              "predicted": "The exact short answer is:",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q1",
+              "source_id": "squad-1600",
+              "question": "Where do many merchants and explorers go?",
+              "reference": "the Kenyan Coast",
+              "predicted": "The sea",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q2",
+              "source_id": "squad-1600",
+              "question": "What is an important Swahili settlement along the coast?",
+              "reference": "City of Malindi",
+              "predicted": "The Swahili settlement along the coast is important",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q3",
+              "source_id": "squad-1600",
+              "question": "When was the City of Malindi established?",
+              "reference": "14th century",
+              "predicted": "1960",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "QA-SFT LoRA (upper bound)",
+          "num_total": 21,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.013605,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 10.0214,
+          "training": {
+            "candidate_id": "cand-1a81c003fdde",
+            "steps": 25,
+            "trainable_params": 460800,
+            "initial_loss": 1.676806,
+            "final_loss": 4.039148,
+            "loss_history": [
+              1.676806,
+              4.382032,
+              7.164568,
+              5.383771,
+              7.16977,
+              7.818539,
+              4.103392,
+              6.046676,
+              3.039455,
+              1.596982,
+              1.434876,
+              3.469345,
+              2.91155,
+              6.984152,
+              5.166862,
+              4.220608,
+              6.264417,
+              4.867751,
+              4.87312,
+              2.398706,
+              1.004129,
+              0.797909,
+              3.294232,
+              4.471738,
+              4.039148
+            ],
+            "param_l2_delta": 2.72188745,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 11.5767,
+            "peak_rss_bytes": 1328648192,
+            "note": "Memorization ceiling using QA pairs directly; not held-out generalization."
+          },
+          "predictions": [
+            {
+              "item_id": "squad-120-q1",
+              "source_id": "squad-120",
+              "question": "When did the Normans attack Dyrrachium?",
+              "reference": "1185",
+              "predicted": "1085",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q2",
+              "source_id": "squad-120",
+              "question": "What was the naval base called?",
+              "reference": "Dyrrachium",
+              "predicted": "Alexandria",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-120-q3",
+              "source_id": "squad-120",
+              "question": "Where was Dyrrachium located?",
+              "reference": "the Adriatic",
+              "predicted": "Dyrrachium",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q1",
+              "source_id": "squad-400",
+              "question": "Where was the language Luther used in his translations spoken?",
+              "reference": "Saxon chancellery",
+              "predicted": "Germany",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q2",
+              "source_id": "squad-400",
+              "question": "Which Germans could understand the language Luther used?",
+              "reference": "northern and southern",
+              "predicted": "The German language",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q3",
+              "source_id": "squad-400",
+              "question": "What group did Luther want to understand his works?",
+              "reference": "everyday Germans",
+              "predicted": "The Catholic Church",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q4",
+              "source_id": "squad-400",
+              "question": "Why did he want to make the language accessible to people?",
+              "reference": "read it without hindrance",
+              "predicted": "to make the language more understandable",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-400-q5",
+              "source_id": "squad-400",
+              "question": "To promote accessibility of the works, what did Luther remove?",
+              "reference": "impediments and difficulties",
+              "predicted": "books",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q1",
+              "source_id": "squad-800",
+              "question": "What change in conditions may make the Amazon rainforest unsustainable?",
+              "reference": "reduced rainfall and increased temperatures",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q2",
+              "source_id": "squad-800",
+              "question": "A complete loss of rainforest cover may be caused by what type of emissions?",
+              "reference": "greenhouse gas emissions",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q3",
+              "source_id": "squad-800",
+              "question": "If one computer model turns out correct, by what year would there be a nearly complete loss of rainforest in the Amazon basin?",
+              "reference": "2100",
+              "predicted": "2025",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q4",
+              "source_id": "squad-800",
+              "question": "How long may the Amazon rainforest be threatened, according to some computer models?",
+              "reference": "though the 21st century",
+              "predicted": "100 years",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-800-q5",
+              "source_id": "squad-800",
+              "question": "What are the main threats facing the Amazon rainforest in the current century?",
+              "reference": "climate change in addition to deforestation",
+              "predicted": "deforestation",
+              "exact_match": false,
+              "token_f1": 0.285714,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q1",
+              "source_id": "squad-1200",
+              "question": "What word is the word pharmacy taken from?",
+              "reference": "its root word pharma",
+              "predicted": "pharmacy",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q2",
+              "source_id": "squad-1200",
+              "question": "What goods were sold in a pharma?",
+              "reference": "ingredients for medicines, sold tobacco and patent medicines",
+              "predicted": "antibiotics",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q3",
+              "source_id": "squad-1200",
+              "question": "What did the Greek root pharmakos imply?",
+              "reference": "sorcery or even poison",
+              "predicted": "a person who uses drugs",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q4",
+              "source_id": "squad-1200",
+              "question": "How would the word apothecary be viewed by contemporary English speakers?",
+              "reference": "outdated or only approproriate if herbal remedies were on offer to a large extent",
+              "predicted": "a place where people would buy medicines",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1200-q5",
+              "source_id": "squad-1200",
+              "question": "What else was used by pharmas?",
+              "reference": "many other herbs not listed",
+              "predicted": "antibiotics",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q1",
+              "source_id": "squad-1600",
+              "question": "Where do many merchants and explorers go?",
+              "reference": "the Kenyan Coast",
+              "predicted": "the sea",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q2",
+              "source_id": "squad-1600",
+              "question": "What is an important Swahili settlement along the coast?",
+              "reference": "City of Malindi",
+              "predicted": "Kisumu",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "squad-1600-q3",
+              "source_id": "squad-1600",
+              "question": "When was the City of Malindi established?",
+              "reference": "14th century",
+              "predicted": "1600",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dataset_id": "depot-bulletins-v1-reward",
+      "title": "Depot Bulletins v1 (Unseen Fictional Facts)",
+      "license": "MIT",
+      "description": "3 fictional operational bulletins (6 closed-book QA pairs) with zero pretraining contamination.",
+      "num_passages": 3,
+      "num_questions": 6,
+      "passage_titles": [
+        "Sedge Wharf",
+        "Elm Hollow",
+        "Linden Reach"
+      ],
+      "methods": [
+        {
+          "method": "Base (closed-book)",
+          "num_total": 6,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.0,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 5.1647,
+          "training": null,
+          "predictions": [
+            {
+              "item_id": "d04-q1",
+              "source_id": "d04",
+              "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+              "reference": "amber",
+              "predicted": "The tray for empty meter sleeves at Sedge Wharf is a red tray",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d04-q2",
+              "source_id": "d04",
+              "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+              "reference": "Thursday",
+              "predicted": "",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q1",
+              "source_id": "d05",
+              "question": "Which animal is on Elm Hollow's cart permit seal?",
+              "reference": "otter",
+              "predicted": "The animal on Elm Hollow's cart permit seal is a seal",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q2",
+              "source_id": "d05",
+              "question": "What is the counter number for permit-box collection at Elm Hollow?",
+              "reference": "34",
+              "predicted": "1",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q1",
+              "source_id": "d06",
+              "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+              "reference": "41",
+              "predicted": "The drawer labeled \"Linden Reach\" is the one that holds undated tickets",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q2",
+              "source_id": "d06",
+              "question": "What color label marks the ticket register at Linden Reach?",
+              "reference": "teal",
+              "predicted": "The ticket register at Linden Reach is marked with a red label",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "Lexical RAG (top-1)",
+          "num_total": 6,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.222222,
+          "contains_gold_count": 2,
+          "contains_gold_rate": 0.333333,
+          "retrieval_enabled": true,
+          "source_context_provided": true,
+          "elapsed_seconds": 5.9488,
+          "training": null,
+          "predictions": [
+            {
+              "item_id": "d04-q1",
+              "source_id": "d04",
+              "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+              "reference": "amber",
+              "predicted": "The tray for empty meter sleeves at Sedge Wharf is a light blue",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "d04"
+              ]
+            },
+            {
+              "item_id": "d04-q2",
+              "source_id": "d04",
+              "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+              "reference": "Thursday",
+              "predicted": "Sedge Wharf: On which weekday does Sedge Wharf count its meter sleeves?",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "d04"
+              ]
+            },
+            {
+              "item_id": "d05-q1",
+              "source_id": "d05",
+              "question": "Which animal is on Elm Hollow's cart permit seal?",
+              "reference": "otter",
+              "predicted": "The otter seal",
+              "exact_match": false,
+              "token_f1": 0.666667,
+              "contains_gold": true,
+              "retrieved_source_ids": [
+                "d05"
+              ]
+            },
+            {
+              "item_id": "d05-q2",
+              "source_id": "d05",
+              "question": "What is the counter number for permit-box collection at Elm Hollow?",
+              "reference": "34",
+              "predicted": "Elm Hollow",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "d05"
+              ]
+            },
+            {
+              "item_id": "d06-q1",
+              "source_id": "d06",
+              "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+              "reference": "41",
+              "predicted": "drawer 41",
+              "exact_match": false,
+              "token_f1": 0.666667,
+              "contains_gold": true,
+              "retrieved_source_ids": [
+                "d06"
+              ]
+            },
+            {
+              "item_id": "d06-q2",
+              "source_id": "d06",
+              "question": "What color label marks the ticket register at Linden Reach?",
+              "reference": "teal",
+              "predicted": "Linden Reach: Linden Reach sorts undated tickets into drawer 41. Its ticket register carries a",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": [
+                "d06"
+              ]
+            }
+          ]
+        },
+        {
+          "method": "Raw-Passage SFT LoRA",
+          "num_total": 6,
+          "exact_match_count": 0,
+          "exact_match_rate": 0.0,
+          "mean_token_f1": 0.0,
+          "contains_gold_count": 0,
+          "contains_gold_rate": 0.0,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 5.562,
+          "training": {
+            "candidate_id": "cand-9e508a2f3af2",
+            "steps": 15,
+            "trainable_params": 460800,
+            "initial_loss": 5.473004,
+            "final_loss": 4.599234,
+            "loss_history": [
+              5.473004,
+              5.204978,
+              5.685712,
+              5.222138,
+              5.035662,
+              5.452973,
+              5.030593,
+              4.838383,
+              5.180476,
+              4.835207,
+              4.606794,
+              4.893147,
+              4.604443,
+              4.345469,
+              4.599234
+            ],
+            "param_l2_delta": 2.87862628,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 6.9015,
+            "peak_rss_bytes": 1328648192
+          },
+          "predictions": [
+            {
+              "item_id": "d04-q1",
+              "source_id": "d04",
+              "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+              "reference": "amber",
+              "predicted": "The tray for empty meter sleeves at Sedge Wharf is a red tray",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d04-q2",
+              "source_id": "d04",
+              "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+              "reference": "Thursday",
+              "predicted": "On the 1st of January",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q1",
+              "source_id": "d05",
+              "question": "Which animal is on Elm Hollow's cart permit seal?",
+              "reference": "otter",
+              "predicted": "The animal is a beaver",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q2",
+              "source_id": "d05",
+              "question": "What is the counter number for permit-box collection at Elm Hollow?",
+              "reference": "34",
+              "predicted": "1",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q1",
+              "source_id": "d06",
+              "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+              "reference": "41",
+              "predicted": "The drawer labeled \"Dates\" is the one that holds undated tickets",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q2",
+              "source_id": "d06",
+              "question": "What color label marks the ticket register at Linden Reach?",
+              "reference": "teal",
+              "predicted": "The ticket register at Linden Reach is marked with a red label",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "Self-Edit LoRA (model QA)",
+          "num_total": 6,
+          "exact_match_count": 1,
+          "exact_match_rate": 0.166667,
+          "mean_token_f1": 0.166667,
+          "contains_gold_count": 1,
+          "contains_gold_rate": 0.166667,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 1.5589,
+          "training": {
+            "candidate_id": "cand-7128a59276f9",
+            "steps": 15,
+            "trainable_params": 460800,
+            "initial_loss": 5.480511,
+            "final_loss": 0.411582,
+            "loss_history": [
+              5.480511,
+              5.218677,
+              4.383234,
+              4.182884,
+              3.352886,
+              3.155106,
+              2.574362,
+              2.417666,
+              1.839242,
+              1.748875,
+              1.139308,
+              1.314562,
+              0.534189,
+              1.159929,
+              0.411582
+            ],
+            "param_l2_delta": 3.10583086,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 5.5976,
+            "peak_rss_bytes": 1328648192,
+            "proposals_accepted": 1,
+            "proposal_failures": 5,
+            "examples_generated": 2
+          },
+          "predictions": [
+            {
+              "item_id": "d04-q1",
+              "source_id": "d04",
+              "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+              "reference": "amber",
+              "predicted": "red",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d04-q2",
+              "source_id": "d04",
+              "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+              "reference": "Thursday",
+              "predicted": "Thursday",
+              "exact_match": true,
+              "token_f1": 1.0,
+              "contains_gold": true,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q1",
+              "source_id": "d05",
+              "question": "Which animal is on Elm Hollow's cart permit seal?",
+              "reference": "otter",
+              "predicted": "Polar bears",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q2",
+              "source_id": "d05",
+              "question": "What is the counter number for permit-box collection at Elm Hollow?",
+              "reference": "34",
+              "predicted": "1",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q1",
+              "source_id": "d06",
+              "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+              "reference": "41",
+              "predicted": "2",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q2",
+              "source_id": "d06",
+              "question": "What color label marks the ticket register at Linden Reach?",
+              "reference": "teal",
+              "predicted": "red",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        },
+        {
+          "method": "QA-SFT LoRA (upper bound)",
+          "num_total": 6,
+          "exact_match_count": 2,
+          "exact_match_rate": 0.333333,
+          "mean_token_f1": 0.333333,
+          "contains_gold_count": 2,
+          "contains_gold_rate": 0.333333,
+          "retrieval_enabled": false,
+          "source_context_provided": false,
+          "elapsed_seconds": 1.6583,
+          "training": {
+            "candidate_id": "cand-b25680121c42",
+            "steps": 25,
+            "trainable_params": 460800,
+            "initial_loss": 6.128883,
+            "final_loss": 1.741144,
+            "loss_history": [
+              6.128883,
+              2.758887,
+              3.487804,
+              1.949203,
+              3.556461,
+              3.621627,
+              3.937133,
+              1.277725,
+              1.570597,
+              1.751102,
+              2.657834,
+              2.70252,
+              2.868756,
+              0.805907,
+              0.947259,
+              1.606137,
+              2.456933,
+              2.230539,
+              2.434743,
+              0.652611,
+              0.694634,
+              1.26255,
+              2.045515,
+              1.858293,
+              1.741144
+            ],
+            "param_l2_delta": 3.24931875,
+            "adapter_bytes": 1864771,
+            "elapsed_seconds": 10.0925,
+            "peak_rss_bytes": 1328648192,
+            "note": "Memorization ceiling using QA pairs directly; not held-out generalization."
+          },
+          "predictions": [
+            {
+              "item_id": "d04-q1",
+              "source_id": "d04",
+              "question": "What color is the tray for empty meter sleeves at Sedge Wharf?",
+              "reference": "amber",
+              "predicted": "red",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d04-q2",
+              "source_id": "d04",
+              "question": "On which weekday does Sedge Wharf count its meter sleeves?",
+              "reference": "Thursday",
+              "predicted": "Thursday",
+              "exact_match": true,
+              "token_f1": 1.0,
+              "contains_gold": true,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q1",
+              "source_id": "d05",
+              "question": "Which animal is on Elm Hollow's cart permit seal?",
+              "reference": "otter",
+              "predicted": "otter",
+              "exact_match": true,
+              "token_f1": 1.0,
+              "contains_gold": true,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d05-q2",
+              "source_id": "d05",
+              "question": "What is the counter number for permit-box collection at Elm Hollow?",
+              "reference": "34",
+              "predicted": "10",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q1",
+              "source_id": "d06",
+              "question": "Which numbered drawer holds undated tickets at Linden Reach?",
+              "reference": "41",
+              "predicted": "12",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            },
+            {
+              "item_id": "d06-q2",
+              "source_id": "d06",
+              "question": "What color label marks the ticket register at Linden Reach?",
+              "reference": "teal",
+              "predicted": "red",
+              "exact_match": false,
+              "token_f1": 0.0,
+              "contains_gold": false,
+              "retrieved_source_ids": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

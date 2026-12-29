@@ -1,0 +1,53 @@
+{
+  "context_id": "depot-bulletins-v1-e6103d39db6b259e:train:d01",
+  "source_id": "d01",
+  "rss_bytes": 1127960576,
+  "num_proposals": 0,
+  "num_failed": 6,
+  "duplicates_dropped": 0,
+  "proposals": [],
+  "failed_attempts": [
+    {
+      "candidate_index": 0,
+      "attempt_index": 0,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 38 column 6 (char 752)",
+      "raw_output_hash": "2e3ca0d160ac4fc143bcbf5cb84810eed2d5264c8be1aa058882eddac74467c3",
+      "raw_excerpt": "{\n  \"rationale\": \"Brief note\",\n  \"examples\": [\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer\"\n    },\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer"
+    },
+    {
+      "candidate_index": 0,
+      "attempt_index": 1,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 31 column 6 (char 661)",
+      "raw_output_hash": "8f21fa6e07964e8eb13b24233fe1901eb7cc5675116d312e1b866f0664f914a8",
+      "raw_excerpt": "{\n  \"rationale\": \"brief note\",\n  \"examples\": [\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer\",\n      \"max_steps\": 4,\n      \"learning_rate\": 0.0003\n    },\n    {\n      \"kind\": \"qa\",\n      \"prompt"
+    },
+    {
+      "candidate_index": 0,
+      "attempt_index": 2,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 38 column 6 (char 752)",
+      "raw_output_hash": "9e4bd247362d23e6b8fbf96c73c90d903d7ca3b3e9f00fd4fdcac95c09ae63ed",
+      "raw_excerpt": "{\n  \"rationale\": \"brief note\",\n  \"examples\": [\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer\"\n    },\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer"
+    },
+    {
+      "candidate_index": 1,
+      "attempt_index": 0,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 38 column 6 (char 752)",
+      "raw_output_hash": "2e3ca0d160ac4fc143bcbf5cb84810eed2d5264c8be1aa058882eddac74467c3",
+      "raw_excerpt": "{\n  \"rationale\": \"Brief note\",\n  \"examples\": [\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer\"\n    },\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer"
+    },
+    {
+      "candidate_index": 1,
+      "attempt_index": 1,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 25 column 8 (char 565)",
+      "raw_output_hash": "1c8e2984c8408c6496e3f204c248ad71dee9d54c414c9e7642923ec0e5bd96d3",
+      "raw_excerpt": "{\n  \"data\": {\n    \"rationale\": \"brief note\",\n    \"examples\": [\n      {\n        \"kind\": \"qa\",\n        \"prompt\": \"Question: ...\",\n        \"completion\": \"short answer\",\n        \"max_steps\": 4,\n        \"learning_rate\": 0.0003\n      },\n      {\n "
+    },
+    {
+      "candidate_index": 1,
+      "attempt_index": 2,
+      "reason": "Invalid JSON in model output: Expecting ',' delimiter: line 31 column 6 (char 661)",
+      "raw_output_hash": "2a6096abc5d81d77fc136bc4b6e65c8a4b3bde78a79a4a140dfc6986ef61a7c6",
+      "raw_excerpt": "{\n  \"rationale\": \"Brief note\",\n  \"examples\": [\n    {\n      \"kind\": \"qa\",\n      \"prompt\": \"Question: ...\",\n      \"completion\": \"short answer\",\n      \"max_steps\": 4,\n      \"learning_rate\": 0.0003\n    },\n    {\n      \"kind\": \"qa\",\n      \"prompt"
+    }
+  ]
+}
