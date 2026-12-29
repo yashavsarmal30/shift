@@ -2,7 +2,7 @@
 
 Shift is an independent, open-source, self-hostable continual learning platform inspired by **SEAL** (*Self-Adapting Language Models*). Grounded in the original research by Adam Zweiger, Jyothish Pari, Han Guo, Ekin Akyürek, Yoon Kim, and Pulkit Agrawal: [Paper (arXiv:2506.10943v2)](https://arxiv.org/abs/2506.10943v2) · [Project post](https://jyopari.github.io/posts/seal) · [Upstream repository](https://github.com/Continual-Intelligence/SEAL).
 
-> **Working name & status**: *Shift* is a working name (availability not claimed). Release status: **0.2.0 Release Candidate — local CPU & Docker/PostgreSQL profile verified (CUDA/QLoRA hardware, full-paper GPU runs, and hosted CI unvalidated)**.
+> **Working name & status**: *Shift* is a working name (availability not claimed). Release status: **0.2.0 Release Candidate — local CPU & Docker/PostgreSQL profile verified (CUDA/QLoRA hardware, full-paper GPU runs, and hosted CI unvalidated)**. Documentation site: [yashavsarmal30.github.io/shift](https://yashavsarmal30.github.io/shift/).
 
 ## What Shift does
 
