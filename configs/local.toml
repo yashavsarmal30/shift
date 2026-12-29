@@ -1,0 +1,4 @@
+[local]
+# Relative paths start at the directory containing this file.
+data_dir = "~/.shift"
+offline = true
