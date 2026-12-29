@@ -1,0 +1,1 @@
+"""Shift local adaptation platform."""
