@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shift — Controlled Continual Learning Infrastructure Grounded in SEAL</title>
+  <meta name="description" content="Complete technical documentation, empirical benchmarks, architecture, API/CLI/SDK reference, updates, future roadmap, and academic references for Shift (v0.2.0), an open-source continual learning platform grounded in SEAL." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #f9fafb;
+      --paper-2: #f3f4f6;
+      --ink: #111827;
+      --ink-body: #1f2937;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress hairline */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width 80ms linear;
+    }
+
+    /* Minimal white topbar */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 120ms ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero article header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      padding: 3.8rem 1.5rem 2.8rem;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+    h1.article-title {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 1rem;
+    }
+    p.subtitle {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 1.6rem;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 0.9rem 1.05rem;
+      padding: 1.05rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+    .meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--subtle);
+      margin-bottom: 0.15rem;
+      font-weight: 600;
+    }
+    .meta-val { color: var(--ink); font-weight: 500; }
+    .meta-val a { color: var(--accent); text-decoration: none; }
+    .meta-val a:hover { text-decoration: underline; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.4rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .btn:hover { background: var(--paper); border-color: #9ca3af; }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.primary:hover { background: #1f2937; }
+
+    /* Two-column editorial shell: sticky TOC + long-form content */
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 4.5rem;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 820px);
+      gap: 3.2rem;
+      justify-content: center;
+      align-items: start;
+    }
+    aside.toc {
+      position: sticky;
+      top: 4.5rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      border-right: 1px solid var(--border);
+      padding-right: 1.2rem;
+    }
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .toc a {
+      display: block;
+      padding: 0.22rem 0.45rem;
+      border-left: 2px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+    .toc a:hover { color: var(--ink); }
+    .toc a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-sub {
+      padding-left: 0.85rem;
+      font-size: 0.78rem;
+    }
+
+    /* Typography inside article */
+    article { min-width: 0; }
+    section { margin-bottom: 3.4rem; scroll-margin-top: 4.5rem; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.9rem 0 0.6rem;
+    }
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1.25rem 0 0.35rem;
+    }
+    p { margin: 0 0 1.05rem; }
+    ul, ol { margin: 0 0 1.15rem; padding-left: 1.4rem; }
+    li { margin-bottom: 0.38rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--paper-2);
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 0.08rem 0.32rem;
+      color: #0f172a;
+    }
+    sup.cite a {
+      font-family: var(--sans);
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 0 1px;
+    }
+
+    /* Callouts */
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      background: var(--paper);
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      margin: 1.4rem 0;
+      font-size: 0.94rem;
+    }
+    .callout.info { border-left-color: var(--accent); background: var(--accent-soft); border-color: #dbeafe; }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
+    .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+    .callout strong.c-title {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    /* Math block */
+    .eq-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-family: var(--serif);
+      font-size: 1.03rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      overflow-x: auto;
+    }
+    .eq-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin: 1.2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .code-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.85rem;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .copy-btn {
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 0.16rem 0.55rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--paper); }
+    pre {
+      margin: 0;
+      padding: 0.95rem 1.05rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #0f172a;
+      background: transparent;
+    }
+
+    /* Figures & Diagrams */
+    figure {
+      margin: 1.8rem 0;
+      padding: 1.15rem 1.1rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    figcaption strong { color: var(--ink); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafafa; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.mono { font-family: var(--mono); font-size: 0.79rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .badge.warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .badge.blue { background: var(--accent-soft); border-color: #bfdbfe; color: var(--accent); }
+
+    /* Segmented interactive controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .seg-group { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .seg-btn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.32rem 0.7rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn:hover { background: var(--paper); color: var(--ink); }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Feature cards grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+      background: #fff;
+    }
+    .card h4 { margin-top: 0; font-family: var(--serif); font-size: 1.03rem; }
+    .card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 0; }
+    .card .mono-path {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--subtle);
+    }
+
+    /* Stat strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.75rem;
+      margin: 1.4rem 0;
+    }
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 0.95rem;
+      background: var(--paper);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .stat-lbl { font-size: 0.76rem; color: var(--subtle); margin-top: 0.25rem; }
+
+    /* Collapsible details */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 1rem 0;
+      background: #fff;
+    }
+    summary {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 6px;
+    }
+    details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+    details .inner { padding: 0.9rem 1rem; }
+
+    /* Timeline */
+    .timeline { border-left: 2px solid var(--border); padding-left: 1.35rem; margin: 1.3rem 0; }
+    .tl-item { position: relative; margin-bottom: 1.3rem; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -1.72rem;
+      top: 0.42rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--ink);
+    }
+    .tl-item.blue::before { border-color: var(--accent); background: var(--accent); }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+    .tl-title { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+    .tl-date { font-family: var(--mono); font-size: 0.76rem; color: var(--subtle); }
+    .tl-item p { margin: 0.25rem 0 0; font-size: 0.91rem; color: var(--muted); }
+
+    /* References */
+    ol.refs {
+      padding-left: 1.65rem;
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+    ol.refs li { margin-bottom: 0.65rem; color: var(--muted); }
+    ol.refs strong { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem;
+      background: var(--paper);
+      font-size: 0.84rem;
+      color: var(--subtle);
+    }
+    .foot-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.8rem; }
+      aside.toc { position: static; border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 1.2rem; }
+      .toc ol { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">
+        <span>Shift</span>
+        <span class="tag">v0.2.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="#architecture">Architecture</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#docs">Docs &amp; API</a>
+        <a href="#updates">Updates</a>
+        <a href="#roadmap">Future</a>
+        <a href="#references">References</a>
+        <a href="https://github.com/yashavsarmal30/SHIFT" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <div class="kicker">Technical Report &amp; Living Documentation</div>
+      <h1 class="article-title">Shift: Controlled Continual Learning Infrastructure Grounded in SEAL</h1>
+      <p class="subtitle">
+        Independent, open-source, self-hostable infrastructure for turning authorized knowledge into isolated,
+        evaluated, auditable LoRA weight adaptations — without mutating live production models, bypassing human
+        approval, or hiding negative results.
+      </p>
+
+      <div class="meta-strip">
+        <div>
+          <div class="meta-label">Release</div>
+          <div class="meta-val"><a href="https://github.com/yashavsarmal30/SHIFT/releases/tag/v0.2.0" target="_blank" rel="noopener">v0.2.0 (RC)</a> · 2026-12-30</div>
+        </div>
+        <div>
+          <div class="meta-label">Primary Research</div>
+          <div class="meta-val"><a href="https://arxiv.org/abs/2506.10943v2" target="_blank" rel="noopener">SEAL (arXiv:2506.10943v2)</a></div>
+        </div>
+        <div>
+          <div class="meta-label">Source &amp; License</div>
+          <div class="meta-val"><a href="https://github.com/yashavsarmal30/SHIFT" target="_blank" rel="noopener">yashavsarmal30/SHIFT</a> · MIT</div>
+        </div>
+        <div>
+          <div class="meta-label">Verified Profile</div>
+          <div class="meta-val">CPU + Docker / PostgreSQL 16</div>
+        </div>
+        <div>
+          <div class="meta-label">Security Audit</div>
+          <div class="meta-val">0 CVEs (incl. <code>train</code>)</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/yashavsarmal30/SHIFT/releases/tag/v0.2.0" target="_blank" rel="noopener">Download v0.2.0 Release</a>
+        <a class="btn" href="#docs">Quickstart &amp; API Docs</a>
+        <a class="btn" href="#benchmarks">Empirical Benchmarks</a>
+        <a class="btn" href="#references">Research Papers &amp; BibTeX</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#abstract">Abstract &amp; Scope</a></li>
+        <li><a href="#motivation">1. Why Continual Adaptation</a></li>
+        <li><a href="#architecture">2. Architecture &amp; Algorithms</a></li>
+        <li class="toc-sub"><a href="#seal-math">2.1 Inner &amp; ReST-EM Outer Loop</a></li>
+        <li class="toc-sub"><a href="#modular-ttt">2.2 Modular Routing &amp; Live TTT</a></li>
+        <li><a href="#capabilities">3. What Shift Can Do</a></li>
+        <li><a href="#benchmarks">4. Empirical Benchmarks</a></li>
+        <li><a href="#docs">5. Documentation &amp; API</a></li>
+        <li class="toc-sub"><a href="#cli-ref">5.1 CLI Reference</a></li>
+        <li class="toc-sub"><a href="#api-ref">5.2 REST API Reference</a></li>
+        <li class="toc-sub"><a href="#docker-ref">5.3 Self-Hosting &amp; Dist</a></li>
+        <li><a href="#security">6. Security &amp; Governance</a></li>
+        <li><a href="#updates">7. Updates &amp; Evolution</a></li>
+        <li><a href="#roadmap">8. Future Roadmap</a></li>
+        <li><a href="#references">9. References &amp; BibTeX</a></li>
+      </ol>
+    </aside>
+
+    <article>
+      <section id="abstract">
+        <h2>Abstract &amp; Scope</h2>
+        <p>
+          Large language models are typically frozen after pretraining and post-training. When an organization's
+          policies, terminology, procedures, or technical facts change, teams either stuff text into the prompt via
+          Retrieval-Augmented Generation (RAG)<sup class="cite"><a href="#ref-5">[5]</a></sup> or run ad-hoc fine-tuning scripts directly over raw text.
+          Neither approach provides a governed, auditable path for <em>persistent, self-directed</em> weight adaptation.
+        </p>
+        <p>
+          <strong>Shift</strong> translates the core ideas of <em>Self-Adapting Language Models</em> (SEAL)<sup class="cite"><a href="#ref-1">[1]</a></sup>
+          and modular test-time training<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup> into reproducible,
+          open-source platform infrastructure. Authorized source documents are normalized into split-isolated datasets,
+          handed to a model policy that proposes structured JSON <em>self-edits</em>, trained into isolated
+          LoRA<sup class="cite"><a href="#ref-6">[6]</a></sup> adapters while verifying frozen base-weight immutability,
+          evaluated closed-book without source context or retrieval, scored by non-overridable gate-aware rewards,
+          and tracked inside a SQLite WAL / PostgreSQL 16 registry requiring explicit human approval before atomic
+          promotion or rollback.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-num">31 / 32</div><div class="stat-lbl">Roadmap tasks DONE (1 GPU-blocked)</div></div>
+          <div class="stat"><div class="stat-num">44 / 44</div><div class="stat-lbl">Unit, integration, security &amp; E2E tests</div></div>
+          <div class="stat"><div class="stat-num">0 CVEs</div><div class="stat-lbl"><code>pip-audit</code> across all extras</div></div>
+          <div class="stat"><div class="stat-num">11</div><div class="stat-lbl">Data ingestion connectors</div></div>
+          <div class="stat"><div class="stat-num">v3</div><div class="stat-lbl">SQLite &amp; PostgreSQL schema</div></div>
+        </div>
+
+        <div class="callout warn">
+          <strong class="c-title">Honest Scope &amp; Non-Claims</strong>
+          Shift <strong>v0.2.0</strong> is a <em>Release Candidate</em> verified in a local Windows/Linux CPU +
+          Docker/PostgreSQL 16 profile using <code>HuggingFaceTB/SmolLM2-135M-Instruct</code><sup class="cite"><a href="#ref-16">[16]</a></sup>.
+          It explicitly does <strong>not</strong> claim: (1) full-scale reproduction of SEAL's Qwen2.5-7B SQuAD or
+          Llama-3.2-1B-Instruct ARC GPU experiments, (2) CUDA/BF16/QLoRA runtime validation on GPU hardware
+          (task <code>P08-T03</code> is honestly marked <code>BLOCKED</code> on CPU-only hosts),
+          (3) that catastrophic forgetting is solved, or (4) any compliance certification.
+          Inference-only hosted APIs cannot be weight-adapted by Shift.
+        </div>
+      </section>
+
+      <section id="motivation">
+        <h2>1. Why Continual Adaptation?</h2>
+        <p>
+          In the original SEAL post and paper<sup class="cite"><a href="#ref-1">[1]</a></sup>, Zweiger et al. observe that
+          raw passages are often poorly formatted for direct gradient descent: a model trained directly on prose
+          frequently fails to answer downstream questions without the passage in context. Instead, letting the model
+          <em>rewrite and structure</em> its own training data (and optimization settings) — and reinforcing the policy
+          that produces the highest post-adaptation accuracy — turns adaptation itself into a learnable skill.
+        </p>
+        <p>
+          In practical engineering systems, however, weight updates are only one tool alongside retrieval.
+          Ephemeral records (ticket statuses, live prices, session chat logs) belong in context or RAG;
+          stable domain skills and internalized facts belong in isolated, versioned adapters; and any live
+          personalization must never poison shared production weights.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Modifies weights?</th>
+                <th>Needs passage at inference?</th>
+                <th>Best suited for</th>
+                <th>Role in Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frozen Base Model</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>General pre-trained capabilities</td>
+                <td>Immutable baseline &amp; safe fallback</td>
+              </tr>
+              <tr>
+                <td><strong>Lexical / Context RAG</strong><sup class="cite"><a href="#ref-5">[5]</a></sup></td>
+                <td>No</td>
+                <td>Yes (<code>retrieval_enabled=true</code>)</td>
+                <td>Ephemeral, frequently changing, or cited facts</td>
+                <td>Comparison baseline &amp; hybrid router target</td>
+              </tr>
+              <tr>
+                <td><strong>Raw-Passage SFT</strong></td>
+                <td>Yes (LoRA)</td>
+                <td>No</td>
+                <td>Baseline continual pretraining variant</td>
+                <td>Control benchmark vs. self-edits</td>
+              </tr>
+              <tr>
+                <td><strong>SEAL Self-Edit + ReST-EM</strong><sup class="cite"><a href="#ref-1">[1]</a></sup></td>
+                <td>Yes (task + policy LoRA)</td>
+                <td>No</td>
+                <td>Internalizing stable knowledge &amp; reusable edit policy</td>
+                <td>Core inner &amp; outer adaptation engine</td>
+              </tr>
+              <tr>
+                <td><strong>Modular Domain LoRAs</strong><sup class="cite"><a href="#ref-2">[2]</a></sup></td>
+                <td>Yes (per-domain LoRA)</td>
+                <td>No</td>
+                <td>Multi-domain skills with zero cross-domain drift</td>
+                <td><code>HybridRouter</code> + per-module rollback (<code>P08-T04</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Ephemeral Session LoRA TTT</strong><sup class="cite"><a href="#ref-8">[8]</a></sup></td>
+                <td>Yes (session-only, TTL)</td>
+                <td>No</td>
+                <td>Short-lived user/task adaptation while serving</td>
+                <td>Tier 1 live customization w/ graduation (<code>P08-T05</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>2. Architecture &amp; Algorithms</h2>
+        <p>
+          Shift is structured as a modular monolith paired with a decoupled lease-claiming worker process
+          (<code>shift worker</code>) and a warm multi-LoRA serving cache (<code>WarmMultiLoRACache</code>).
+          Every stage communicates through versioned typed dataclasses (<code>SCHEMA_VERSION = "1.0.0"</code>)
+          and enforces hard provenance and split-isolation boundaries: <code>TaskContext</code> objects handed to
+          proposal generation and training <strong>never</strong> contain held-out <code>QAItem</code> questions or answers.
+        </p>
+
+        <figure>
+          <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shift continual learning architecture diagram">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Control Plane / Adaptation Loop -->
+            <text x="16" y="22" font-family="ui-monospace, monospace" font-size="10.5" fill="#6b7280" font-weight="700">OFFLINE / WORKER ADAPTATION LOOP (ISOLATED — NEVER PROMOTES DIRECTLY)</text>
+            <rect x="14" y="34" width="792" height="128" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+
+            <!-- Boxes top row -->
+            <rect x="28" y="54" width="122" height="64" rx="5" fill="#fff" stroke="#334155"/>
+            <text x="89" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">1. Ingest &amp; Filter</text>
+            <text x="89" y="92" text-anchor="middle" font-size="9.5" fill="#4b5563">11 connectors, PII,</text>
+            <text x="89" y="105" text-anchor="middle" font-size="9.5" fill="#4b5563">injection, dedup</text>
+
+            <rect x="176" y="54" width="126" height="64" rx="5" fill="#fff" stroke="#334155"/>
+            <text x="239" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">2. Self-Edit Policy</text>
+            <text x="239" y="92" text-anchor="middle" font-size="9.5" fill="#4b5563">ChatML 1-shot JSON</text>
+            <text x="239" y="105" text-anchor="middle" font-size="9.5" fill="#4b5563">allowlist + budget</text>
+
+            <rect x="328" y="54" width="132" height="64" rx="5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="394" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">3. Isolated LoRA</text>
+            <text x="394" y="92" text-anchor="middle" font-size="9.5" fill="#4b5563">Frozen base digest,</text>
+            <text x="394" y="105" text-anchor="middle" font-size="9.5" fill="#4b5563">L2 Δ &gt; 0, replay buf</text>
+
+            <rect x="486" y="54" width="134" height="64" rx="5" fill="#fff" stroke="#334155"/>
+            <text x="553" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">4. Closed-Book Eval</text>
+            <text x="553" y="92" text-anchor="middle" font-size="9.5" fill="#4b5563">EM, SQuAD F1, JSON,</text>
+            <text x="553" y="105" text-anchor="middle" font-size="9.5" fill="#4b5563">zero ctx / zero RAG</text>
+
+            <rect x="646" y="54" width="144" height="64" rx="5" fill="#fff" stroke="#15803d" stroke-width="1.4"/>
+            <text x="718" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">5. Registry &amp; Gate</text>
+            <text x="718" y="92" text-anchor="middle" font-size="9.5" fill="#4b5563">SHA-256 verify, RBAC,</text>
+            <text x="718" y="105" text-anchor="middle" font-size="9.5" fill="#4b5563">human approval</text>
+
+            <!-- Arrows top row -->
+            <line x1="150" y1="86" x2="174" y2="86" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="302" y1="86" x2="326" y2="86" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="460" y1="86" x2="484" y2="86" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="620" y1="86" x2="644" y2="86" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+
+            <!-- Outer Loop Feedback Arc -->
+            <path d="M 553 118 L 553 144 L 239 144 L 239 120" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrB)"/>
+            <rect x="308" y="133" width="180" height="20" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="398" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#1d4ed8">ReST-EM outer policy update</text>
+
+            <!-- Bottom Row: Production Serving Plane (Phase 08) -->
+            <text x="16" y="192" font-family="ui-monospace, monospace" font-size="10.5" fill="#6b7280" font-weight="700">SERVING PLANE (PHASE 08 — WARM MULTI-LORA, MODULAR ROUTING &amp; TWO-TIER SESSION TTT)</text>
+            <rect x="14" y="204" width="792" height="114" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+
+            <rect x="28" y="226" width="132" height="68" rx="5" fill="#f9fafb" stroke="#334155"/>
+            <text x="94" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">Client / SDK / UI</text>
+            <text x="94" y="265" text-anchor="middle" font-size="9.5" fill="#4b5563">Bearer / HS256 OIDC</text>
+            <text x="94" y="278" text-anchor="middle" font-size="9.5" fill="#4b5563">Rate limit + SSE</text>
+
+            <rect x="190" y="226" width="160" height="68" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+            <text x="270" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">HybridRouter</text>
+            <text x="270" y="265" text-anchor="middle" font-size="9.5" fill="#4b5563">ephemeral → RAG</text>
+            <text x="270" y="278" text-anchor="middle" font-size="9.5" fill="#4b5563">domain / compose / canary</text>
+
+            <rect x="382" y="226" width="194" height="68" rx="5" fill="#f9fafb" stroke="#334155"/>
+            <text x="479" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">WarmMultiLoRACache</text>
+            <text x="479" y="265" text-anchor="middle" font-size="9.5" fill="#4b5563">1 frozen base model resident</text>
+            <text x="479" y="278" text-anchor="middle" font-size="9.5" fill="#4b5563">LRU verified adapters + vLLM</text>
+
+            <rect x="608" y="226" width="182" height="68" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+            <text x="699" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">Tier 1 Session LoRA</text>
+            <text x="699" y="265" text-anchor="middle" font-size="9.5" fill="#4b5563">(tenant, session_id) + TTL</text>
+            <text x="699" y="278" text-anchor="middle" font-size="9.5" fill="#4b5563">PII/injection blocked pre-step</text>
+
+            <line x1="160" y1="260" x2="188" y2="260" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="350" y1="260" x2="380" y2="260" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+            <line x1="576" y1="260" x2="606" y2="260" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+            <!-- Approved promote arrow from Registry down to Serving Cache -->
+            <path d="M 718 118 L 718 178 L 479 178 L 479 224" fill="none" stroke="#15803d" stroke-width="1.4" marker-end="url(#arr)"/>
+            <rect x="520" y="168" width="188" height="19" rx="3" fill="#f0fdf4" stroke="#bbf7d0"/>
+            <text x="614" y="181" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="#15803d">promote / atomic rollback</text>
+
+            <!-- Graduation arrow from Tier 1 Session up to Registry -->
+            <path d="M 762 226 L 762 120" fill="none" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+            <text x="767" y="182" font-family="ui-monospace, monospace" font-size="8.5" fill="#b45309" transform="rotate(-90 767 182)">graduate (unapproved)</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 1 — Shift Dual-Plane Architecture.</strong> Top: isolated offline/worker adaptation loop implementing SEAL's inner LoRA update and ReST-EM outer policy update. Bottom: Phase 08 serving plane pairing a single resident frozen base model with LRU SHA-256-verified modular domain LoRAs, deterministic RAG routing, and strictly isolated session-scoped ephemeral TTT adapters that can graduate <em>only</em> into unapproved <code>evaluating</code> state for full gate review.
+          </figcaption>
+        </figure>
+
+        <h3 id="seal-math">2.1 Inner Update, Gate-Aware Reward &amp; ReST-EM Outer Loop</h3>
+        <p>
+          Following SEAL<sup class="cite"><a href="#ref-1">[1]</a></sup> (§3.1, Algorithm 1) and ReST<sup>EM</sup><sup class="cite"><a href="#ref-4">[4]</a></sup>,
+          each round <em>t</em> samples <em>K</em> structured candidate self-edits <code>SE<sub>i</sub> ~ π<sub>θ<sub>t</sub></sub>(· | C)</code>
+          conditioned solely on an authorized passage/task context <code>C</code>. Every candidate trains an isolated
+          LoRA copy starting from the same frozen parent weights <code>θ<sub>base</sub></code>, with completion-only cross-entropy
+          loss masking so gradient updates concentrate on answers rather than prompt boilerplate:
+        </p>
+
+        <div class="eq-box">
+          <span>θ'<sub>i</sub> = SFT<sub>LoRA</sub>(θ<sub>base</sub>, SE<sub>i</sub>) &nbsp;&nbsp;with&nbsp;&nbsp; ‖θ<sub>frozen,after</sub> − θ<sub>frozen,before</sub>‖ = 0, &nbsp; ‖Δθ<sub>LoRA</sub>‖<sub>2</sub> &gt; 0</span>
+          <span class="eq-num">(1)</span>
+        </div>
+
+        <p>
+          Each adapted model is scored <strong>closed-book</strong> on a held-out reward split <code>(Q, A)</code>
+          (<code>retrieval_enabled = false</code>, <code>source_context_provided = false</code>). Shift computes a
+          bounded, auditable reward while guaranteeing that <strong>no scalar reward can override a failed safety,
+          authorization, isolation, or budget gate</strong>:
+        </p>
+
+        <div class="eq-box">
+          <span>R(i) = w<sub>acq</sub> · (acc<sub>i</sub> − acc<sub>base</sub>) + w<sub>ret</sub> · ret<sub>i</sub> + w<sub>eff</sub> · max(0, 1 − t<sub>i</sub> / t<sub>target</sub>) &nbsp;&nbsp;[default: 0.7 / 0.2 / 0.1]</span>
+          <span class="eq-num">(2)</span>
+        </div>
+
+        <p>
+          In the outer loop (<code>src/shift/reinforcement/rest_em.py</code>), Shift retains only gate-passing
+          top-<em>k</em> trajectories and fits a separate <strong>policy adapter</strong> <code>π<sub>θ<sub>t+1</sub></sub></code>
+          (tracked independently from task candidate adapters in the registry's <code>policies</code> table). Sequential
+          continual runs track retention, forgetting relative to each task's historical peak, and backward transfer (BWT):
+        </p>
+
+        <div class="eq-box">
+          <span>F<sub>j</sub> = max<sub>k &lt; T</sub> A<sub>k,j</sub> − A<sub>T,j</sub> , &nbsp;&nbsp;&nbsp; BWT = (1 / (T − 1)) · Σ<sub>j=1..T−1</sub> (A<sub>T,j</sub> − A<sub>j,j</sub>)</span>
+          <span class="eq-num">(3)</span>
+        </div>
+
+        <h3 id="modular-ttt">2.2 Modular Domain Routing &amp; Two-Tier Live Session TTT</h3>
+        <p>
+          Drawing on the modular-subroutine concept in <em>Towards Self-Editing Models: Part 1</em><sup class="cite"><a href="#ref-2">[2]</a></sup>
+          and runtime LoRA serving insights from S-LoRA<sup class="cite"><a href="#ref-14">[14]</a></sup> and TTT Layers<sup class="cite"><a href="#ref-8">[8]</a></sup>,
+          Shift avoids direct in-place weight mutation during inference. Instead, Phase 08 introduces:
+        </p>
+        <ul>
+          <li><strong>Modular Domain Adapter Library (<code>P08-T04</code>):</strong> Multiple approved LoRAs share one resident base model inside <code>WarmMultiLoRACache</code>. <code>HybridRouter</code> deterministically routes ephemeral queries to <code>rag</code>, skill queries to isolated <code>domain_lora</code> modules (preventing cross-domain interference), and multi-domain requests to <code>composed_lora</code> <em>only</em> when mutually allowlisted. Each domain supports independent canary traffic bucketing, shadow observation tracking, and atomic per-module rollback.</li>
+          <li><strong>Tier 1 Ephemeral Session LoRA TTT (<code>P08-T05</code>):</strong> Authenticated callers can adapt an isolated <code>(tenant, session_id)</code> adapter within strict step/LR/TTL/rate limits. Heuristic PII and prompt-injection checks run <strong>before any optimizer step</strong>. Session adapters expire automatically and are evicted from disk and cache; they never touch <code>active_deployments</code> or shared domain routes.</li>
+          <li><strong>Tier 2 Candidate Graduation:</strong> A high-value session adapter can be exported via <code>POST /v1/sessions/{id}/graduate</code> into <code>RegistryStore</code> as an isolated candidate in state <code>evaluating</code> with <code>gates_passed=false</code>. Attempting to approve or promote it before passing evaluation returns HTTP <code>409 Conflict</code>.</li>
+        </ul>
+      </section>
+
+      <section id="capabilities">
+        <h2>3. What Shift Can Do (Feature Matrix)</h2>
+        <p>
+          Every capability below is implemented as real, tested Python code inside <code>src/shift/</code> —
+          no mock fallbacks and no inert UI controls.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Ingestion &amp; Safety Pipeline</h4>
+            <p>11 connectors: Text, Markdown, JSON, JSONL, CSV, Directory, Authorized Feedback, HTML (strips scripts/styles), opt-in SSRF-guarded HTTP REST, real <code>pypdf 7.4.2</code> PDF, and live <code>psycopg 3.3.11</code> PostgreSQL. Normalizes, deduplicates, tracks content conflicts, redacts/rejects heuristic PII, and blocks prompt injections.</p>
+            <span class="mono-path">src/shift/ingestion/ · src/shift/datasets/</span>
+          </div>
+          <div class="card">
+            <h4>Self-Edit Generation &amp; Validation</h4>
+            <p>ChatML 1-shot unrelated minified JSON proposal generation with strict key allowlists, step/LR/rank budgets, retry logging (preserving failed attempts on disk for audit), deduplication, and zero arbitrary code execution.</p>
+            <span class="mono-path">src/shift/self_edit/proposals.py</span>
+          </div>
+          <div class="card">
+            <h4>Isolated LoRA / QLoRA Training</h4>
+            <p>Verifies on-disk base safetensors SHA-256 and frozen tensor digests before/after training, guarantees <code>param_l2_delta &gt; 0</code>, supports completion-only loss masking, padded <code>batch_size &gt; 1</code> collation, CUDA/BF16/FP16/auto, optional 4-bit NF4 QLoRA, and gradient checkpointing (honestly refusing missing CUDA).</p>
+            <span class="mono-path">src/shift/training/lora.py</span>
+          </div>
+          <div class="card">
+            <h4>ReST-EM Policy &amp; Few-Shot Grids</h4>
+            <p>Multi-candidate reward trials, gate-aware top-<em>k</em> selection, separate outer-policy LoRA lineage (verified across 2 real CPU rounds), and synthetic ARC-inspired<sup class="cite"><a href="#ref-15">[15]</a></sup> grid adaptation with allowlisted geometric transforms.</p>
+            <span class="mono-path">src/shift/reinforcement/ · src/shift/adaptation/</span>
+          </div>
+          <div class="card">
+            <h4>Continual Learning &amp; Decision Engine</h4>
+            <p>Tracks retention, forgetting, BWT, and FWT; provides bounded authorized experience replay with SHA-256 manifests, stability regression gating, and deterministic <code>decide_adaptation</code> routing (<code>skip_duplicate</code>, <code>reject_policy</code>, <code>route_to_review</code>, <code>prefer_retrieval</code>, <code>adapt_weights</code>). Manual approval by default.</p>
+            <span class="mono-path">src/shift/continual_learning/</span>
+          </div>
+          <div class="card">
+            <h4>Warm Multi-LoRA Serving &amp; SSE</h4>
+            <p>Resident frozen base model with thread-safe LRU SHA-256-verified adapter cache, linear multi-adapter composition, <code>evict_path</code> invalidation, OpenAI-compatible <code>stream=true</code> SSE deltas, opt-in <code>VLLMMultiLoRAProvider</code><sup class="cite"><a href="#ref-13">[13]</a></sup>, and SQL-backed latency/throughput telemetry in <code>/metrics</code>.</p>
+            <span class="mono-path">src/shift/inference/{serving,vllm_adapter}.py</span>
+          </div>
+          <div class="card">
+            <h4>Distributed Worker &amp; Object Storage</h4>
+            <p>Decoupled <code>shift worker</code> process using PostgreSQL <code>psycopg_pool.ConnectionPool</code> and atomic <code>SELECT ... FOR UPDATE SKIP LOCKED</code> leases with heartbeat threads and expired-lease crash recovery. Pluggable <code>LocalArtifactStore</code> and zero-dependency AWS SigV4 <code>S3ArtifactStore</code> (MinIO, R2, AWS S3).</p>
+            <span class="mono-path">src/shift/workers/ · src/shift/storage/</span>
+          </div>
+          <div class="card">
+            <h4>Security, RBAC &amp; Admin Console</h4>
+            <p>SHA-256 bearer tokens with expiration and immediate revocation, built-in HS256 OIDC JWT verification, sliding-window rate limits (<code>429 Retry-After</code>), duty-separated RBAC, strict tenant isolation, secret redaction, immutable audit log, stdlib <code>ShiftClient</code> SDK, and zero-build 8-tab responsive web console.</p>
+            <span class="mono-path">src/shift/security/ · src/shift/api/dashboard.html</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmarks">
+        <h2>4. Empirical Benchmarks &amp; Honest Results</h2>
+        <p>
+          All local measurements below come directly from persisted JSON evidence artifacts generated on
+          Windows 11 x64 (Intel i5-1135G7 4C/8T, 16 GiB RAM, <code>torch==2.7.1+cpu</code>,
+          <code>SmolLM2-135M-Instruct</code> commit <code>12fd25f7</code>, SHA-256 <code>5af571cb…</code>).
+          <strong>Published upstream SEAL results</strong> (Qwen2.5-7B on A100/H100) are shown in a separate view and
+          never mixed into local measurements.
+        </p>
+
+        <figure>
+          <div class="controls">
+            <div class="seg-group" id="dsTabs" role="tablist" aria-label="Benchmark dataset selector">
+              <button class="seg-btn active" data-ds="depot">Depot Bulletins v1 (6 Qs · Local CPU)</button>
+              <button class="seg-btn" data-ds="squad">SQuAD v1.1 Slice (21 Qs · Local CPU)</button>
+              <button class="seg-btn" data-ds="upstream">Upstream SEAL Ref (Qwen2.5-7B · n=200)</button>
+            </div>
+            <div class="seg-group" id="metricTabs" aria-label="Metric selector">
+              <button class="seg-btn active" data-m="em">Exact Match</button>
+              <button class="seg-btn" data-m="f1">SQuAD F1</button>
+              <button class="seg-btn" data-m="sub">Contains Gold</button>
+            </div>
+          </div>
+          <svg id="benchSvg" viewBox="0 0 760 250" role="img" aria-label="Interactive benchmark comparison chart"></svg>
+          <figcaption id="benchCap"></figcaption>
+        </figure>
+
+        <h3>4.1 Real-World Comparison Summary (<code>real_world_comparison.json</code>)</h3>
+        <p>
+          Executed with <code>benchmarks/run_real_world_suite.py --max-steps 15 --qa-upper-steps 25 --seed 42</code>
+          (<code>267.44s</code> total, rank-8 LoRA, <code>α=16</code>, <code>lr=5e-4</code>, greedy <code>max_new_tokens=24</code>).
+          On the MIT-licensed fictional <em>Depot Bulletins v1</em> <code>reward</code> split,
+          <strong>Self-Edit LoRA (model-generated QA with zero access to held-out QA keys) achieved <code>1/6</code> (16.7%) exact
+          closed-book recall</strong> (<code>d04-q2</code>: <code>"Thursday"</code>), outperforming both Base (<code>0/6</code>) and
+          Raw-Passage SFT (<code>0/6</code>). On the harder 5-article Wikipedia SQuAD v1.1<sup class="cite"><a href="#ref-3">[3]</a></sup>
+          slice (<code>Normans</code>, <code>Martin Luther</code>, <code>Amazon rainforest</code>, <code>Pharmacy</code>, <code>Kenya</code>;
+          CC-BY-SA-4.0), a 135M CPU model at 15 steps stayed at <code>0/21</code> exact match across all methods,
+          while Lexical RAG hit <code>3/21</code> substring containment (<code>F1 = 0.045</code>).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Method</th>
+                <th>Retrieval</th>
+                <th class="num">EM</th>
+                <th class="num">Token F1</th>
+                <th class="num">Contains Gold</th>
+                <th class="num">Loss (Start → End)</th>
+                <th class="num">L2 Δ / Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Depot v1 (6 Qs)</td>
+                <td>Base (closed-book)</td>
+                <td>Off</td>
+                <td class="num">0/6 (0.0%)</td>
+                <td class="num">0.000</td>
+                <td class="num">0/6</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>Depot v1 (6 Qs)</td>
+                <td>Lexical RAG (top-1)</td>
+                <td><span class="badge blue">On</span></td>
+                <td class="num">0/6 (0.0%)</td>
+                <td class="num">0.222</td>
+                <td class="num">2/6 (33.3%)</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>Depot v1 (6 Qs)</td>
+                <td>Raw-Passage SFT LoRA</td>
+                <td>Off</td>
+                <td class="num">0/6 (0.0%)</td>
+                <td class="num">0.000</td>
+                <td class="num">0/6</td>
+                <td class="num">5.473 → 4.599</td>
+                <td class="num">2.879 / 6.9s</td>
+              </tr>
+              <tr>
+                <td>Depot v1 (6 Qs)</td>
+                <td><strong>Self-Edit LoRA (model QA)</strong></td>
+                <td>Off</td>
+                <td class="num"><strong>1/6 (16.7%)</strong></td>
+                <td class="num">0.167</td>
+                <td class="num">1/6 (16.7%)</td>
+                <td class="num">5.481 → 0.412</td>
+                <td class="num">3.106 / 5.6s</td>
+              </tr>
+              <tr>
+                <td>Depot v1 (6 Qs)</td>
+                <td>QA-SFT LoRA (upper bound)</td>
+                <td>Off</td>
+                <td class="num">2/6 (33.3%)</td>
+                <td class="num">0.333</td>
+                <td class="num">2/6 (33.3%)</td>
+                <td class="num">6.129 → 1.741</td>
+                <td class="num">3.249 / 10.1s</td>
+              </tr>
+              <tr>
+                <td>SQuAD v1.1 (21 Qs)</td>
+                <td>Base (closed-book)</td>
+                <td>Off</td>
+                <td class="num">0/21 (0.0%)</td>
+                <td class="num">0.015</td>
+                <td class="num">0/21</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>SQuAD v1.1 (21 Qs)</td>
+                <td>Lexical RAG (top-1)</td>
+                <td><span class="badge blue">On</span></td>
+                <td class="num">0/21 (0.0%)</td>
+                <td class="num">0.045</td>
+                <td class="num">3/21 (14.3%)</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>SQuAD v1.1 (21 Qs)</td>
+                <td>Raw-Passage SFT LoRA</td>
+                <td>Off</td>
+                <td class="num">0/21 (0.0%)</td>
+                <td class="num">0.022</td>
+                <td class="num">0/21</td>
+                <td class="num">3.370 → 2.559</td>
+                <td class="num">2.287 / 17.8s</td>
+              </tr>
+              <tr>
+                <td>SQuAD v1.1 (21 Qs)</td>
+                <td>Self-Edit LoRA (model QA)</td>
+                <td>Off</td>
+                <td class="num">0/21 (0.0%)</td>
+                <td class="num">0.014</td>
+                <td class="num">0/21</td>
+                <td class="num">3.823 → 0.503</td>
+                <td class="num">2.493 / 5.6s</td>
+              </tr>
+              <tr>
+                <td>SQuAD v1.1 (21 Qs)</td>
+                <td>QA-SFT LoRA (upper bound)</td>
+                <td>Off</td>
+                <td class="num">0/21 (0.0%)</td>
+                <td class="num">0.014</td>
+                <td class="num">0/21</td>
+                <td class="num">1.677 → 4.039</td>
+                <td class="num">2.722 / 11.6s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details>
+          <summary>Additional Verified Evidence Runs (Frozen Final, 24-Step Probe, ReST-EM, Sequential Replay &amp; Phase 08)</summary>
+          <div class="inner">
+            <ul>
+              <li><strong>Frozen <code>final</code> split (<code>P07-T02</code>, single evaluation, untouched):</strong> Base <code>0/6</code>, Lexical RAG <code>0/6</code> EM (qualitative: 4/6 full-sentence answers contained the gold substring: <code>"coral bin"</code>, <code>"On Monday"</code>, <code>"finch"</code>, <code>"drawer 57"</code>), Raw-Passage SFT <code>0/6</code> (loss <code>5.8237 → 4.9513</code>, L2 Δ <code>0.7457</code>), Self-Edit <code>d07</code> <code>0/2</code> (loss <code>4.6163 → 3.5434</code>, L2 Δ <code>0.3589</code>).</li>
+              <li><strong>24-step development probe (<code>train</code> <code>d01</code>):</strong> Raw passage <code>0/2</code> (loss <code>4.6219 → 1.5548</code>) vs. oracle QA upper bound <strong><code>1/2</code> (50.0%)</strong> (loss <code>5.5742 → 0.0413</code>, exact closed-book recall of <code>"Tuesday"</code>).</li>
+              <li><strong>Two-cycle ReST-EM outer policy (<code>P02-T02</code>):</strong> <code>policy-r1-08bbebee65</code> (loss <code>0.4684 → 0.4528</code>, L2 Δ <code>0.2147</code>, <code>5.39s</code>) reloaded to generate Round 2 proposals → <code>policy-r2-bc4f764565</code> (loss <code>0.4714 → 0.4561</code>, L2 Δ <code>0.2147</code>, <code>5.09s</code>).</li>
+              <li><strong>Sequential <code>d01 → d02</code> (<code>P03</code>):</strong> <code>no_replay</code> (cycle-2 loss <code>5.3331 → 5.0418</code>) vs. <code>with_replay</code> (manifest <code>replay-241f6e67e0ff</code>, loss <code>5.3331 → 4.4842</code>). Exact match remained <code>0.0</code>, so <code>average_retention = null</code> is reported honestly.</li>
+              <li><strong>Phase 08 upgraded ML stack &amp; warm cache:</strong> <code>batch_size=2</code> padded LoRA step verified on SmolLM2 CPU (loss <code>4.8675 → 4.7386</code>, L2 Δ <code>0.1982</code>, <code>3.27s</code>); <code>WarmMultiLoRACache</code> verified with <code>base_model_loads=1</code>, cache hit/miss/eviction counters, and 6 streamed SSE chunks.</li>
+              <li><strong>Live PostgreSQL 16 verification:</strong> Schema v3 forward migration, <code>psycopg_pool</code>, 2 concurrent workers claiming 7 jobs via <code>SKIP LOCKED</code> with zero duplicate claims, expired lease recovery, modular canary/rollback, inference metrics, session expiry, and token revocation all passed.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="docs">
+        <h2>5. Documentation, CLI, API &amp; Self-Hosting</h2>
+
+        <h3>Quickstart (Local Python 3.12 + <code>uv</code>)</h3>
+        <div class="code-wrap">
+          <div class="code-bar"><span>shell — local quickstart</span><button class="copy-btn" data-copy="qs">Copy</button></div>
+          <pre id="code-qs">git clone https://github.com/yashavsarmal30/SHIFT.git && cd SHIFT
+uv sync --locked --extra train --extra api --extra connectors --python 3.12
+uv run --locked shift init --config configs/local.toml --create-admin-token
+uv run --locked shift doctor --config configs/local.toml --json
+
+# Register pinned SmolLM2-135M-Instruct snapshot & ingest MIT Depot Bulletins v1
+uv run --locked shift models register HuggingFaceTB/SmolLM2-135M-Instruct \
+  --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac \
+  --snapshot-path models/SmolLM2-135M-Instruct \
+  --sha256 5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c
+uv run --locked shift ingest examples/knowledge --name depot-bulletins-v1
+
+# Run an isolated inner adaptation episode (never promotes automatically)
+uv run --locked shift adapt --dataset-root examples/knowledge --source-id d01 --split train --max-steps 4 --max-candidates 1
+
+# Approve, promote, inspect, or roll back — then launch API + 8-tab console
+uv run --locked shift approve &lt;candidate_id&gt; --actor reviewer
+uv run --locked shift deploy &lt;candidate_id&gt; --actor deployer
+uv run --locked shift serve --config configs/local.toml --port 18080 --allow-root examples/knowledge</pre>
+        </div>
+
+        <h3 id="cli-ref">5.1 CLI Reference</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">shift doctor [--json]</td><td>Inspect Python, platform, offline flag, data dir, and free disk space</td></tr>
+              <tr><td class="mono">shift init [--create-admin-token]</td><td>Initialize SQLite WAL / PostgreSQL registry (schema v3) &amp; mint SHA-256 admin token</td></tr>
+              <tr><td class="mono">shift dataset validate &lt;root&gt;</td><td>Validate deterministic manifest &amp; verify zero cross-split / QA leakage</td></tr>
+              <tr><td class="mono">shift ingest &lt;root&gt; --name &lt;n&gt;</td><td>Validate and register a split dataset version in the registry</td></tr>
+              <tr><td class="mono">shift models register|list</td><td>Register pinned local/inference-only models and list tenant models</td></tr>
+              <tr><td class="mono">shift adapt --source-id &lt;id&gt;</td><td>Run isolated self-edit + LoRA + closed-book eval + reward episode</td></tr>
+              <tr><td class="mono">shift evaluate --split &lt;s&gt;</td><td>Run closed-book multi-metric evaluation (EM, SQuAD F1, substring, JSON)</td></tr>
+              <tr><td class="mono">shift jobs list|cancel</td><td>Inspect durable job queue or request cooperative cancellation</td></tr>
+              <tr><td class="mono">shift approve|deploy|rollback</td><td>Duty-separated review, integrity-verified promotion, and atomic rollback</td></tr>
+              <tr><td class="mono">shift serve [--external-worker]</td><td>Start FastAPI REST API, SSE completions, warm cache, and 8-tab dashboard</td></tr>
+              <tr><td class="mono">shift worker [--once]</td><td>Run standalone distributed lease-claiming worker (<code>SKIP LOCKED</code>)</td></tr>
+              <tr><td class="mono">shift benchmark --dataset-root &lt;r&gt;</td><td>Compare closed-book base vs. lexical RAG baseline on any split</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="api-ref">5.2 REST API Reference</h3>
+        <div class="controls">
+          <div class="seg-group" id="apiFilters">
+            <button class="seg-btn active" data-grp="all">All</button>
+            <button class="seg-btn" data-grp="serving">Serving &amp; Routes</button>
+            <button class="seg-btn" data-grp="sessions">Sessions (TTT)</button>
+            <button class="seg-btn" data-grp="jobs">Jobs &amp; Learning</button>
+            <button class="seg-btn" data-grp="gov">Governance &amp; Auth</button>
+            <button class="seg-btn" data-grp="data">Data &amp; Telemetry</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="apiTable">
+            <thead><tr><th>Method &amp; Path</th><th>Permission</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr data-grp="serving"><td class="mono">POST /v1/chat/completions</td><td class="mono">read</td><td>OpenAI-compatible serving over warm multi-LoRA cache, hybrid router, and SSE <code>stream=true</code></td></tr>
+              <tr data-grp="serving"><td class="mono">GET /api/v1/cache/stats</td><td class="mono">read</td><td>Warm base-load count, LRU hits/misses/evictions, and SQL inference summary</td></tr>
+              <tr data-grp="serving"><td class="mono">GET /api/v1/routes</td><td class="mono">read</td><td>List modular domain LoRA modules, default slot, and reversal flags</td></tr>
+              <tr data-grp="serving"><td class="mono">PUT /api/v1/routes/{domain}</td><td class="mono">deploy</td><td>Bind approved adapter, keywords, composition allowlist, canary %, and shadow slot</td></tr>
+              <tr data-grp="serving"><td class="mono">POST /api/v1/routes/{domain}/rollback</td><td class="mono">deploy</td><td>Atomically restore prior verified adapter for a single domain module</td></tr>
+              <tr data-grp="serving"><td class="mono">POST /api/v1/routes/preview</td><td class="mono">read</td><td>Deterministically preview RAG vs. domain LoRA vs. composed vs. session routing</td></tr>
+              <tr data-grp="serving"><td class="mono">GET/POST /api/v1/routes/{domain}/canary[/observe]</td><td class="mono">read / evaluate</td><td>Record and aggregate primary/canary/shadow latency, error rate, and scores</td></tr>
+              <tr data-grp="sessions"><td class="mono">POST /v1/sessions/{id}/adapt</td><td class="mono">train</td><td>Tier 1 ephemeral LoRA TTT (pre-train PII/injection block, step/LR/TTL/rate limits)</td></tr>
+              <tr data-grp="sessions"><td class="mono">GET /v1/sessions[/{id}]</td><td class="mono">read</td><td>List or inspect tenant-scoped session adapters (auto-evicts expired TTLs)</td></tr>
+              <tr data-grp="sessions"><td class="mono">DELETE /v1/sessions/{id}</td><td class="mono">train</td><td>Immediately evict session adapter from disk, registry, and warm LRU cache</td></tr>
+              <tr data-grp="sessions"><td class="mono">POST /v1/sessions/{id}/graduate</td><td class="mono">train</td><td>Export session LoRA as unapproved candidate (<code>evaluating</code>, <code>gates_passed=false</code>)</td></tr>
+              <tr data-grp="jobs"><td class="mono">POST /api/v1/jobs/{adapt,trials,outer-loop,sequential}</td><td class="mono">train</td><td>Enqueue idempotent durable background jobs (never promote automatically)</td></tr>
+              <tr data-grp="jobs"><td class="mono">GET /api/v1/jobs[/{id}] · POST .../cancel</td><td class="mono">read / train</td><td>Paginated queue inspection and cooperative cancellation</td></tr>
+              <tr data-grp="jobs"><td class="mono">GET /api/v1/{self-edits,policies,evaluations,continual-runs}</td><td class="mono">read</td><td>Inspect validated JSON proposals, ReST-EM policies, evals, and retention runs</td></tr>
+              <tr data-grp="jobs"><td class="mono">POST /api/v1/decisions/evaluate</td><td class="mono">read</td><td>Run deterministic <code>decide_adaptation</code> policy check on incoming text</td></tr>
+              <tr data-grp="gov"><td class="mono">GET /api/v1/artifacts[/{id}]</td><td class="mono">read</td><td>List or inspect immutable candidate artifacts and SHA-256 digests</td></tr>
+              <tr data-grp="gov"><td class="mono">POST /api/v1/artifacts/{id}/{approve,reject}</td><td class="mono">approve</td><td>Gate-enforced, integrity-verified review transitions (409 on failed gates/tamper)</td></tr>
+              <tr data-grp="gov"><td class="mono">GET /api/v1/deployments/active · POST .../{promote,rollback}</td><td class="mono">read / deploy</td><td>Atomic deployment pointer promotion and instant rollback</td></tr>
+              <tr data-grp="gov"><td class="mono">GET/PUT /api/v1/learning-policy</td><td class="mono">read / approve</td><td>Tenant policy thresholds, triggers, and human-approval requirement</td></tr>
+              <tr data-grp="gov"><td class="mono">POST /api/v1/auth/tokens[/revoke]</td><td class="mono">admin</td><td>Issue expiring bearer tokens and revoke principals immediately</td></tr>
+              <tr data-grp="gov"><td class="mono">GET /api/v1/audit · GET /api/v1/whoami</td><td class="mono">read</td><td>Immutable tenant audit trail and caller role/permission inspection</td></tr>
+              <tr data-grp="data"><td class="mono">POST/GET /api/v1/{models,datasets,connectors}</td><td class="mono">train/ingest/read</td><td>Register/list models, split datasets, and connectors (plus <code>/sync</code>)</td></tr>
+              <tr data-grp="data"><td class="mono">POST/GET /api/v1/feedback · POST .../{id}/review</td><td class="mono">ingest / approve</td><td>Authorized user feedback queue and reviewer approval workflow</td></tr>
+              <tr data-grp="data"><td class="mono">GET /api/v1/benchmarks[/upstream-reference]</td><td class="mono">read</td><td>Serve persisted local CPU benchmark JSONs &amp; upstream SEAL reference summaries</td></tr>
+              <tr data-grp="data"><td class="mono">GET /metrics · GET /health · GET /dashboard</td><td class="mono">read / public</td><td>Prometheus exposition (SQL inference + cache counters), health, and 8-tab UI</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="docker-ref">5.3 Self-Hosting (Docker Compose + PostgreSQL 16 + S3) &amp; Release Checksums</h3>
+        <div class="code-wrap">
+          <div class="code-bar"><span>shell — self-hosted Docker Compose + Python SDK</span><button class="copy-btn" data-copy="docker">Copy</button></div>
+          <pre id="code-docker"># Copy .env.example -&gt; .env and set strong POSTGRES_PASSWORD &amp; SHIFT_POSTGRES_DSN
+cp .env.example .env
+docker compose up --build -d   # Launches shift-api (--external-worker), shift-worker, postgres:16-alpine
+
+# Python stdlib SDK (zero extra dependencies)
+from shift.sdk import ShiftClient
+client = ShiftClient("http://127.0.0.1:8080", token="shf_...")
+job = client.adaptations.create(dataset_root="examples/knowledge", dataset_name="depot-bulletins-v1", source_id="d01")
+done = client.adaptations.wait(job["job_id"])
+print(client.preview_route({"query": "today ticket status", "ephemeral": True}))</pre>
+        </div>
+
+        <div class="callout ok">
+          <strong class="c-title">v0.2.0 Distribution Checksums (Verified Local Build)</strong>
+          <ul style="margin-bottom:0;font-family:var(--mono);font-size:0.78rem;">
+            <li>shift_continual-0.2.0-py3-none-any.whl (154,502 B): 7a87b59d00a6d1cf9f01a8f4a9ebfcc7c9d4dc6a2a1c43436ba6d8240db790e9</li>
+            <li>shift_continual-0.2.0.tar.gz (128,029 B): 7b768d1f2c38d1ec5ccd9450d42eeb7a962b01c53c60d133b1fe9989c05ed33a</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="security">
+        <h2>6. Security, Governance &amp; Invariants</h2>
+        <p>
+          Shift assumes <strong>model outputs, incoming documents, and live user feedback are untrusted</strong>.
+          Authorization is enforced strictly in the backend (never dashboard-only), and audit logs redact sensitive
+          keys and token patterns automatically.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Permissions</th><th>Duty-Separation Note</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">viewer</td><td class="mono">read</td><td>Read-only inspection, benchmarks, and inference</td></tr>
+              <tr><td class="mono">ingestor</td><td class="mono">read, ingest</td><td>Register/sync datasets, connectors, and authorized feedback</td></tr>
+              <tr><td class="mono">trainer</td><td class="mono">read, train, evaluate</td><td>Run jobs &amp; session TTT; <strong>cannot</strong> approve or deploy</td></tr>
+              <tr><td class="mono">reviewer</td><td class="mono">read, evaluate, approve</td><td>Approve/reject gate-passing candidates &amp; policy; <strong>cannot</strong> deploy</td></tr>
+              <tr><td class="mono">deployer</td><td class="mono">read, deploy</td><td>Promote/rollback approved verified artifacts and domain routes</td></tr>
+              <tr><td class="mono">admin</td><td class="mono">* (all + admin)</td><td>Token issuance/revocation &amp; local workspace administration</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>Non-overridable invariants:</strong> Training endpoints never promote artifacts; rewards cannot override security, isolation, or budget failures; <code>trust_remote_code=False</code> everywhere; zero shell execution or dynamic imports of model-generated text.</li>
+          <li><strong>Tamper &amp; path protection:</strong> SHA-256 verification runs before model load, approval, promotion, rollback, warm cache mount, and S3 object-store retrieval. SSRF guards block private/loopback/metadata IPs unless explicitly opted in.</li>
+          <li><strong>Zero-CVE dependency hygiene:</strong> Upgraded to <code>transformers==5.27.1</code>, <code>accelerate==1.16.0</code>, <code>peft==0.22.0</code>, <code>safetensors==0.8.0</code>, <code>psycopg-pool==3.3.4</code>, <code>pypdf==7.4.2</code>, <code>psycopg==3.3.11</code> — <code>pip-audit</code> reports <strong>0 known vulnerabilities</strong> across all extras including <code>train</code>.</li>
+          <li><strong>Known security limits:</strong> Regex PII/injection checks are heuristic (not compliance guarantees). Asymmetric OIDC JWTs (<code>RS256</code>/<code>ES256</code>) require an external JWKS/PyJWT verifier (HS256 is built in). Deletion of source records cannot guarantee exact weight unlearning — use rollback or retraining.</li>
+        </ul>
+      </section>
+
+      <section id="updates">
+        <h2>7. Updates, Evolution &amp; CI/CD</h2>
+        <div class="timeline">
+          <div class="tl-item blue">
+            <div class="tl-head"><span class="tl-title">v0.2.0 — Phase 08: Live Serving, Modular Routing &amp; Session TTT</span><span class="tl-date">2026-12-30</span></div>
+            <p>Added <code>WarmMultiLoRACache</code>, SSE streaming, opt-in <code>VLLMMultiLoRAProvider</code>, standalone <code>shift worker</code> with PostgreSQL <code>SKIP LOCKED</code> + <code>psycopg_pool</code>, forward-only migration <code>0002_phase08.sql</code> (schema v3), SigV4 <code>S3ArtifactStore</code>, CUDA/BF16/QLoRA code unlock + padded collation, zero-CVE ML stack upgrade, modular domain router + canary/rollback, two-tier session LoRA TTT + graduation, expiring/revocable tokens, HS256 OIDC JWT, rate limiting, and Serving &amp; Routes UI tab. Fixed circular import (<code>serving.py</code> ↔ <code>lora.py</code>), <code>transformers 5.x</code> <code>dtype=</code> deprecation, and <code>on_evict</code> mypy types.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><span class="tl-title">Dashboard Redesign &amp; Real-World Benchmarks</span><span class="tl-date">2026-12-30</span></div>
+            <p>Built <code>benchmarks/run_real_world_suite.py</code> over SQuAD v1.1 (21 Qs) and Depot Bulletins v1 (6 Qs), added <code>squad_token_f1</code> / <code>contains_gold_answer</code>, redesigned zero-build admin console with Benchmarks tab + prediction inspector + Live Playground, and verified Self-Edit LoRA closed-book exact match (<code>1/6</code>).</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><span class="tl-title">Docker Compose, Live PostgreSQL 16 &amp; Security Fixes</span><span class="tl-date">2026-12-29</span></div>
+            <p>Verified non-root <code>USER shift</code> image, live <code>PostgresRegistryStore</code> CRUD/rollback, live <code>PostgresConnector</code>, restart persistence, and <code>pg_dump</code> → <code>createdb</code> → <code>psql</code> restore. Fixed bundled <code>postgres_init.sql</code> packaging bug and upgraded <code>pypdf 5.9 → 7.4.2</code>.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><span class="tl-title">v0.1.0 — Phases 00–07 Foundation, Engine &amp; Platform</span><span class="tl-date">2026-12-29</span></div>
+            <p>Completed all 27 baseline roadmap tasks: research inventory &amp; pins, ingestion/datasets, SmolLM2-135M baseline, ChatML JSON self-edits (preserving Attempt 1 failure), real CPU LoRA training, ReST-EM outer policy (2 rounds), synthetic grid adaptation, sequential replay &amp; decision engine, SQLite WAL registry, FastAPI API, CLI, SDK, RBAC, and CI scaffolding.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><span class="tl-title">GitHub History, CI/CD &amp; Release Tag</span><span class="tl-date">2026-12-30</span></div>
+            <p>Published 27 atomic commits from inherited SEAL baseline through <code>v0.2.0</code> with 4 GitHub Actions workflows (<code>verify</code>, live <code>postgres-integration</code>, <code>docker</code>, tag <code>release</code> w/ <code>SHA256SUMS.txt</code>, plus Dependabot and GitHub Pages).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <h2>8. Future Roadmap &amp; Open Research Directions</h2>
+        <p>
+          Items below are <strong>planned or exploratory</strong> and have <em>not</em> been implemented or validated yet.
+          We also list mechanisms explicitly <strong>not adopted</strong> for production reliability.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4><span class="badge warn">BLOCKED</span> CUDA / BF16 / QLoRA Validation (<code>P08-T03</code>)</h4>
+            <p>Execute full GPU LoRA, 4-bit NF4 QLoRA<sup class="cite"><a href="#ref-7">[7]</a></sup>, gradient-checkpointing, and batched-collation benchmarks on A100/H100 or consumer 16+ GiB CUDA hardware once available.</p>
+          </div>
+          <div class="card">
+            <h4>Full-Scale SEAL Reproductions</h4>
+            <p>Reproduce Qwen2.5-7B SQuAD v1.1 (with open/local rubric judge alternatives) and Llama-3.2-1B-Instruct ARC-AGI<sup class="cite"><a href="#ref-15">[15]</a></sup> multi-round ReST-EM sweeps, comparing directly against upstream results.</p>
+          </div>
+          <div class="card">
+            <h4>Hypernetwork Zero-Gradient LoRAs</h4>
+            <p>Explore pluggable single-pass conditional LoRA generators inspired by <em>Text-to-LoRA</em><sup class="cite"><a href="#ref-11">[11]</a></sup> and <em>Doc-to-LoRA</em><sup class="cite"><a href="#ref-12">[12]</a></sup> behind an <code>AdapterGenerator</code> interface for instant low-latency session customization.</p>
+          </div>
+          <div class="card">
+            <h4>Semantic Retrieval &amp; Learned Router</h4>
+            <p>Replace lexical token overlap with dense/hybrid BM25 + embedding retrieval and an evaluated router classifier measuring router-miss regret and per-domain calibration.</p>
+          </div>
+          <div class="card">
+            <h4>Enterprise Identity &amp; Observability</h4>
+            <p>Add asymmetric OIDC JWKS verification (<code>RS256</code>/<code>ES256</code>), SCIM/SSO role mapping, OpenTelemetry distributed trace exporters, and multi-tenant S3 prefix encryption.</p>
+          </div>
+          <div class="card">
+            <h4>Elastic Multi-Node Orchestration</h4>
+            <p>Add Helm chart / Kubernetes manifests, Slurm batch backend, and automated canary auto-rollback policies driven by statistically powered regression tests.</p>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong class="c-title">Explicitly Not Adopted for Production (ADR 0004)</strong>
+          <ul style="margin-bottom:0;">
+            <li><strong>Direct mutation of live production weights from user traffic:</strong> Unacceptable prompt-injection poisoning, cross-tenant leakage, and rollback failure risk.</li>
+            <li><strong>Unconstrained edit tokens &amp; differentiable architecture morphing</strong> (e.g., <em>Titans</em><sup class="cite"><a href="#ref-10">[10]</a></sup> neural long-term memory modules or self-modifying graph topologies from <code>self-edit-part1</code><sup class="cite"><a href="#ref-2">[2]</a></sup>): Breaks compatibility with standard pretrained Hugging Face, PEFT, and vLLM checkpoints.</li>
+            <li><strong>Silent mock/CPU fallback:</strong> Requesting unvalidated hardware or missing dependencies fails loudly instead of faking success.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="references">
+        <h2>9. Research References, Credits &amp; BibTeX</h2>
+        <ol class="refs">
+          <li id="ref-1"><strong>Zweiger, A., Pari, J., Guo, H., Akyürek, E., Kim, Y., &amp; Agrawal, P. (2025).</strong> <em>Self-Adapting Language Models (SEAL).</em> arXiv:2506.10943v2. <a href="https://arxiv.org/abs/2506.10943v2" target="_blank" rel="noopener">arXiv</a> · <a href="https://jyopari.github.io/posts/seal" target="_blank" rel="noopener">Blog post</a> · <a href="https://github.com/Continual-Intelligence/SEAL" target="_blank" rel="noopener">GitHub (MIT)</a></li>
+          <li id="ref-2"><strong>Pari, J. (2025).</strong> <em>Towards Self-Editing Models: Part 1.</em> Modular networks, token-driven updates, and differentiable edits. <a href="https://jyopari.github.io/posts/self-edit-part1" target="_blank" rel="noopener">Blog post</a></li>
+          <li id="ref-3"><strong>Rajpurkar, P., Zhang, J., Lopyrev, K., &amp; Liang, P. (2016).</strong> <em>SQuAD: 100,000+ Questions for Machine Comprehension of Text.</em> arXiv:1606.05250. <a href="https://arxiv.org/abs/1606.05250" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-4"><strong>Singh, A., Co-Reyes, J. D., Agarwal, R., et al. (2023).</strong> <em>Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models (ReST<sup>EM</sup>).</em> arXiv:2312.06585. <a href="https://arxiv.org/abs/2312.06585" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-5"><strong>Lewis, P., Perez, E., Piktus, A., et al. (2020).</strong> <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.</em> arXiv:2005.11401. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-6"><strong>Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., &amp; Chen, W. (2021).</strong> <em>LoRA: Low-Rank Adaptation of Large Language Models.</em> arXiv:2106.09685. <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-7"><strong>Dettmers, T., Pagnoni, A., Holtzman, A., &amp; Zettlemoyer, L. (2023).</strong> <em>QLoRA: Efficient Finetuning of Quantized LLMs.</em> arXiv:2305.14314. <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-8"><strong>Sun, Y., Li, X., Dalal, K., et al. (2024).</strong> <em>Learning to (Learn at Test Time): RNNs with Expressive Hidden States (TTT Layers).</em> arXiv:2407.04620. <a href="https://arxiv.org/abs/2407.04620" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-9"><strong>Tandon, A., Dalal, K., Li, X., et al. (2025).</strong> <em>End-to-End Test-Time Training for Long Context.</em> arXiv:2512.23675. <a href="https://arxiv.org/abs/2512.23675" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-10"><strong>Behrouz, A., Zhong, P., &amp; Mirrokni, V. (2025).</strong> <em>Titans: Learning to Memorize at Test Time.</em> arXiv:2501.00663. <a href="https://arxiv.org/abs/2501.00663" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-11"><strong>Charakorn, R., Cetin, E., Tang, Y., &amp; Lange, R. T. (2025).</strong> <em>Text-to-LoRA: Instant Transformer Adaption.</em> arXiv:2506.06105. <a href="https://arxiv.org/abs/2506.06105" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-12"><strong>Charakorn, R., Cetin, E., Uesaka, S., &amp; Lange, R. T. (2026).</strong> <em>Doc-to-LoRA: Learning to Instantly Internalize Contexts.</em> arXiv:2602.15902. <a href="https://arxiv.org/abs/2602.15902" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-13"><strong>Kwon, W., Li, Z., Zhuang, S., et al. (2023).</strong> <em>Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM).</em> arXiv:2309.06180. <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-14"><strong>Sheng, Y., Cao, S., Li, D., et al. (2023).</strong> <em>S-LoRA: Serving Thousands of Concurrent LoRA Adapters.</em> arXiv:2311.03285. <a href="https://arxiv.org/abs/2311.03285" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-15"><strong>Chollet, F. (2019).</strong> <em>On the Measure of Intelligence (ARC).</em> arXiv:1911.01547. <a href="https://arxiv.org/abs/1911.01547" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-16"><strong>Allal, L. B., Lozhkov, A., Bakouch, E., et al. (2025).</strong> <em>SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model.</em> arXiv:2502.02737. <a href="https://arxiv.org/abs/2502.02737" target="_blank" rel="noopener">arXiv</a></li>
+          <li id="ref-17"><strong>Kirkpatrick, J., Pascanu, R., Rabinowitz, N., et al. (2016).</strong> <em>Overcoming Catastrophic Forgetting in Neural Networks (EWC).</em> arXiv:1612.00796. <a href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener">arXiv</a></li>
+        </ol>
+
+        <h3>Citation (BibTeX)</h3>
+        <div class="code-wrap">
+          <div class="code-bar"><span>bibtex — cite original SEAL paper &amp; Shift platform</span><button class="copy-btn" data-copy="bib">Copy</button></div>
+          <pre id="code-bib">@misc{zweiger2025selfadaptinglanguagemodels,
+  title={Self-Adapting Language Models},
+  author={Adam Zweiger and Jyothish Pari and Han Guo and Ekin Aky{\"u}rek and Yoon Kim and Pulkit Agrawal},
+  year={2025},
+  eprint={2506.10943},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2506.10943},
+}
+
+@software{shift_continual_2026,
+  title={Shift: Controlled Continual Learning Infrastructure Grounded in SEAL},
+  author={yashavsarmal30},
+  year={2026},
+  version={0.2.0},
+  url={https://github.com/yashavsarmal30/SHIFT},
+  license={MIT},
+}</pre>
+        </div>
+
+        <h3>Licensing &amp; Attribution</h3>
+        <p>
+          Shift platform code (<code>src/shift/</code>) and example dataset (<code>examples/knowledge/</code>) are licensed
+          under the <strong>MIT License</strong> (<code>LICENSE-SHIFT</code>). Inherited upstream SEAL research trees
+          (<code>general-knowledge/</code>, <code>few-shot/</code>) remain under the original <strong>MIT License</strong>
+          (Copyright © 2025 Adam Zweiger; <code>few-shot/</code> also credits Ekin Akyürek's <code>marc</code> repository).
+          The pinned local benchmark model (<code>HuggingFaceTB/SmolLM2-135M-Instruct</code>, Apache-2.0) is kept outside
+          git and distribution wheels; SQuAD v1.1 slice references remain CC-BY-SA-4.0.
+        </p>
+      </section>
+    </article>
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <div><strong>Shift v0.2.0</strong> — Independent open-source continual learning platform grounded in SEAL.</div>
+      <div>
+        <a href="https://github.com/yashavsarmal30/SHIFT" target="_blank" rel="noopener">Repository</a> ·
+        <a href="https://github.com/yashavsarmal30/SHIFT/releases/tag/v0.2.0" target="_blank" rel="noopener">Release v0.2.0</a> ·
+        <a href="https://github.com/yashavsarmal30/SHIFT/actions" target="_blank" rel="noopener">CI/CD Actions</a> ·
+        <a href="https://arxiv.org/abs/2506.10943v2" target="_blank" rel="noopener">SEAL Paper</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Reading progress bar
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const max = Math.max(1, h.scrollHeight - h.clientHeight);
+      document.getElementById("progress").style.width = ((h.scrollTop / max) * 100).toFixed(2) + "%";
+    }, { passive: true });
+
+    // Scroll-spy for sticky TOC
+    const tocLinks = [...document.querySelectorAll(".toc a")];
+    const sections = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    sections.forEach((s) => spy.observe(s));
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pre = document.getElementById("code-" + btn.dataset.copy);
+        if (!pre) return;
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          const orig = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch (_) { btn.textContent = "Select & Copy"; }
+      });
+    });
+
+    // API table filter
+    document.querySelectorAll("#apiFilters .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#apiFilters .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const grp = btn.dataset.grp;
+        document.querySelectorAll("#apiTable tbody tr").forEach((row) => {
+          row.style.display = (grp === "all" || row.dataset.grp === grp) ? "" : "none";
+        });
+      });
+    });
+
+    // Verified benchmark datasets directly from artifacts/evidence/benchmarks/real_world_comparison.json
+    // and general-knowledge/results/query_server/eval/*.json (reference only).
+    const DATA = {
+      depot: {
+        caption: "<strong>Figure 2a — Depot Bulletins v1 (reward split, 6 Qs, MIT).</strong> Measured locally on SmolLM2-135M-Instruct CPU FP32 (rank-8 LoRA, lr=5e-4, greedy). Self-Edit LoRA generated QA pairs with zero access to held-out QA keys and achieved 1/6 (16.7%) exact closed-book recall (\"Thursday\"). Lexical RAG has retrieval ON.",
+        maxY: 40,
+        items: [
+          { name: "Base", note: "closed-book", em: 0.0, f1: 0.0, sub: 0.0, col: "#94a3b8" },
+          { name: "Lexical RAG", note: "retrieval ON", em: 0.0, f1: 22.2, sub: 33.3, col: "#64748b" },
+          { name: "Raw-Passage SFT", note: "closed-book", em: 0.0, f1: 0.0, sub: 0.0, col: "#475569" },
+          { name: "Self-Edit LoRA", note: "model QA", em: 16.7, f1: 16.7, sub: 16.7, col: "#1d4ed8" },
+          { name: "QA-SFT (UB)", note: "oracle QA", em: 33.3, f1: 33.3, sub: 33.3, col: "#0f172a" },
+        ]
+      },
+      squad: {
+        caption: "<strong>Figure 2b — SQuAD v1.1 Real Wikipedia Slice (5 articles, 21 Qs, CC-BY-SA-4.0).</strong> Articles: Normans, Martin Luther, Amazon rainforest, Pharmacy, Kenya. At 135M parameters and 15 CPU steps, closed-book exact match remained 0/21; Lexical RAG achieved 3/21 (14.3%) substring containment.",
+        maxY: 20,
+        items: [
+          { name: "Base", note: "closed-book", em: 0.0, f1: 1.5, sub: 0.0, col: "#94a3b8" },
+          { name: "Lexical RAG", note: "retrieval ON", em: 0.0, f1: 4.5, sub: 14.3, col: "#64748b" },
+          { name: "Raw-Passage SFT", note: "closed-book", em: 0.0, f1: 2.2, sub: 0.0, col: "#475569" },
+          { name: "Self-Edit LoRA", note: "model QA", em: 0.0, f1: 1.4, sub: 0.0, col: "#1d4ed8" },
+          { name: "QA-SFT (UB)", note: "oracle QA", em: 0.0, f1: 1.4, sub: 0.0, col: "#0f172a" },
+        ]
+      },
+      upstream: {
+        caption: "<strong>Figure 2c — Published Upstream SEAL Reference (Qwen2.5-7B, n=200 SQuAD articles, A100/H100 — NOT run locally).</strong> Loaded from general-knowledge/results/query_server/eval/*.json (r=32, α=64, 10 epochs, lr=0.001). Values show post-adaptation mean accuracy (adapter_mean_accuracy) vs. baselines around ~32–33%.",
+        maxY: 60,
+        items: [
+          { name: "Naive", note: "+1.2% gain", em: 33.5, f1: 33.5, sub: 33.5, col: "#94a3b8" },
+          { name: "Base Prompt", note: "+7.0% gain", em: 39.7, f1: 39.7, sub: 39.7, col: "#64748b" },
+          { name: "SEAL Iter 1", note: "+9.4% gain", em: 42.7, f1: 42.7, sub: 42.7, col: "#3b82f6" },
+          { name: "GPT-4.1 Ref", note: "+14.6% gain", em: 46.3, f1: 46.3, sub: 46.3, col: "#0f172a" },
+          { name: "SEAL Iter 2", note: "+13.6% gain", em: 47.0, f1: 47.0, sub: 47.0, col: "#1d4ed8" },
+        ]
+      }
+    };
+
+    let curDs = "depot";
+    let curM = "em";
+
+    function svgNode(tag, attrs, txt) {
+      const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+      if (txt !== undefined) n.textContent = String(txt);
+      return n;
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("benchSvg");
+      const cap = document.getElementById("benchCap");
+      const ds = DATA[curDs];
+      const metricWrap = document.getElementById("metricTabs");
+      metricWrap.style.opacity = curDs === "upstream" ? "0.4" : "1";
+      metricWrap.style.pointerEvents = curDs === "upstream" ? "none" : "auto";
+
+      svg.replaceChildren();
+      const padL = 52, padR = 24, padT = 26, padB = 56;
+      const w = 760 - padL - padR, h = 250 - padT - padB;
+      const maxY = ds.maxY;
+
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxY * i) / 4;
+        const y = padT + h - (val / maxY) * h;
+        svg.appendChild(svgNode("line", { x1: padL, x2: padL + w, y1: y, y2: y, stroke: i === 0 ? "#9ca3af" : "#e5e7eb", "stroke-width": i === 0 ? 1.1 : 1 }));
+        svg.appendChild(svgNode("text", { x: padL - 8, y: y + 4, fill: "#6b7280", "font-size": 10.5, "text-anchor": "end", "font-family": "ui-monospace, monospace" }, val.toFixed(0) + "%"));
+      }
+
+      const slotW = w / ds.items.length;
+      const bw = Math.min(76, slotW * 0.52);
+      ds.items.forEach((it, idx) => {
+        const val = curDs === "upstream" ? it.em : it[curM];
+        const barH = Math.max(val > 0 ? 3 : 2, (val / maxY) * h);
+        const x = padL + idx * slotW + (slotW - bw) / 2;
+        const y = padT + h - barH;
+        const rect = svgNode("rect", { x, y, width: bw, height: barH, rx: 3, fill: it.col });
+        rect.appendChild(svgNode("title", {}, `${it.name}: ${val.toFixed(1)}%`));
+        svg.appendChild(rect);
+        svg.appendChild(svgNode("text", { x: x + bw / 2, y: y - 7, fill: "#111827", "font-size": 11.5, "font-weight": 700, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, val.toFixed(1) + "%"));
+        svg.appendChild(svgNode("text", { x: x + bw / 2, y: padT + h + 18, fill: "#111827", "font-size": 11, "font-weight": 600, "text-anchor": "middle" }, it.name));
+        svg.appendChild(svgNode("text", { x: x + bw / 2, y: padT + h + 34, fill: "#6b7280", "font-size": 9.5, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, it.note));
+      });
+
+      cap.innerHTML = ds.caption;
+    }
+
+    document.querySelectorAll("#dsTabs .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#dsTabs .seg-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curDs = b.dataset.ds;
+        renderChart();
+      });
+    });
+    document.querySelectorAll("#metricTabs .seg-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#metricTabs .seg-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curM = b.dataset.m;
+        renderChart();
+      });
+    });
+
+    renderChart();
+  </script>
+</body>
+</html>
