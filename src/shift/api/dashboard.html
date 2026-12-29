@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shift — Continual Learning Platform</title>
+  <style>
+    :root {
+      --bg: #080c12;
+      --sidebar: #0c121b;
+      --surface: #111824;
+      --surface-2: #161f2f;
+      --border: #222e42;
+      --border-hi: #31415c;
+      --text: #e8eef7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --ok: #22c55e;
+      --ok-dim: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245, 158, 11, 0.14);
+      --err: #ef4444;
+      --err-dim: rgba(239, 68, 68, 0.14);
+      --violet: #a78bfa;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0 0.35rem;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .brand-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    nav { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-dim);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .nav-pill {
+      font-size: 0.68rem;
+      font-family: var(--mono);
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .side-foot {
+      margin-top: auto;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+      background: var(--warn);
+    }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+    .dot.err { background: var(--err); }
+    .main-col { display: flex; flex-direction: column; min-width: 0; }
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 18, 27, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .page-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .page-sub { font-size: 0.78rem; color: var(--muted); }
+    .content { padding: 1.35rem 1.4rem 2.5rem; max-width: 1400px; width: 100%; margin: 0 auto; display: grid; gap: 1rem; }
+    .tab-panel { display: none; gap: 1rem; }
+    .tab-panel.active { display: grid; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+    }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin-top: 0.25rem; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.1rem;
+      overflow-x: auto;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.8rem;
+    }
+    .card h2 { margin: 0; font-size: 0.96rem; font-weight: 650; letter-spacing: -0.01em; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .mono { font-family: var(--mono); font-size: 0.78rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .col { display: grid; gap: 0.55rem; }
+    input, select, textarea, button {
+      background: #080d15;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.46rem 0.68rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: 2px solid rgba(56, 189, 248, 0.55);
+      outline-offset: 1px;
+    }
+    button {
+      cursor: pointer;
+      background: var(--surface-2);
+      border-color: var(--border-hi);
+      font-weight: 500;
+      transition: background 120ms ease, transform 80ms ease;
+    }
+    button:hover:not(:disabled) { background: #1e293d; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button.primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+    button.primary:hover:not(:disabled) { background: #0369a1; }
+    button.danger { background: #7f1d1d; border-color: #dc2626; color: #fecaca; }
+    button.danger:hover:not(:disabled) { background: #991b1b; }
+    button.ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    button.seg { padding: 0.34rem 0.65rem; font-size: 0.8rem; }
+    button.seg.active { background: var(--accent-dim); color: #bae6fd; border-color: rgba(56, 189, 248, 0.45); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td {
+      text-align: left;
+      padding: 0.52rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-dim); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .badge.warn { background: var(--warn-dim); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .badge.err { background: var(--err-dim); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .badge.info { background: var(--accent-dim); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
+    .banner {
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .banner.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); color: #fde68a; }
+    .banner.ok { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.3); color: #bbf7d0; }
+    .banner.err { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3); color: #fecaca; }
+    .chart-box {
+      width: 100%;
+      background: #080d15;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem;
+    }
+    svg.chart { width: 100%; height: auto; display: block; }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: #080d15;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+    }
+    .chat-log {
+      min-height: 150px;
+      max-height: 290px;
+      overflow-y: auto;
+      background: #080d15;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .msg { padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.85rem; }
+    .msg.user { background: var(--accent-dim); border: 1px solid rgba(56, 189, 248, 0.28); justify-self: end; max-width: 85%; }
+    .msg.assistant { background: var(--surface-2); border: 1px solid var(--border); justify-self: start; max-width: 90%; }
+    #toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 50;
+      max-width: 380px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      background: #162032;
+      border: 1px solid var(--border-hi);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      display: none;
+      font-size: 0.84rem;
+    }
+    #toast.show { display: block; }
+    #toast.ok { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
+    #toast.err { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      nav { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside aria-label="Primary navigation">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="brand-title">Shift</div>
+          <div class="brand-sub">Continual Learning Console</div>
+        </div>
+      </div>
+
+      <nav id="navList">
+        <button class="nav-btn" data-tab="overview"><span>Overview</span><span class="nav-pill" id="pillActive">-</span></button>
+        <button class="nav-btn" data-tab="serving"><span>Serving & Routes</span><span class="nav-pill" id="pillServing">0</span></button>
+        <button class="nav-btn" data-tab="benchmarks"><span>Benchmarks</span><span class="nav-pill" id="pillBench">-</span></button>
+        <button class="nav-btn" data-tab="training"><span>Training & Jobs</span><span class="nav-pill" id="pillJobs">0</span></button>
+        <button class="nav-btn" data-tab="models"><span>Models & Data</span><span class="nav-pill" id="pillModels">0</span></button>
+        <button class="nav-btn" data-tab="governance"><span>Governance</span><span class="nav-pill" id="pillGov">0</span></button>
+        <button class="nav-btn" data-tab="connectors"><span>Connectors & Feedback</span><span class="nav-pill" id="pillConn">0</span></button>
+        <button class="nav-btn" data-tab="audit"><span>Policy & Audit</span><span class="nav-pill" id="pillAudit">0</span></button>
+      </nav>
+
+      <div class="side-foot">
+        <div><span class="dot" id="healthDot"></span><strong id="healthLabel">Checking...</strong></div>
+        <div id="healthDetail" class="mono" style="margin-top:0.25rem;">/health</div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div>
+          <div class="page-title" id="topTitle">Overview</div>
+          <div class="page-sub" id="sessionSub">Sign in with a tenant bearer token to load live SQLite/PostgreSQL records.</div>
+        </div>
+        <form id="authForm" class="row" aria-label="Authentication">
+          <input id="tokenInput" type="password" placeholder="shf_..." autocomplete="off" required aria-label="Bearer token" />
+          <button type="submit" class="primary">Sign in</button>
+          <button type="button" id="refreshBtn" disabled>Refresh</button>
+        </form>
+      </header>
+
+      <main class="content">
+        <div id="statusBanner" class="banner" role="status" aria-live="polite">Enter your bearer token above. Every metric, chart, and prediction in this console is read directly from persisted backend records — zero simulated data.</div>
+
+        <!-- OVERVIEW TAB -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Active Slot</div><div class="kpi-value" id="kpiActive">Base</div><div class="kpi-note" id="kpiActiveNote">No adapter deployed</div></div>
+            <div class="kpi"><div class="kpi-label">Models / Datasets</div><div class="kpi-value" id="kpiModDs">0 / 0</div><div class="kpi-note">Versioned registry</div></div>
+            <div class="kpi"><div class="kpi-label">Awaiting Approval</div><div class="kpi-value" id="kpiAwait">0</div><div class="kpi-note">Gate-passing candidates</div></div>
+            <div class="kpi"><div class="kpi-label">Persisted Evals</div><div class="kpi-value" id="kpiEvals">0</div><div class="kpi-note">Closed-book records</div></div>
+            <div class="kpi"><div class="kpi-label">Policy Rounds</div><div class="kpi-value" id="kpiPol">0</div><div class="kpi-note">ReST-EM outer loop</div></div>
+            <div class="kpi"><div class="kpi-label">Audit Events</div><div class="kpi-value" id="kpiAudit">0</div><div class="kpi-note">Immutable trail</div></div>
+          </div>
+
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head">
+                <h2>Training Loss Curve</h2>
+                <select id="lossCandSelect" aria-label="Select candidate artifact"></select>
+              </div>
+              <div class="muted" id="lossChartLabel" style="margin-bottom:0.5rem;">Sign in to inspect persisted step loss.</div>
+              <div class="chart-box"><svg id="lossChart" class="chart" viewBox="0 0 460 170" role="img" aria-label="Training loss curve"></svg></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Live Inference Playground</h2>
+                <span class="badge info" id="playBadge">base</span>
+              </div>
+              <div class="chat-log" id="chatLog"><div class="muted">Send a prompt to test the active deployed adapter (or pinned base model) via <span class="mono">POST /v1/chat/completions</span>.</div></div>
+              <form id="playForm" class="col" style="margin-top:0.65rem;">
+                <div class="row">
+                  <input id="playDomain" placeholder="domain (optional)" style="width:8.5rem;" aria-label="Domain route" />
+                  <input id="playSession" placeholder="session_id (optional)" style="width:9.5rem;" aria-label="Session ID" />
+                  <label class="muted"><input id="playEphemeral" type="checkbox" /> ephemeral (RAG)</label>
+                  <label class="muted"><input id="playStream" type="checkbox" checked /> stream SSE</label>
+                </div>
+                <div class="row">
+                  <input id="playInput" placeholder="Ask the active model a question..." style="flex:1;" required />
+                  <button type="submit" class="primary" id="playBtn" disabled>Send</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Active Deployment Controls</h2>
+              <button id="rollbackBtn" class="danger" disabled>Rollback default slot</button>
+            </div>
+            <div id="activeBox" class="muted">Not authenticated.</div>
+          </section>
+        </div>
+
+        <!-- SERVING & ROUTES TAB (PHASE 08) -->
+        <div class="tab-panel" id="tab-serving">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Base Loads</div><div class="kpi-value" id="kpiBaseLoads">0</div><div class="kpi-note">Warm cache reloads</div></div>
+            <div class="kpi"><div class="kpi-label">LoRA Cache Hits</div><div class="kpi-value" id="kpiCacheHits">0</div><div class="kpi-note" id="kpiCacheMiss">0 misses / 0 evict</div></div>
+            <div class="kpi"><div class="kpi-label">Avg Latency</div><div class="kpi-value" id="kpiLatAvg">-</div><div class="kpi-note">SQL inference_metrics</div></div>
+            <div class="kpi"><div class="kpi-label">Throughput</div><div class="kpi-value" id="kpiTps">-</div><div class="kpi-note">Completion tok/s</div></div>
+            <div class="kpi"><div class="kpi-label">Domain Modules</div><div class="kpi-value" id="kpiDomains">0</div><div class="kpi-note">Modular LoRA library</div></div>
+            <div class="kpi"><div class="kpi-label">Active Sessions</div><div class="kpi-value" id="kpiSessions">0</div><div class="kpi-note">Isolated ephemeral TTT</div></div>
+          </div>
+
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h2>Hybrid Router Preview</h2></div>
+              <form id="routePreviewForm" class="col">
+                <input id="rpQuery" placeholder="Enter sample query to inspect routing..." required />
+                <div class="row">
+                  <input id="rpDomain" placeholder="domain (optional)" style="width:8.5rem;" />
+                  <input id="rpSession" placeholder="session_id (optional)" style="width:9.5rem;" />
+                  <label class="muted"><input id="rpEphemeral" type="checkbox" /> ephemeral</label>
+                  <button type="submit" class="primary" id="rpBtn" disabled>Preview Route</button>
+                </div>
+              </form>
+              <pre id="rpOutput" style="margin-top:0.65rem;">Run a preview to inspect RAG vs. domain LoRA vs. session LoRA selection.</pre>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><h2>Register / Update Domain LoRA Route</h2></div>
+              <form id="routeForm" class="col">
+                <div class="row">
+                  <input id="rtDomain" placeholder="domain (e.g. logistics)" required style="width:9rem;" />
+                  <input id="rtCandidate" placeholder="approved candidate_id" required style="flex:1;" />
+                </div>
+                <div class="row">
+                  <input id="rtKeywords" placeholder="keywords (comma-sep)" style="flex:1;" />
+                  <input id="rtCanaryCand" placeholder="canary cand (opt)" style="width:9rem;" />
+                  <input id="rtCanaryPct" type="number" min="0" max="100" value="0" style="width:4.5rem;" aria-label="Canary percent" />
+                  <button type="submit" class="primary" id="rtSaveBtn" disabled>Save Route</button>
+                </div>
+              </form>
+              <p class="muted" style="margin-bottom:0;">Only approved, gate-passing, SHA-256-verified artifacts may back a domain route.</p>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-head"><h2>Modular Domain Adapter Routes</h2></div>
+            <table id="routesTable">
+              <thead><tr><th>Domain</th><th>Primary Adapter</th><th>Canary / %</th><th>Shadow</th><th>Keywords</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Canary / Shadow Slot Comparison</h2>
+              <select id="canaryDomainSelect" aria-label="Select domain for canary comparison"></select>
+            </div>
+            <table id="canaryTable">
+              <thead><tr><th>Slot Role</th><th>Candidate ID</th><th>Requests</th><th>Avg Latency (ms)</th><th>Error Rate</th><th>Mean Score</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Active Ephemeral Session LoRAs (Tier 1 TTT)</h2></div>
+            <form id="sessForm" class="row" style="margin-bottom:0.8rem;">
+              <input id="sessId" placeholder="session_id" required style="width:9rem;" />
+              <input id="sessText" placeholder="Sanitized session note (no PII/injection)" required style="flex:1;" />
+              <input id="sessSteps" type="number" min="1" max="4" value="2" style="width:4rem;" aria-label="Steps" />
+              <label class="muted"><input id="sessAuth" type="checkbox" /> authorized</label>
+              <button type="submit" class="primary" id="sessAdaptBtn" disabled>Adapt Session</button>
+            </form>
+            <table id="sessionsTable">
+              <thead><tr><th>Session ID</th><th>Status</th><th>Steps</th><th>TTL Remaining</th><th>Graduated Candidate</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- BENCHMARKS TAB -->
+        <div class="tab-panel" id="tab-benchmarks">
+          <div class="banner warn">
+            <strong>Scope & honesty note:</strong> Local charts come strictly from Shift's CPU <span class="mono">SmolLM2-135M-Instruct</span> benchmark artifacts on disk (<span class="mono">artifacts/evidence/benchmarks/real_world_comparison.json</span>). Upstream SEAL <span class="mono">Qwen2.5-7B</span> artifacts are shown separately as published reference only — never mixed into local results.
+          </div>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Real-World Benchmark Comparison</h2>
+                <div class="muted" id="benchMeta">Sign in to load persisted benchmark suites.</div>
+              </div>
+              <div class="row">
+                <select id="benchDatasetSelect" aria-label="Select benchmark dataset"></select>
+                <button type="button" class="seg active" data-metric="exact_match_rate">Exact Match</button>
+                <button type="button" class="seg" data-metric="mean_token_f1">SQuAD F1</button>
+                <button type="button" class="seg" data-metric="contains_gold_rate">Substring</button>
+              </div>
+            </div>
+            <div class="chart-box"><svg id="benchChart" class="chart" viewBox="0 0 760 245" role="img" aria-label="Benchmark method comparison chart"></svg></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Method Metrics & Compute Breakdown</h2></div>
+            <table id="benchTable">
+              <thead><tr><th>Method</th><th>Retrieval / Ctx</th><th>Exact Match</th><th>SQuAD F1</th><th>Contains Gold</th><th>Loss (Start→End)</th><th>L2 Delta / Time</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Per-Question Prediction Inspector</h2>
+              <div class="row">
+                <select id="predMethodSelect" aria-label="Filter method"></select>
+                <select id="predFilterSelect" aria-label="Filter match outcome">
+                  <option value="all">All questions</option>
+                  <option value="em">Exact match only</option>
+                  <option value="sub">Contains gold only</option>
+                  <option value="miss">Misses only</option>
+                </select>
+              </div>
+            </div>
+            <table id="predTable">
+              <thead><tr><th>ID</th><th>Question</th><th>Gold Reference</th><th>Model Prediction</th><th>Scores</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Published Upstream SEAL Reference (Qwen2.5-7B, A100/H100 — Not Run Locally)</h2>
+              <span class="badge warn">Reference Only</span>
+            </div>
+            <table id="upstreamTable">
+              <thead><tr><th>Experiment</th><th>Articles</th><th>Base Acc</th><th>Adapted Acc</th><th>Mean Gain</th><th>LoRA Profile</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- TRAINING & JOBS TAB -->
+        <div class="tab-panel" id="tab-training">
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h2>Launch Isolated Worker Job</h2></div>
+              <form id="adaptForm" class="col">
+                <div class="row">
+                  <select id="jobKindSelect" aria-label="Job type">
+                    <option value="/api/v1/jobs/adapt">inner_adapt (single episode)</option>
+                    <option value="/api/v1/jobs/trials">candidate_trials (reward split)</option>
+                    <option value="/api/v1/jobs/outer-loop">outer_loop (ReST-EM policy)</option>
+                    <option value="/api/v1/jobs/sequential">sequential_adapt (d01 → d02)</option>
+                  </select>
+                  <select id="splitSelect" aria-label="Split">
+                    <option value="train">train</option>
+                    <option value="reward">reward</option>
+                  </select>
+                </div>
+                <div class="row">
+                  <input id="dsRoot" placeholder="Dataset root dir" value="examples/knowledge" style="flex:1;" required />
+                  <input id="sourceId" placeholder="source_id" value="d01" style="width:6.5rem;" required />
+                  <input id="maxSteps" type="number" min="1" max="8" value="4" style="width:4.5rem;" aria-label="Max steps" />
+                  <button type="submit" class="primary" id="launchBtn" disabled>Queue Job</button>
+                </div>
+              </form>
+              <p class="muted" style="margin-bottom:0;">Jobs run single-concurrency on CPU and can never promote directly to production.</p>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><h2>Outer-Policy Mean Reward by Round</h2></div>
+              <div class="chart-box"><svg id="rewardChart" class="chart" viewBox="0 0 460 155" role="img" aria-label="Policy reward bars"></svg></div>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-head"><h2>Jobs Queue</h2></div>
+            <table id="jobsTable"><thead><tr><th>Job ID</th><th>Type</th><th>Status</th><th>Source / Tasks</th><th>Created</th><th>Action</th></tr></thead><tbody></tbody></table>
+          </section>
+
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h2>Outer Editing-Policy Versions</h2></div>
+              <table id="policiesTable"><thead><tr><th>Policy ID</th><th>Round</th><th>Parent</th><th>Mean Reward</th></tr></thead><tbody></tbody></table>
+            </section>
+            <section class="card">
+              <div class="card-head"><h2>Sequential Retention Runs</h2></div>
+              <table id="continualTable"><thead><tr><th>Run ID</th><th>Mode</th><th>Tasks</th><th>Avg Acc</th><th>Retention / Forgetting</th><th>Gate</th></tr></thead><tbody></tbody></table>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-head"><h2>Validated Self-Edit Proposals</h2></div>
+            <table id="selfEditsTable"><thead><tr><th>Proposal ID</th><th>Source</th><th>Policy</th><th>Examples</th></tr></thead><tbody></tbody></table>
+          </section>
+        </div>
+
+        <!-- MODELS & DATA TAB -->
+        <div class="tab-panel" id="tab-models">
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h2>Registered Models</h2></div>
+              <table id="modelsTable"><thead><tr><th>Model ID</th><th>Revision</th><th>Provider Kind</th><th>Trainable</th></tr></thead><tbody></tbody></table>
+            </section>
+            <section class="card">
+              <div class="card-head"><h2>Ingested Datasets</h2></div>
+              <table id="datasetsTable"><thead><tr><th>Version</th><th>Name</th><th>License</th></tr></thead><tbody></tbody></table>
+            </section>
+          </div>
+          <section class="card">
+            <div class="card-head"><h2>Persisted Evaluations</h2></div>
+            <table id="evalsTable"><thead><tr><th>Eval ID</th><th>Subject</th><th>Split</th><th>Correct / Total</th><th>Accuracy</th><th>Isolation</th></tr></thead><tbody></tbody></table>
+          </section>
+        </div>
+
+        <!-- GOVERNANCE TAB -->
+        <div class="tab-panel" id="tab-governance">
+          <section class="card">
+            <div class="card-head"><h2>Candidate Artifacts & Deployment Lifecycle</h2></div>
+            <table id="artifactsTable">
+              <thead><tr><th>Candidate</th><th>State</th><th>Gates</th><th>Steps / L2 Delta</th><th>Base → Cand</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- CONNECTORS & FEEDBACK TAB -->
+        <div class="tab-panel" id="tab-connectors">
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-head"><h2>Data Connectors</h2></div>
+              <form id="connForm" class="row" style="margin-bottom:0.8rem;">
+                <input id="connName" placeholder="name" required style="width:8rem;" />
+                <select id="connType" aria-label="Connector type">
+                  <option value="jsonl">jsonl</option>
+                  <option value="text">text</option>
+                  <option value="html">html</option>
+                  <option value="pdf">pdf</option>
+                  <option value="directory">directory</option>
+                  <option value="http_rest">http_rest</option>
+                </select>
+                <input id="connPath" placeholder="local path or https url" required style="flex:1;" />
+                <button type="submit" class="primary" id="connBtn" disabled>Register</button>
+              </form>
+              <table id="connTable"><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Last Sync</th><th>Action</th></tr></thead><tbody></tbody></table>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><h2>Authorized Feedback Queue</h2></div>
+              <form id="fbForm" class="col" style="margin-bottom:0.8rem;">
+                <div class="row">
+                  <input id="fbSource" placeholder="source_id" required style="width:7rem;" />
+                  <input id="fbTitleInput" placeholder="title" style="flex:1;" />
+                </div>
+                <div class="row">
+                  <input id="fbText" placeholder="correction or verified knowledge text" required style="flex:1;" />
+                  <label class="muted"><input id="fbAuth" type="checkbox" /> authorized</label>
+                  <button type="submit" class="primary" id="fbBtn" disabled>Submit</button>
+                </div>
+              </form>
+              <table id="fbTable"><thead><tr><th>ID</th><th>Source</th><th>Text</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+            </section>
+          </div>
+        </div>
+
+        <!-- POLICY & AUDIT TAB -->
+        <div class="tab-panel" id="tab-audit">
+          <section class="card">
+            <div class="card-head"><h2>Adaptation Learning Policy</h2></div>
+            <form id="policyForm" class="col">
+              <div class="row">
+                <label class="muted">Trigger <select id="polTrigger"><option value="manual">manual</option><option value="scheduled">scheduled</option><option value="feedback">feedback</option></select></label>
+                <label class="muted">Min quality <input id="polQuality" type="number" step="0.05" min="0" max="1" style="width:5.5rem;" /></label>
+                <label class="muted">Max records <input id="polMaxRec" type="number" min="1" max="500" style="width:5.5rem;" /></label>
+              </div>
+              <div class="row">
+                <label class="muted"><input id="polHuman" type="checkbox" /> Require human approval</label>
+                <label class="muted"><input id="polSched" type="checkbox" /> Allow scheduled</label>
+                <label class="muted"><input id="polFb" type="checkbox" /> Allow feedback</label>
+                <button type="submit" class="primary" id="policySaveBtn" disabled>Save Policy</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Immutable Audit Trail</h2></div>
+            <table id="auditTable"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Resource</th><th>Outcome</th></tr></thead><tbody></tbody></table>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="alert"></div>
+
+  <script>
+    "use strict";
+    let token = "";
+    let perms = new Set();
+    let cachedArtifacts = [];
+    let benchPayload = null;
+    let upstreamPayload = null;
+    let currentBenchMetric = "exact_match_rate";
+
+    const TAB_TITLES = {
+      overview: "Overview",
+      serving: "Serving, Modular Routes & Live Sessions",
+      benchmarks: "Real-World Benchmarks & Comparisons",
+      training: "Training, Jobs & Outer Loop",
+      models: "Models, Datasets & Evaluations",
+      governance: "Artifact Governance & Deployments",
+      connectors: "Data Connectors & Feedback Queue",
+      audit: "Learning Policy & Audit Log",
+    };
+    const METHOD_COLORS = ["#64748b", "#38bdf8", "#a78bfa", "#f59e0b", "#22c55e"];
+
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      if (cls) node.className = cls;
+      return node;
+    }
+    function svgEl(tag, attrs, text) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      if (text !== undefined) node.textContent = String(text);
+      return node;
+    }
+    function badge(text, kind) { return el("span", text, "badge" + (kind ? " " + kind : "")); }
+    function toast(msg, kind) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "show" + (kind ? " " + kind : "");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => { t.className = ""; }, 4200);
+    }
+    function setBanner(msg, kind) {
+      const b = document.getElementById("statusBanner");
+      b.textContent = msg;
+      b.className = "banner" + (kind ? " " + kind : "");
+    }
+    function renderEmpty(tbody, cols, msg) {
+      const tr = el("tr");
+      const td = el("td", msg, "muted");
+      td.colSpan = cols;
+      tr.appendChild(td);
+      tbody.replaceChildren(tr);
+    }
+    function switchTab(tabId) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabId));
+      document.getElementById("topTitle").textContent = TAB_TITLES[tabId] || "Shift";
+    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    async function api(method, path, body) {
+      const headers = { Accept: "application/json" };
+      if (token) headers.Authorization = "Bearer " + token;
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+      const resp = await fetch(path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.detail || ("HTTP " + resp.status));
+      return data;
+    }
+
+    function drawLossChart(candidateId) {
+      const svg = document.getElementById("lossChart");
+      const label = document.getElementById("lossChartLabel");
+      svg.replaceChildren();
+      const art = cachedArtifacts.find((a) => a.candidate_id === candidateId) || cachedArtifacts.find((a) => Array.isArray(a.metrics?.loss_history) && a.metrics.loss_history.length);
+      if (!art || !art.metrics?.loss_history?.length) {
+        label.textContent = "No persisted step-loss history yet.";
+        svg.appendChild(svgEl("text", { x: 230, y: 88, fill: "#8b9bb4", "font-size": 12, "text-anchor": "middle" }, "No training loss data"));
+        return;
+      }
+      const vals = art.metrics.loss_history;
+      label.textContent = `${art.candidate_id} · ${vals.length} steps · ${vals[0].toFixed(3)} → ${vals[vals.length - 1].toFixed(3)} (L2 Δ ${art.metrics.param_l2_delta ?? "-"})`;
+      const padL = 44, padR = 16, padT = 16, padB = 28;
+      const w = 460 - padL - padR, h = 170 - padT - padB;
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const span = Math.max(maxV - minV, 0.05);
+      for (let g = 0; g <= 3; g++) {
+        const y = padT + (h * g) / 3;
+        const lv = maxV - (span * g) / 3;
+        svg.appendChild(svgEl("line", { x1: padL, x2: padL + w, y1: y, y2: y, stroke: "#1d293b", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: padL - 6, y: y + 4, fill: "#8b9bb4", "font-size": 10, "text-anchor": "end" }, lv.toFixed(2)));
+      }
+      const pts = vals.map((v, i) => {
+        const x = padL + (vals.length === 1 ? w / 2 : (i * w) / (vals.length - 1));
+        const y = padT + h - ((v - minV) / span) * h;
+        return [x, y, v, i + 1];
+      });
+      const area = `M ${pts[0][0]},${padT + h} ` + pts.map((p) => `L ${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ") + ` L ${pts[pts.length - 1][0]},${padT + h} Z`;
+      svg.appendChild(svgEl("path", { d: area, fill: "rgba(56,189,248,0.12)" }));
+      svg.appendChild(svgEl("polyline", { fill: "none", stroke: "#38bdf8", "stroke-width": 2.4, points: pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ") }));
+      pts.forEach(([x, y, v, s]) => {
+        const c = svgEl("circle", { cx: x, cy: y, r: 3.6, fill: "#38bdf8", stroke: "#080d15", "stroke-width": 1.2 });
+        c.appendChild(svgEl("title", {}, `Step ${s}: ${v}`));
+        svg.appendChild(c);
+        svg.appendChild(svgEl("text", { x, y: padT + h + 15, fill: "#8b9bb4", "font-size": 9.5, "text-anchor": "middle" }, `S${s}`));
+      });
+    }
+
+    function drawRewardChart(policies) {
+      const svg = document.getElementById("rewardChart");
+      svg.replaceChildren();
+      if (!policies.length) {
+        svg.appendChild(svgEl("text", { x: 230, y: 80, fill: "#8b9bb4", "font-size": 12, "text-anchor": "middle" }, "No outer-policy rounds persisted yet"));
+        return;
+      }
+      const ordered = [...policies].sort((a, b) => a.round_index - b.round_index);
+      const maxR = Math.max(...ordered.map((p) => Math.max(p.mean_reward, 0)), 0.05);
+      const bw = Math.min(72, 340 / ordered.length);
+      ordered.forEach((p, idx) => {
+        const h = Math.max(6, (Math.max(p.mean_reward, 0) / maxR) * 95);
+        const x = 44 + idx * (bw + 18), y = 122 - h;
+        svg.appendChild(svgEl("rect", { x, y, width: bw, height: h, fill: "#22c55e", rx: 4 }));
+        svg.appendChild(svgEl("text", { x: x + bw / 2, y: y - 5, fill: "#bbf7d0", "font-size": 10, "text-anchor": "middle" }, p.mean_reward.toFixed(3)));
+        svg.appendChild(svgEl("text", { x: x + bw / 2, y: 140, fill: "#8b9bb4", "font-size": 10, "text-anchor": "middle" }, `Round ${p.round_index}`));
+      });
+    }
+
+    function renderBenchmarks() {
+      const dsSelect = document.getElementById("benchDatasetSelect");
+      const svg = document.getElementById("benchChart");
+      const tbody = document.querySelector("#benchTable tbody");
+      const predMethodSel = document.getElementById("predMethodSelect");
+      svg.replaceChildren();
+      if (!benchPayload || !benchPayload.datasets?.length) {
+        document.getElementById("benchMeta").textContent = "No real-world benchmark artifact found yet. Run benchmarks/run_real_world_suite.py.";
+        svg.appendChild(svgEl("text", { x: 380, y: 125, fill: "#8b9bb4", "font-size": 13, "text-anchor": "middle" }, "No benchmark artifact on disk"));
+        renderEmpty(tbody, 7, "No benchmark runs loaded.");
+        renderEmpty(document.querySelector("#predTable tbody"), 5, "No predictions loaded.");
+        return;
+      }
+      const ds = benchPayload.datasets.find((d) => d.dataset_id === dsSelect.value) || benchPayload.datasets[0];
+      document.getElementById("benchMeta").textContent = `${ds.title} (${ds.license}) · ${ds.num_passages} passages · ${ds.num_questions} questions · ${benchPayload.model_id}`;
+      document.getElementById("pillBench").textContent = String(benchPayload.datasets.reduce((a, d) => a + d.num_questions, 0));
+
+      const methods = ds.methods || [];
+      const padL = 52, padR = 24, padT = 28, padB = 56;
+      const w = 760 - padL - padR, h = 245 - padT - padB;
+      for (let g = 0; g <= 4; g++) {
+        const pct = (g * 25) / 100;
+        const y = padT + h - pct * h;
+        svg.appendChild(svgEl("line", { x1: padL, x2: padL + w, y1: y, y2: y, stroke: "#1d293b", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: padL - 8, y: y + 4, fill: "#8b9bb4", "font-size": 10.5, "text-anchor": "end" }, `${Math.round(pct * 100)}%`));
+      }
+      const slotW = w / Math.max(methods.length, 1);
+      const bw = Math.min(82, slotW * 0.56);
+      methods.forEach((m, i) => {
+        const val = Number(m[currentBenchMetric] || 0);
+        const barH = Math.max(val > 0 ? 3 : 2, val * h);
+        const x = padL + i * slotW + (slotW - bw) / 2;
+        const y = padT + h - barH;
+        const col = METHOD_COLORS[i % METHOD_COLORS.length];
+        const rect = svgEl("rect", { x, y, width: bw, height: barH, rx: 5, fill: col });
+        rect.appendChild(svgEl("title", {}, `${m.method}: ${(val * 100).toFixed(1)}%`));
+        svg.appendChild(rect);
+        svg.appendChild(svgEl("text", { x: x + bw / 2, y: y - 7, fill: "#e8eef7", "font-size": 11.5, "font-weight": 700, "text-anchor": "middle" }, `${(val * 100).toFixed(1)}%`));
+        const shortName = m.method.replace(" (closed-book)", "").replace(" (model QA)", "").replace(" (upper bound)", " (UB)");
+        svg.appendChild(svgEl("text", { x: x + bw / 2, y: padT + h + 20, fill: "#cbd5e1", "font-size": 10.5, "text-anchor": "middle" }, shortName));
+        if (m.retrieval_enabled) {
+          svg.appendChild(svgEl("text", { x: x + bw / 2, y: padT + h + 35, fill: "#38bdf8", "font-size": 9.5, "text-anchor": "middle" }, "retrieval ON"));
+        } else {
+          svg.appendChild(svgEl("text", { x: x + bw / 2, y: padT + h + 35, fill: "#8b9bb4", "font-size": 9.5, "text-anchor": "middle" }, "closed-book"));
+        }
+      });
+
+      tbody.replaceChildren(...methods.map((m) => {
+        const tr = el("tr");
+        const t = m.training;
+        tr.append(
+          el("td", m.method),
+          el("td", "").appendChild(badge(m.retrieval_enabled ? "RAG / ctx" : "closed-book", m.retrieval_enabled ? "info" : "")).parentNode,
+          el("td", `${m.exact_match_count}/${m.num_total} (${(m.exact_match_rate * 100).toFixed(1)}%)`, "mono"),
+          el("td", `${(m.mean_token_f1 * 100).toFixed(1)}%`, "mono"),
+          el("td", `${m.contains_gold_count}/${m.num_total} (${(m.contains_gold_rate * 100).toFixed(1)}%)`, "mono"),
+          el("td", t ? `${t.initial_loss.toFixed(2)} → ${t.final_loss.toFixed(2)}` : "-", "mono"),
+          el("td", t ? `Δ${t.param_l2_delta.toFixed(2)} / ${t.elapsed_seconds}s` : `${m.elapsed_seconds}s`, "mono")
+        );
+        return tr;
+      }));
+
+      const prevSel = predMethodSel.value;
+      predMethodSel.replaceChildren(...methods.map((m) => {
+        const o = document.createElement("option"); o.value = m.method; o.textContent = m.method; return o;
+      }));
+      if (methods.some((m) => m.method === prevSel)) predMethodSel.value = prevSel;
+      renderPredictions();
+    }
+
+    function renderPredictions() {
+      const tbody = document.querySelector("#predTable tbody");
+      if (!benchPayload?.datasets?.length) return;
+      const ds = benchPayload.datasets.find((d) => d.dataset_id === document.getElementById("benchDatasetSelect").value) || benchPayload.datasets[0];
+      const methodName = document.getElementById("predMethodSelect").value;
+      const method = (ds.methods || []).find((m) => m.method === methodName) || ds.methods[0];
+      const filter = document.getElementById("predFilterSelect").value;
+      let preds = method?.predictions || [];
+      if (filter === "em") preds = preds.filter((p) => p.exact_match);
+      else if (filter === "sub") preds = preds.filter((p) => p.contains_gold);
+      else if (filter === "miss") preds = preds.filter((p) => !p.contains_gold && p.token_f1 < 0.5);
+      if (!preds.length) { renderEmpty(tbody, 5, "No questions match the selected filter."); return; }
+      tbody.replaceChildren(...preds.map((p) => {
+        const tr = el("tr");
+        const sc = el("td");
+        sc.append(
+          badge(p.exact_match ? "EM" : "no-EM", p.exact_match ? "ok" : ""),
+          " ",
+          badge(`F1 ${(p.token_f1 * 100).toFixed(0)}%`, p.token_f1 >= 0.5 ? "info" : ""),
+          " ",
+          badge(p.contains_gold ? "contains" : "miss", p.contains_gold ? "ok" : "err")
+        );
+        tr.append(el("td", p.item_id, "mono"), el("td", p.question), el("td", p.reference, "mono"), el("td", p.predicted || "(empty)"), sc);
+        return tr;
+      }));
+    }
+
+    function renderUpstream() {
+      const tbody = document.querySelector("#upstreamTable tbody");
+      const items = upstreamPayload?.items || [];
+      if (!items.length) { renderEmpty(tbody, 6, "No upstream SEAL reference JSONs found."); return; }
+      tbody.replaceChildren(...items.map((u) => {
+        const tr = el("tr");
+        const lp = u.lora_params || {};
+        tr.append(
+          el("td", u.name),
+          el("td", u.n_articles, "mono"),
+          el("td", `${(u.baseline_mean_accuracy * 100).toFixed(1)}%`, "mono"),
+          el("td", `${(u.adapter_mean_accuracy * 100).toFixed(1)}%`, "mono"),
+          el("td", `+${(u.mean_gain * 100).toFixed(1)}%`, "mono"),
+          el("td", `r=${lp.rank ?? "-"} α=${lp.alpha ?? "-"} ep=${lp.epochs ?? "-"} lr=${lp.lr ?? "-"}`, "mono")
+        );
+        return tr;
+      }));
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("healthDot");
+      const label = document.getElementById("healthLabel");
+      const detail = document.getElementById("healthDetail");
+      try {
+        const h = await fetch("/health").then((r) => r.json());
+        dot.className = "dot ok";
+        label.textContent = "Backend Healthy";
+        detail.textContent = `schema v${h.schema_version} · ${h.device} · Py ${h.python_version}`;
+      } catch (err) {
+        dot.className = "dot err";
+        label.textContent = "Unreachable";
+        detail.textContent = err.message;
+      }
+    }
+
+    // Ensure Overview nav button starts active cleanly.
+    document.querySelector('.nav-btn[data-tab="overview"]').classList.add("active");
+
+    async function loadCanaryComparison(domain) {
+      const tbody = document.querySelector("#canaryTable tbody");
+      if (!domain) { renderEmpty(tbody, 6, "Select a domain route to inspect canary/shadow observations."); return; }
+      try {
+        const res = await api("GET", `/api/v1/routes/${encodeURIComponent(domain)}/canary`);
+        const slots = res.slots || [];
+        if (!slots.length) { renderEmpty(tbody, 6, `No canary/shadow observations recorded for "${domain}" yet.`); return; }
+        tbody.replaceChildren(...slots.map((s) => {
+          const tr = el("tr");
+          tr.append(
+            el("td", "").appendChild(badge(s.slot_role, s.slot_role === "canary" ? "warn" : s.slot_role === "shadow" ? "info" : "ok")).parentNode,
+            el("td", s.candidate_id, "mono"),
+            el("td", s.requests, "mono"),
+            el("td", `${s.avg_latency_ms} ms`, "mono"),
+            el("td", `${(s.error_rate * 100).toFixed(1)}%`, "mono"),
+            el("td", s.mean_score === null ? "-" : s.mean_score.toFixed(3), "mono")
+          );
+          return tr;
+        }));
+      } catch (err) {
+        renderEmpty(tbody, 6, "Failed to load canary comparison: " + err.message);
+      }
+    }
+
+    async function loadAll() {
+      setBanner("Loading live records from backend...", "");
+      try {
+        const who = await api("GET", "/api/v1/whoami");
+        perms = new Set(who.permissions || []);
+        document.getElementById("sessionSub").textContent = `${who.display_name} (${who.role}) · tenant "${who.tenant}" · ${[...perms].join(", ")}`;
+        document.getElementById("refreshBtn").disabled = false;
+        document.getElementById("launchBtn").disabled = !perms.has("train");
+        document.getElementById("rollbackBtn").disabled = !perms.has("deploy");
+        document.getElementById("connBtn").disabled = !perms.has("ingest");
+        document.getElementById("fbBtn").disabled = !perms.has("ingest");
+        document.getElementById("policySaveBtn").disabled = !perms.has("approve");
+        document.getElementById("playBtn").disabled = !perms.has("read");
+        document.getElementById("rpBtn").disabled = !perms.has("read");
+        document.getElementById("rtSaveBtn").disabled = !perms.has("deploy");
+        document.getElementById("sessAdaptBtn").disabled = !perms.has("train");
+
+        const [models, datasets, conns, fbs, polCfg, continual, jobs, policies, selfEdits, artifacts, evals, dep, audit, bench, upstream, routesRes, sessionsRes, cacheRes] = await Promise.all([
+          api("GET", "/api/v1/models"),
+          api("GET", "/api/v1/datasets"),
+          api("GET", "/api/v1/connectors"),
+          api("GET", "/api/v1/feedback"),
+          api("GET", "/api/v1/learning-policy"),
+          api("GET", "/api/v1/continual-runs"),
+          api("GET", "/api/v1/jobs"),
+          api("GET", "/api/v1/policies"),
+          api("GET", "/api/v1/self-edits"),
+          api("GET", "/api/v1/artifacts"),
+          api("GET", "/api/v1/evaluations"),
+          api("GET", "/api/v1/deployments/active"),
+          api("GET", "/api/v1/audit?limit=60"),
+          api("GET", "/api/v1/benchmarks").catch(() => ({ datasets: [] })),
+          api("GET", "/api/v1/benchmarks/upstream-reference").catch(() => ({ items: [] })),
+          api("GET", "/api/v1/routes").catch(() => ({ items: [] })),
+          api("GET", "/v1/sessions?include_inactive=true").catch(() => ({ items: [] })),
+          api("GET", "/api/v1/cache/stats").catch(() => ({ base_model_loads: 0, adapter_cache_hits: 0, adapter_cache_misses: 0, adapter_evictions: 0, inference_summary: {} })),
+        ]);
+
+        cachedArtifacts = artifacts.items || [];
+        benchPayload = bench;
+        upstreamPayload = upstream;
+
+        // KPIs & sidebar pills
+        const awaitCount = cachedArtifacts.filter((a) => a.state === "awaiting_approval").length;
+        const activeCand = dep.active?.candidate_id || null;
+        document.getElementById("kpiActive").textContent = activeCand ? "Adapter" : "Base";
+        document.getElementById("kpiActiveNote").textContent = activeCand || "Pinned SmolLM2 base";
+        document.getElementById("pillActive").textContent = activeCand ? "live" : "base";
+        document.getElementById("playBadge").textContent = activeCand || "base";
+        document.getElementById("kpiModDs").textContent = `${models.items.length} / ${datasets.items.length}`;
+        document.getElementById("kpiAwait").textContent = String(awaitCount);
+        document.getElementById("kpiEvals").textContent = String(evals.items.length);
+        document.getElementById("kpiPol").textContent = String(policies.items.length);
+        document.getElementById("kpiAudit").textContent = String(audit.items.length);
+        document.getElementById("pillJobs").textContent = String(jobs.items.length);
+        document.getElementById("pillModels").textContent = String(models.items.length);
+        document.getElementById("pillGov").textContent = String(awaitCount);
+        document.getElementById("pillConn").textContent = String(conns.items.length + fbs.items.length);
+        document.getElementById("pillAudit").textContent = String(audit.items.length);
+
+        // Phase 08 Serving, Cache, Routes & Sessions
+        const routeItems = routesRes.items || [];
+        const sessionItems = sessionsRes.items || [];
+        const activeSessCount = sessionItems.filter((s) => s.status === "active").length;
+        const inf = cacheRes.inference_summary || {};
+        document.getElementById("pillServing").textContent = String(routeItems.length + activeSessCount);
+        document.getElementById("kpiBaseLoads").textContent = String(cacheRes.base_model_loads ?? 0);
+        document.getElementById("kpiCacheHits").textContent = String(cacheRes.adapter_cache_hits ?? 0);
+        document.getElementById("kpiCacheMiss").textContent = `${cacheRes.adapter_cache_misses ?? 0} misses / ${cacheRes.adapter_evictions ?? 0} evict`;
+        document.getElementById("kpiLatAvg").textContent = inf.requests_total ? `${inf.latency_ms_avg}ms` : "-";
+        document.getElementById("kpiTps").textContent = inf.requests_total ? `${inf.tokens_per_second}` : "-";
+        document.getElementById("kpiDomains").textContent = String(routeItems.length);
+        document.getElementById("kpiSessions").textContent = String(activeSessCount);
+
+        const rtTbody = document.querySelector("#routesTable tbody");
+        const canSel = document.getElementById("canaryDomainSelect");
+        const prevCan = canSel.value;
+        canSel.replaceChildren(...routeItems.map((r) => {
+          const o = document.createElement("option"); o.value = r.domain; o.textContent = r.domain; return o;
+        }));
+        if (routeItems.some((r) => r.domain === prevCan)) canSel.value = prevCan;
+        if (!routeItems.length) {
+          renderEmpty(rtTbody, 6, "No modular domain adapter routes configured yet.");
+          loadCanaryComparison("");
+        } else {
+          rtTbody.replaceChildren(...routeItems.map((r) => {
+            const tr = el("tr"); const act = el("td");
+            const insBtn = el("button", "Canary");
+            insBtn.onclick = () => { canSel.value = r.domain; loadCanaryComparison(r.domain); };
+            act.appendChild(insBtn);
+            if (perms.has("deploy") && r.previous_candidate_id) {
+              const rb = el("button", "Rollback", "danger");
+              rb.onclick = async () => {
+                if (!confirm(`Roll back domain "${r.domain}" to ${r.previous_candidate_id}?`)) return;
+                try { await api("POST", `/api/v1/routes/${encodeURIComponent(r.domain)}/rollback`, { reason: "dashboard domain rollback" }); toast(`Rolled back ${r.domain}`, "ok"); loadAll(); }
+                catch (err) { toast("Rollback denied: " + err.message, "err"); }
+              };
+              act.append(" ", rb);
+            }
+            tr.append(
+              el("td", r.domain, "mono"),
+              el("td", r.candidate_id, "mono"),
+              el("td", r.canary_candidate_id ? `${r.canary_candidate_id} (${r.canary_traffic_pct}%)` : "-", "mono"),
+              el("td", r.shadow_candidate_id || "-", "mono"),
+              el("td", (r.keywords || []).join(", ") || "-"),
+              act
+            );
+            return tr;
+          }));
+          loadCanaryComparison(canSel.value || routeItems[0].domain);
+        }
+
+        const stTbody = document.querySelector("#sessionsTable tbody");
+        if (!sessionItems.length) renderEmpty(stTbody, 6, "No ephemeral session LoRAs created yet.");
+        else stTbody.replaceChildren(...sessionItems.map((s) => {
+          const tr = el("tr"); const act = el("td");
+          const expMs = Date.parse(s.expires_at) - Date.now();
+          const ttlTxt = s.status === "active" ? `${Math.max(0, Math.round(expMs / 1000))}s` : "-";
+          if (perms.has("train") && s.status === "active") {
+            const gBtn = el("button", "Graduate", "primary");
+            gBtn.onclick = async () => {
+              if (!confirm(`Export session "${s.session_id}" to Governance review (unapproved)?`)) return;
+              try { const res = await api("POST", `/v1/sessions/${encodeURIComponent(s.session_id)}/graduate`, {}); toast(`Graduated ${res.candidate_id} (evaluating)`, "ok"); loadAll(); }
+              catch (err) { toast("Graduate failed: " + err.message, "err"); }
+            };
+            const kBtn = el("button", "Evict", "danger");
+            kBtn.onclick = async () => {
+              if (!confirm(`Evict ephemeral session "${s.session_id}"?`)) return;
+              try { await api("DELETE", `/v1/sessions/${encodeURIComponent(s.session_id)}`); toast("Session evicted.", "ok"); loadAll(); }
+              catch (err) { toast("Evict failed: " + err.message, "err"); }
+            };
+            act.append(gBtn, " ", kBtn);
+          }
+          const sk = s.status === "active" ? "ok" : s.status === "graduated" ? "info" : "warn";
+          tr.append(
+            el("td", s.session_id, "mono"),
+            el("td", "").appendChild(badge(s.status, sk)).parentNode,
+            el("td", `${s.steps_used}/${s.max_steps}`, "mono"),
+            el("td", ttlTxt, "mono"),
+            el("td", s.graduated_candidate_id || "-", "mono"),
+            act
+          );
+          return tr;
+        }));
+
+        // Loss candidate selector
+        const lossSel = document.getElementById("lossCandSelect");
+        const prevLoss = lossSel.value;
+        lossSel.replaceChildren(...cachedArtifacts.map((a) => {
+          const o = document.createElement("option"); o.value = a.candidate_id; o.textContent = `${a.candidate_id} (${a.state})`; return o;
+        }));
+        if (cachedArtifacts.some((a) => a.candidate_id === prevLoss)) lossSel.value = prevLoss;
+        drawLossChart(lossSel.value);
+        drawRewardChart(policies.items);
+
+        // Benchmarks dropdown
+        const dsSel = document.getElementById("benchDatasetSelect");
+        const prevDs = dsSel.value;
+        if (benchPayload?.datasets?.length) {
+          dsSel.replaceChildren(...benchPayload.datasets.map((d) => {
+            const o = document.createElement("option"); o.value = d.dataset_id; o.textContent = d.title; return o;
+          }));
+          if (benchPayload.datasets.some((d) => d.dataset_id === prevDs)) dsSel.value = prevDs;
+        }
+        renderBenchmarks();
+        renderUpstream();
+
+        document.getElementById("activeBox").textContent = dep.active
+          ? `Active slot "${dep.active.slot}": ${dep.active.candidate_id} (deployed by ${dep.active.deployed_by} at ${dep.active.deployed_at})`
+          : "No active deployed adapter on default slot. Inference serves the pinned base model until you approve and promote a candidate.";
+
+        document.getElementById("polTrigger").value = polCfg.trigger_mode || "manual";
+        document.getElementById("polQuality").value = polCfg.min_quality_score ?? 0.4;
+        document.getElementById("polMaxRec").value = polCfg.max_records_per_cycle ?? 20;
+        document.getElementById("polHuman").checked = !!polCfg.require_human_approval;
+        document.getElementById("polSched").checked = !!polCfg.allow_scheduled_triggers;
+        document.getElementById("polFb").checked = !!polCfg.allow_feedback_triggers;
+
+        const mt = document.querySelector("#modelsTable tbody");
+        if (!models.items.length) renderEmpty(mt, 4, "No models registered.");
+        else mt.replaceChildren(...models.items.map((m) => {
+          const tr = el("tr"); tr.append(el("td", m.model_id, "mono"), el("td", m.revision.slice(0, 12), "mono"), el("td", m.provider_kind), el("td", "").appendChild(badge(m.trainable ? "trainable" : "inference-only", m.trainable ? "ok" : "warn")).parentNode); return tr;
+        }));
+
+        const dt = document.querySelector("#datasetsTable tbody");
+        if (!datasets.items.length) renderEmpty(dt, 3, "No datasets ingested.");
+        else dt.replaceChildren(...datasets.items.map((d) => {
+          const tr = el("tr"); tr.append(el("td", d.dataset_version, "mono"), el("td", d.name), el("td", "").appendChild(badge(d.license, "info")).parentNode); return tr;
+        }));
+
+        const ct = document.querySelector("#connTable tbody");
+        if (!conns.items.length) renderEmpty(ct, 5, "No connectors registered.");
+        else ct.replaceChildren(...conns.items.map((c) => {
+          const tr = el("tr"); const act = el("td");
+          if (perms.has("ingest")) {
+            const b = el("button", "Sync");
+            b.onclick = async () => {
+              try {
+                const res = await api("POST", `/api/v1/connectors/${c.connector_id}/sync`, {});
+                toast(`Synced ${c.name}: accepted ${res.last_sync_summary?.accepted ?? 0}`, "ok"); loadAll();
+              } catch (err) { toast("Sync failed: " + err.message, "err"); }
+            };
+            act.appendChild(b);
+          }
+          tr.append(el("td", c.connector_id, "mono"), el("td", c.name), el("td", c.connector_type, "mono"), el("td", c.last_synced_at || "never", "mono"), act);
+          return tr;
+        }));
+
+        const ft = document.querySelector("#fbTable tbody");
+        if (!fbs.items.length) renderEmpty(ft, 5, "No feedback items submitted.");
+        else ft.replaceChildren(...fbs.items.map((f) => {
+          const tr = el("tr"); const act = el("td");
+          if (perms.has("approve") && f.status === "pending") {
+            const ok = el("button", "Approve", "primary");
+            ok.onclick = async () => { await api("POST", `/api/v1/feedback/${f.feedback_id}/review`, { status: "approved", note: "reviewed" }); toast("Feedback approved.", "ok"); loadAll(); };
+            const no = el("button", "Reject", "danger");
+            no.onclick = async () => { await api("POST", `/api/v1/feedback/${f.feedback_id}/review`, { status: "rejected", note: "reviewed" }); toast("Feedback rejected.", "ok"); loadAll(); };
+            act.append(ok, " ", no);
+          }
+          const stKind = f.status === "approved" ? "ok" : f.status === "rejected" ? "err" : "warn";
+          tr.append(el("td", f.feedback_id, "mono"), el("td", f.source_id, "mono"), el("td", f.text || f.title || "-"), el("td", "").appendChild(badge(f.status, stKind)).parentNode, act);
+          return tr;
+        }));
+
+        const crt = document.querySelector("#continualTable tbody");
+        if (!continual.items.length) renderEmpty(crt, 6, "No sequential continual-learning runs recorded.");
+        else crt.replaceChildren(...continual.items.map((r) => {
+          const tr = el("tr"); const m = r.metrics || {};
+          tr.append(el("td", r.run_id, "mono"), el("td", r.mode), el("td", (r.task_order || []).join(" → "), "mono"), el("td", m.average_accuracy ?? "-", "mono"), el("td", `${m.average_retention ?? "null"} / ${m.average_forgetting ?? "null"}`, "mono"), el("td", "").appendChild(badge(r.stability_gate_ok ? "PASS" : "FAIL", r.stability_gate_ok ? "ok" : "err")).parentNode);
+          return tr;
+        }));
+
+        const jt = document.querySelector("#jobsTable tbody");
+        if (!jobs.items.length) renderEmpty(jt, 6, "No jobs queued.");
+        else jt.replaceChildren(...jobs.items.map((j) => {
+          const tr = el("tr"); const act = el("td");
+          if (perms.has("train") && (j.status === "queued" || j.status === "running")) {
+            const b = el("button", "Cancel", "danger");
+            b.onclick = async () => { if (!confirm(`Cancel job ${j.job_id}?`)) return; await api("POST", `/api/v1/jobs/${j.job_id}/cancel`, {}); toast("Cancel requested.", "ok"); loadAll(); };
+            act.appendChild(b);
+          }
+          const jk = j.status === "succeeded" ? "ok" : j.status === "failed" ? "err" : "info";
+          tr.append(el("td", j.job_id, "mono"), el("td", j.job_type, "mono"), el("td", "").appendChild(badge(j.status, jk)).parentNode, el("td", j.payload?.source_id || (j.payload?.task_order || []).join(",") || "-", "mono"), el("td", (j.created_at || "").slice(0, 19), "mono"), act);
+          return tr;
+        }));
+
+        const pt = document.querySelector("#policiesTable tbody");
+        if (!policies.items.length) renderEmpty(pt, 4, "No outer policy versions recorded.");
+        else pt.replaceChildren(...policies.items.map((p) => {
+          const tr = el("tr"); tr.append(el("td", p.policy_id, "mono"), el("td", p.round_index, "mono"), el("td", p.parent_policy_id || "-", "mono"), el("td", p.mean_reward, "mono")); return tr;
+        }));
+
+        const setb = document.querySelector("#selfEditsTable tbody");
+        if (!selfEdits.items.length) renderEmpty(setb, 4, "No self-edit proposals persisted.");
+        else setb.replaceChildren(...selfEdits.items.map((se) => {
+          const tr = el("tr"); const exCell = el("td"); exCell.appendChild(el("pre", JSON.stringify(se.examples || [], null, 2)));
+          tr.append(el("td", se.proposal_id, "mono"), el("td", se.source_id, "mono"), el("td", se.policy_version, "mono"), exCell); return tr;
+        }));
+
+        const at = document.querySelector("#artifactsTable tbody");
+        if (!cachedArtifacts.length) renderEmpty(at, 6, "No candidate artifacts recorded.");
+        else at.replaceChildren(...cachedArtifacts.map((a) => {
+          const tr = el("tr"); const m = a.metrics || {}; const actions = el("td");
+          if (perms.has("approve") && a.state === "awaiting_approval") {
+            const ok = el("button", "Approve", "primary");
+            ok.onclick = async () => { if (!confirm(`Approve ${a.candidate_id}?`)) return; try { await api("POST", `/api/v1/artifacts/${a.candidate_id}/approve`, { reason: "dashboard review" }); toast("Candidate approved.", "ok"); loadAll(); } catch (e) { toast(e.message, "err"); } };
+            const no = el("button", "Reject", "danger");
+            no.onclick = async () => { if (!confirm(`Reject ${a.candidate_id}?`)) return; try { await api("POST", `/api/v1/artifacts/${a.candidate_id}/reject`, { reason: "dashboard reject" }); toast("Candidate rejected.", "ok"); loadAll(); } catch (e) { toast(e.message, "err"); } };
+            actions.append(ok, " ", no);
+          }
+          if (perms.has("deploy") && a.state === "approved") {
+            const depBtn = el("button", "Promote", "primary");
+            depBtn.onclick = async () => { if (!confirm(`Promote ${a.candidate_id} to active slot?`)) return; try { await api("POST", "/api/v1/deployments/promote", { candidate_id: a.candidate_id, slot: "default", reason: "dashboard promote" }); toast("Candidate promoted.", "ok"); loadAll(); } catch (e) { toast(e.message, "err"); } };
+            actions.append(depBtn);
+          }
+          const sk = a.state === "deployed" ? "ok" : a.state === "rejected" ? "err" : a.state === "awaiting_approval" ? "warn" : "info";
+          tr.append(el("td", a.candidate_id, "mono"), el("td", "").appendChild(badge(a.state, sk)).parentNode, el("td", "").appendChild(badge(a.gates_passed ? "PASS" : "FAIL", a.gates_passed ? "ok" : "err")).parentNode, el("td", `${m.optimizer_steps ?? "-"} / ${m.param_l2_delta ?? "-"}`, "mono"), el("td", `${m.baseline_accuracy ?? "-"} → ${m.candidate_accuracy ?? "-"}`, "mono"), actions);
+          return tr;
+        }));
+
+        const et = document.querySelector("#evalsTable tbody");
+        if (!evals.items.length) renderEmpty(et, 6, "No evaluations persisted.");
+        else et.replaceChildren(...evals.items.map((ev) => {
+          const tr = el("tr"); tr.append(el("td", ev.eval_id, "mono"), el("td", ev.subject_id, "mono"), el("td", ev.split), el("td", `${ev.num_correct}/${ev.num_total}`, "mono"), el("td", `${(ev.accuracy * 100).toFixed(1)}%`, "mono"), el("td", `ctx=${ev.source_context_provided} rag=${ev.retrieval_enabled}`, "mono")); return tr;
+        }));
+
+        const aut = document.querySelector("#auditTable tbody");
+        if (!audit.items.length) renderEmpty(aut, 5, "No audit events recorded.");
+        else aut.replaceChildren(...audit.items.map((ev) => {
+          const tr = el("tr"); tr.append(el("td", (ev.created_at || "").slice(0, 19), "mono"), el("td", ev.actor, "mono"), el("td", ev.action, "mono"), el("td", `${ev.resource_type}:${ev.resource_id}`, "mono"), el("td", "").appendChild(badge(ev.outcome, ev.outcome === "ok" ? "ok" : "err")).parentNode); return tr;
+        }));
+
+        setBanner("Live backend connected — all metrics, curves, and benchmark scores reflect real persisted records.", "ok");
+      } catch (err) {
+        setBanner("Error loading records: " + err.message, "err");
+        toast(err.message, "err");
+      }
+    }
+
+    document.getElementById("authForm").addEventListener("submit", (e) => { e.preventDefault(); token = document.getElementById("tokenInput").value.trim(); loadAll(); });
+    document.getElementById("refreshBtn").addEventListener("click", loadAll);
+    document.getElementById("lossCandSelect").addEventListener("change", (e) => drawLossChart(e.target.value));
+    document.getElementById("benchDatasetSelect").addEventListener("change", renderBenchmarks);
+    document.getElementById("predMethodSelect").addEventListener("change", renderPredictions);
+    document.getElementById("predFilterSelect").addEventListener("change", renderPredictions);
+    document.querySelectorAll("button.seg").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("button.seg").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      currentBenchMetric = b.dataset.metric;
+      renderBenchmarks();
+    }));
+    document.getElementById("rollbackBtn").addEventListener("click", async () => {
+      if (!confirm("Roll back default slot to the previous verified artifact?")) return;
+      try { await api("POST", "/api/v1/deployments/rollback", { slot: "default", reason: "dashboard rollback" }); toast("Rolled back deployment.", "ok"); loadAll(); }
+      catch (err) { toast("Rollback denied: " + err.message, "err"); }
+    });
+    document.getElementById("adaptForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const endpoint = document.getElementById("jobKindSelect").value;
+        const body = endpoint.endsWith("/sequential")
+          ? { dataset_root: document.getElementById("dsRoot").value.trim(), split: document.getElementById("splitSelect").value, task_order: ["d01", "d02"], max_steps: Number(document.getElementById("maxSteps").value) }
+          : { dataset_root: document.getElementById("dsRoot").value.trim(), source_id: document.getElementById("sourceId").value.trim(), split: endpoint.endsWith("/outer-loop") ? "reward" : document.getElementById("splitSelect").value, max_steps: Number(document.getElementById("maxSteps").value), max_candidates: endpoint.endsWith("/adapt") ? 1 : 2 };
+        const res = await api("POST", endpoint, body);
+        toast(`Queued job ${res.job_id}`, "ok"); loadAll();
+      } catch (err) { toast("Launch failed: " + err.message, "err"); }
+    });
+    document.getElementById("connForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const t = document.getElementById("connType").value, val = document.getElementById("connPath").value.trim();
+        await api("POST", "/api/v1/connectors", { connector_type: t, name: document.getElementById("connName").value.trim(), config: t === "http_rest" ? { url: val } : { path: val } });
+        toast("Connector registered.", "ok"); loadAll();
+      } catch (err) { toast("Connector error: " + err.message, "err"); }
+    });
+    document.getElementById("fbForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("POST", "/api/v1/feedback", { source_id: document.getElementById("fbSource").value.trim(), title: document.getElementById("fbTitleInput").value.trim(), text: document.getElementById("fbText").value.trim(), authorized: document.getElementById("fbAuth").checked });
+        toast("Feedback submitted.", "ok"); loadAll();
+      } catch (err) { toast("Feedback error: " + err.message, "err"); }
+    });
+    document.getElementById("policyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("PUT", "/api/v1/learning-policy", { trigger_mode: document.getElementById("polTrigger").value, min_quality_score: Number(document.getElementById("polQuality").value), max_records_per_cycle: Number(document.getElementById("polMaxRec").value), require_human_approval: document.getElementById("polHuman").checked, allow_scheduled_triggers: document.getElementById("polSched").checked, allow_feedback_triggers: document.getElementById("polFb").checked });
+        toast("Learning policy saved.", "ok"); loadAll();
+      } catch (err) { toast("Policy save denied: " + err.message, "err"); }
+    });
+    document.getElementById("canaryDomainSelect").addEventListener("change", (e) => loadCanaryComparison(e.target.value));
+    document.getElementById("routePreviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("POST", "/api/v1/routes/preview", {
+          query: document.getElementById("rpQuery").value.trim(),
+          domain: document.getElementById("rpDomain").value.trim() || null,
+          session_id: document.getElementById("rpSession").value.trim() || null,
+          ephemeral: document.getElementById("rpEphemeral").checked,
+        });
+        document.getElementById("rpOutput").textContent = JSON.stringify(res, null, 2);
+      } catch (err) { toast("Preview failed: " + err.message, "err"); }
+    });
+    document.getElementById("routeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const dom = document.getElementById("rtDomain").value.trim();
+        const kws = document.getElementById("rtKeywords").value.split(",").map((x) => x.trim()).filter(Boolean);
+        await api("PUT", `/api/v1/routes/${encodeURIComponent(dom)}`, {
+          candidate_id: document.getElementById("rtCandidate").value.trim(),
+          keywords: kws,
+          canary_candidate_id: document.getElementById("rtCanaryCand").value.trim() || null,
+          canary_traffic_pct: Number(document.getElementById("rtCanaryPct").value || 0),
+        });
+        toast(`Saved route "${dom}"`, "ok"); loadAll();
+      } catch (err) { toast("Route save failed: " + err.message, "err"); }
+    });
+    document.getElementById("sessForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const sid = document.getElementById("sessId").value.trim();
+        const res = await api("POST", `/v1/sessions/${encodeURIComponent(sid)}/adapt`, {
+          text: document.getElementById("sessText").value.trim(),
+          steps: Number(document.getElementById("sessSteps").value || 2),
+          authorized: document.getElementById("sessAuth").checked,
+        });
+        toast(`Session ${res.session_id} adapted (${res.steps_used}/${res.max_steps} steps)`, "ok"); loadAll();
+      } catch (err) { toast("Session adapt rejected: " + err.message, "err"); }
+    });
+    document.getElementById("playForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("playInput");
+      const q = inp.value.trim(); if (!q) return;
+      const log = document.getElementById("chatLog");
+      log.appendChild(el("div", q, "msg user"));
+      inp.value = "";
+      document.getElementById("playBtn").disabled = true;
+      const body = {
+        messages: [{ role: "user", content: q }],
+        max_tokens: 48,
+        domain: document.getElementById("playDomain").value.trim() || null,
+        session_id: document.getElementById("playSession").value.trim() || null,
+        ephemeral: document.getElementById("playEphemeral").checked,
+        stream: document.getElementById("playStream").checked,
+      };
+      try {
+        if (body.stream) {
+          const msgEl = el("div", "", "msg assistant");
+          log.appendChild(msgEl);
+          const resp = await fetch("/v1/chat/completions", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", Accept: "text/event-stream" },
+            body: JSON.stringify(body),
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const reader = resp.body.getReader();
+          const dec = new TextDecoder();
+          let buf = "", modelTag = "stream", textOut = "";
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const lines = buf.split("\n");
+            buf = lines.pop() || "";
+            for (const line of lines) {
+              if (!line.startsWith("data: ")) continue;
+              const payload = line.slice(6).trim();
+              if (payload === "[DONE]") continue;
+              try {
+                const ev = JSON.parse(payload);
+                if (ev.model) modelTag = ev.model;
+                const d = ev.choices?.[0]?.delta?.content;
+                if (d) { textOut += d; msgEl.textContent = `[${modelTag}] ${textOut}`; }
+              } catch (_) {}
+            }
+          }
+          if (!textOut) msgEl.textContent = `[${modelTag}] (empty)`;
+        } else {
+          const res = await api("POST", "/v1/chat/completions", body);
+          const reply = res.choices?.[0]?.message?.content || "(empty)";
+          log.appendChild(el("div", `[${res.model}] ${reply}`, "msg assistant"));
+        }
+      } catch (err) {
+        log.appendChild(el("div", `Error: ${err.message}`, "msg assistant"));
+      } finally {
+        document.getElementById("playBtn").disabled = !perms.has("read");
+        log.scrollTop = log.scrollHeight;
+      }
+    });
+
+    checkHealth();
+  </script>
+</body>
+</html>
