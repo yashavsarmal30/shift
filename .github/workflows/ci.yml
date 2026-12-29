@@ -18,7 +18,7 @@ jobs:
     name: Lint, Typecheck, Audit, Tests & Wheel
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
@@ -75,7 +75,7 @@ jobs:
     env:
       SHIFT_POSTGRES_DSN: postgresql://shift:ci_ephemeral_password@127.0.0.1:5432/shift
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
@@ -89,7 +89,7 @@ jobs:
     name: Docker Image & Compose Validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate docker-compose.yml
         env:
           POSTGRES_PASSWORD: ci_dummy_password
