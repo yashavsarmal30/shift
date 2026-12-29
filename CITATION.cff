@@ -1,0 +1,28 @@
+cff-version: "1.2.0"
+message: "Cite the Shift software version you used. Cite the referenced SEAL paper when discussing its methods."
+type: software
+title: "Shift"
+authors:
+  - name: "Shift contributors"
+version: "0.1.0"
+license: MIT
+references:
+  - type: article
+    title: "Self-Adapting Language Models"
+    authors:
+      - family-names: Zweiger
+        given-names: Adam
+      - family-names: Pari
+        given-names: Jyothish
+      - family-names: Guo
+        given-names: Han
+      - family-names: Akyürek
+        given-names: Ekin
+      - family-names: Kim
+        given-names: Yoon
+      - family-names: Agrawal
+        given-names: Pulkit
+    journal: arXiv
+    year: 2025
+    doi: "10.48550/arXiv.2506.10943"
+    url: "https://arxiv.org/abs/2506.10943v2"
