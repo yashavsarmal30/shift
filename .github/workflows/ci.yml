@@ -49,7 +49,7 @@ jobs:
           /tmp/shift-smoke/bin/shift doctor --config configs/local.toml --json
           /tmp/shift-smoke/bin/python -c "import shift.deployment, shift.storage, shift.security; print('WHEEL_OK')"
       - name: Upload built distributions
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shift-dist
           path: dist/
