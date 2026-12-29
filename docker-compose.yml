@@ -1,0 +1,68 @@
+services:
+  shift-api:
+    build: .
+    container_name: shift-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SHIFT_HOST_PORT:-8080}:8000"
+    environment:
+      SHIFT_DATA_DIR: /data
+      SHIFT_POSTGRES_DSN: ${SHIFT_POSTGRES_DSN:-}
+      SHIFT_S3_BUCKET: ${SHIFT_S3_BUCKET:-}
+      SHIFT_S3_ENDPOINT: ${SHIFT_S3_ENDPOINT:-}
+      SHIFT_S3_ACCESS_KEY: ${SHIFT_S3_ACCESS_KEY:-}
+      SHIFT_S3_SECRET_KEY: ${SHIFT_S3_SECRET_KEY:-}
+    command: ["shift", "serve", "--config", "/app/configs/local.toml", "--host", "0.0.0.0", "--port", "8000", "--snapshot-dir", "/models/SmolLM2-135M-Instruct", "--allow-root", "/app/examples", "--external-worker"]
+    volumes:
+      - shift-data:/data
+      - shift-models:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  shift-worker:
+    build: .
+    container_name: shift-worker
+    restart: unless-stopped
+    environment:
+      SHIFT_DATA_DIR: /data
+      SHIFT_POSTGRES_DSN: ${SHIFT_POSTGRES_DSN:-}
+      SHIFT_S3_BUCKET: ${SHIFT_S3_BUCKET:-}
+      SHIFT_S3_ENDPOINT: ${SHIFT_S3_ENDPOINT:-}
+      SHIFT_S3_ACCESS_KEY: ${SHIFT_S3_ACCESS_KEY:-}
+      SHIFT_S3_SECRET_KEY: ${SHIFT_S3_SECRET_KEY:-}
+    command: ["shift", "worker", "--config", "/app/configs/local.toml", "--snapshot-dir", "/models/SmolLM2-135M-Instruct", "--poll-interval", "1.0"]
+    volumes:
+      - shift-data:/data
+      - shift-models:/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: shift-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-shift}
+      POSTGRES_USER: ${POSTGRES_USER:-shift}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - shift-pg:/var/lib/postgresql/data
+      - ./migrations/postgres/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
+      - ./migrations/postgres/0002_phase08.sql:/docker-entrypoint-initdb.d/0002_phase08.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shift} -d ${POSTGRES_DB:-shift}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shift-data:
+  shift-models:
+  shift-pg:
