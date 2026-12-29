@@ -1,0 +1,26 @@
+# SEAL source inventory
+
+## Reference revision
+
+The upstream HEAD resolved to `6d9c9f9ee392c6cc618e771f399d436d190f6ca4` using `git ls-remote https://github.com/Continual-Intelligence/SEAL.git HEAD`. All upstream paths below are relative to this revision. [Pinned repository](https://github.com/Continual-Intelligence/SEAL/tree/6d9c9f9ee392c6cc618e771f399d436d190f6ca4)
+
+The pinned LICENSE declares the MIT License and credits Adam Zweiger (2025). Preserve its notice with copies or substantial portions of that software. The existing root LICENSE matches the upstream Git blob after newline normalization (blob ID `4b9390ed8b940baff90c622f6af4ca86dcf98759`). Separate model, data, and dependency terms require individual review. The few-shot README also credits Ekin Akyürek's `marc` repository for code. [Pinned license](https://github.com/Continual-Intelligence/SEAL/blob/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/LICENSE) · [Few-shot credits](https://github.com/Continual-Intelligence/SEAL/blob/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/few-shot/README.md)
+
+## Workspace comparison at intake
+
+A Python 3 comparison read the recursive Git Trees API response for the pin. For each blob, it checked the local file against the upstream Git blob ID, first using original bytes and then replacing CRLF with LF. The API returned `truncated=false`. All 266 upstream file paths existed locally. Of those, 15 matched byte for byte, 234 matched after newline normalization, and 17 differed. The domain directories contained one additional file, `few-shot/assets/SHIFT.png`. The baseline comparison predates any foundation edits. [Pinned tree API](https://api.github.com/repos/Continual-Intelligence/SEAL/git/trees/6d9c9f9ee392c6cc618e771f399d436d190f6ca4?recursive=1)
+
+The 17 changed files were the three READMEs (root and both domains), `few-shot/launch.sh`, `general-knowledge/src/inner/{GA_server,TTT_server}.py`, and the eleven scripts under `general-knowledge/scripts/`: CPT, CPT_GA, CPT_fullFT, GA_server, TTT_server, continual_self_edits, make_squad_data, make_squad_data_entigraph, make_squad_data_openai, query_server, and train_SFT (all `.sh`). Comparing both Python files with the pinned raw sources found one docstring substitution each. The launch scripts sampled changed environment or checkout names. Treat the existing scripts, research data, images and result JSONs as inherited material. The baseline includes no local verification of an upstream experimental result.
+
+## Code inspected
+
+| Domain | Inputs and candidate generation | Parameter update and downstream evaluation | Editing policy |
+|---|---|---|---|
+| General knowledge | `general-knowledge/src/data_generation/make_squad_data.py` builds passage prompts and samples completions in bulk. `src/query/query_server.py:evaluate_completion` constructs training sequences and separately sends questions to the inner server. | `src/inner/TTT_server.py:main` trains a temporary LoRA, saves it, and uses it to answer questions. `accuracy_and_texts` grades answers, including an external judge path. `src/query/CPT.py` covers multi-passage training. | `src/EM/build_SFT_dataset.py:_top_k` ranks completions by post-adaptation mean score by default. `src/EM/train_SFT.py:main` fine-tunes on selected prompt/completion pairs, merges the adapter and saves the result. |
+| Few-shot ARC | `few-shot/data/filter_dataset.py` prepares task subsets. `few-shot/self-edit.py:get_prompt` encodes demonstrations. Its main loop samples configurations and parses JSON. | `self-edit.py:get_test_time_train_data` augments examples. The main loop calls `arclib/update_model.py:TTT.update_model` per candidate. `eval-self-edits.py` generates grids from adapted models, constructs submissions and scores them against solutions. | `few-shot/BC-self-edit.py` selects configurations by recorded task correctness, masks tokens through a model-specific response boundary, trains a LoRA and merges it. |
+
+General-knowledge paths beginning with `src/` in the table are relative to `general-knowledge/`. Sequential adaptation is a distinct upstream experiment in `general-knowledge/src/continual/continual_self_edits.py:run_one_sequence`, which merges successive adapters and evaluates questions across the sequence. These references record code inspection only. [General-knowledge source](https://github.com/Continual-Intelligence/SEAL/tree/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/general-knowledge/src) · [ARC source](https://github.com/Continual-Intelligence/SEAL/tree/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/few-shot)
+
+## Execution assumptions
+
+The upstream README describes Python 3.12, SLURM scripts and two A100/H100 GPUs for its experiment suite. Root dependency pins include PyTorch 2.7.0, Transformers 4.52.4, PEFT 0.15.2 and vLLM 0.9.1. The ARC instructions name Llama-3.2-1B-Instruct. Some general-knowledge generation and grading paths use an external API. This inventory used static inspection with public GitHub reads and did not launch any research job. [Upstream setup](https://github.com/Continual-Intelligence/SEAL/blob/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/README.md) · [Dependency pins](https://github.com/Continual-Intelligence/SEAL/blob/6d9c9f9ee392c6cc618e771f399d436d190f6ca4/requirements.txt)
