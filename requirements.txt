@@ -7,7 +7,7 @@ peft==0.15.2
 rich==14.0.0
 vllm==0.9.1
 trl==0.18.1
-openai==1.86.0
+openai==3.76.1
 litellm==1.72.4
 pyzmq==27.0.0
 tqdm==4.67.1
